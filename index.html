@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth dark:[color-scheme:dark]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UK Visa & Immigration Consultancy">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <title>UK Visa &amp; Immigration Consultancy</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Apply saved / system theme before paint (prevents a flash of the wrong theme) -->
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS (pre-built: see tailwind.config.js) -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Scroll animations -->
+  <style>
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity .6s ease-out, transform .6s ease-out;
+      transition-delay: var(--d, 0ms);
+    }
+    .js [data-reveal="left"]  { transform: translate3d(-24px, 0, 0); }
+    .js [data-reveal="right"] { transform: translate3d(24px, 0, 0); }
+    .js [data-reveal="zoom"]  { transform: scale(0.96); }
+    .js [data-reveal="line-x"] { opacity: 1; transform: scaleX(0); transform-origin: left;  transition-duration: 1s; }
+    .js [data-reveal="line-y"] { opacity: 1; transform: scaleY(0); transform-origin: top;   transition-duration: 1s; }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+    /* ---------- Process: expanding panels ---------- */
+    .pp-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .pp {
+      position: relative; isolation: isolate; overflow: hidden;
+      border-radius: 28px; background: var(--c); color: #fff;
+      transition: filter .3s ease;
+    }
+    .pp::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.16), transparent 60%);
+    }
+    .pp[data-active="false"]:hover { filter: brightness(1.15); }
+    .pp-head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 22px 24px; text-align: left; color: inherit; cursor: pointer; }
+    .pp-num { font-size: 13px; font-weight: 600; letter-spacing: .08em; opacity: .8; }
+    .pp-title { font-size: 18px; font-weight: 600; letter-spacing: -.01em; transition: opacity .35s ease; }
+    .pp-chev { margin-left: auto; transition: transform .5s ease; }
+    .pp[data-active="true"] .pp-chev { transform: rotate(180deg); }
+    .pp-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s cubic-bezier(.7,0,.2,1); }
+    .pp[data-active="true"] .pp-body { grid-template-rows: 1fr; }
+    .pp-inner { overflow: hidden; min-height: 0; }
+
+    @media (min-width: 1024px) {
+      .pp-wrap { flex-direction: row; height: 580px; }
+      .pp { flex: 0 0 96px; transition: flex-grow .9s cubic-bezier(.7,0,.2,1), filter .3s ease; }
+      .pp[data-active="true"] { flex-grow: 1; }
+      .pp-head {
+        position: absolute; inset: 0; z-index: 2; width: 96px;
+        flex-direction: column; align-items: flex-start; justify-content: space-between;
+        padding: 30px 0 34px 30px;
+      }
+      .pp[data-active="true"] .pp-head { pointer-events: none; }
+      .pp-title { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 22px; white-space: nowrap; }
+      .pp[data-active="true"] .pp-title { opacity: 0; }
+      .pp-chev { display: none; }
+      .pp-body { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+      .pp[data-active="true"] .pp-body { opacity: 1; pointer-events: auto; transition: opacity .5s ease .25s; }
+      /* fixed width so text never re-wraps while the panel grows */
+      .pp-inner { height: 100%; width: calc(min(100vw, 80rem) - 4rem - 432px); min-width: 480px; }
+    }
+    /* ---------- FAQ accent bar ---------- */
+    .faq-item { position: relative; }
+    .faq-item::before {
+      content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px;
+      background: #800020; transform: scaleY(0); transform-origin: center; transition: transform .45s cubic-bezier(.7,0,.2,1);
+    }
+    .dark .faq-item::before { background: #D45060; }
+    .faq-item:hover::before, .faq-item[data-open="true"]::before { transform: scaleY(1); }
+
+    /* ---------- Headings that rise in word by word ---------- */
+    .split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+    .split-word > span { display: inline-block; }
+    /* ---------- Footer links: underline slides in ---------- */
+    .footer-link { position: relative; color: #a8a29e; transition: color .3s ease; }
+    .footer-link::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%; background: #D45060; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+    .footer-link:hover { color: #FFF9F2; }
+    .footer-link:hover::after { transform: scaleX(1); }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 antialiased transition-colors duration-300 dark:bg-night dark:text-stone-200">
+
+  <!-- ===================== Top Announcement Bar ===================== -->
+  <div class="bg-burgundy text-cream" role="region" aria-label="Announcements">
+    <div id="ticker" class="relative mx-auto h-10 max-w-7xl overflow-hidden px-4">
+      <p data-ticker-item data-state="active" class="absolute inset-0 flex translate-y-full items-center justify-center px-4 text-center text-xs leading-tight tracking-wide opacity-0 transition-all duration-700 ease-out motion-reduce:transition-none data-[state=active]:translate-y-0 data-[state=active]:opacity-100 data-[state=leaving]:-translate-y-full sm:text-[13px]">
+        <span><span class="font-semibold">UK Visa Applications</span> <span class="mx-1.5 text-rose" aria-hidden="true">&bull;</span> <span class="text-cream/80">Work, Family, Study &amp; Visit Visas</span></span>
+      </p>
+      <p data-ticker-item aria-hidden="true" class="absolute inset-0 flex translate-y-full items-center justify-center px-4 text-center text-xs leading-tight tracking-wide opacity-0 transition-all duration-700 ease-out motion-reduce:transition-none data-[state=active]:translate-y-0 data-[state=active]:opacity-100 data-[state=leaving]:-translate-y-full sm:text-[13px]">
+        <span><span class="font-semibold">Schengen Visit Visas</span> <span class="mx-1.5 text-rose" aria-hidden="true">&bull;</span> <span class="text-cream/80">Travel to 29 European Countries from the UK</span></span>
+      </p>
+      <p data-ticker-item aria-hidden="true" class="absolute inset-0 flex translate-y-full items-center justify-center px-4 text-center text-xs leading-tight tracking-wide opacity-0 transition-all duration-700 ease-out motion-reduce:transition-none data-[state=active]:translate-y-0 data-[state=active]:opacity-100 data-[state=leaving]:-translate-y-full sm:text-[13px]">
+        <span><span class="font-semibold">Document Checking Service</span> <span class="mx-1.5 text-rose" aria-hidden="true">&bull;</span> <span class="text-cream/80">Get Your Application Reviewed Before You Submit</span></span>
+      </p>
+      <p data-ticker-item aria-hidden="true" class="absolute inset-0 flex translate-y-full items-center justify-center px-4 text-center text-xs leading-tight tracking-wide opacity-0 transition-all duration-700 ease-out motion-reduce:transition-none data-[state=active]:translate-y-0 data-[state=active]:opacity-100 data-[state=leaving]:-translate-y-full sm:text-[13px]">
+        <span><span class="font-semibold">Free 15-Minute Consultation</span> <span class="mx-1.5 text-rose" aria-hidden="true">&bull;</span> <span class="text-cream/80">Speak to an Adviser Today</span></span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== Main Sticky Navbar (floating pill) ===================== -->
+  <!-- h-24 + -mb-24: the hero slides up underneath, so the navbar floats on top of it -->
+  <header id="site-header" data-scrolled="false" data-menu="closed" class="group sticky top-0 z-50 -mb-24 h-24">
+    <div class="mx-auto max-w-7xl px-3 pt-4 transition-all duration-500 ease-out group-data-[scrolled=true]:pt-2.5 sm:px-6 lg:px-8">
+      <div class="relative rounded-2xl border border-stone-200/70 bg-white/90 shadow-lg shadow-burgundy/5 backdrop-blur-md transition-all duration-500 ease-out group-data-[scrolled=true]:bg-white/95 group-data-[scrolled=true]:shadow-xl group-data-[scrolled=true]:shadow-burgundy/10 lg:rounded-full dark:border-white/10 dark:bg-night-card/90 dark:shadow-black/30 dark:group-data-[scrolled=true]:bg-night-card/95 dark:group-data-[scrolled=true]:shadow-black/40">
+        <nav class="flex h-16 items-center justify-between gap-4 pl-4 pr-2.5 sm:pl-5 lg:pl-7" aria-label="Main">
+
+          <!-- Brand -->
+          <a href="#home" class="flex shrink-0 items-center" aria-label="Sterling &amp; Crown Immigration, home">
+            <img src="logo.png" alt="Sterling &amp; Crown" width="750" height="240" class="h-10 w-auto transition-transform duration-300 hover:scale-[1.03] dark:hidden sm:h-11">
+            <img src="logo-light.png" alt="Sterling &amp; Crown" width="750" height="240" class="hidden h-10 w-auto transition-transform duration-300 hover:scale-[1.03] dark:block sm:h-11">
+          </a>
+
+          <!-- Desktop links -->
+          <ul class="hidden items-center gap-1 lg:flex">
+            <li><a href="#home" class="rounded-full px-4 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:bg-sand/50 hover:text-burgundy dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-sand">Home</a></li>
+
+            <!-- Services dropdown -->
+            <li id="services-menu" class="relative">
+              <button id="services-toggle" type="button" data-open="false" aria-expanded="false" aria-controls="services-panel" class="group/dd inline-flex items-center gap-1 rounded-full px-4 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:bg-sand/50 hover:text-burgundy data-[open=true]:bg-sand/50 data-[open=true]:text-burgundy dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-sand dark:data-[open=true]:bg-white/5 dark:data-[open=true]:text-sand">
+                Services
+                <svg class="h-4 w-4 opacity-60 transition-transform duration-300 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+
+              <div id="services-panel" data-open="false" class="invisible absolute left-1/2 top-full z-50 w-[380px] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-200 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
+                <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
+                  <div class="p-2">
+                    <a href="#uk-visas" class="flex gap-4 rounded-xl p-3 transition-colors duration-200 hover:bg-cream dark:hover:bg-white/5">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sand text-burgundy dark:bg-rose/15 dark:text-rose">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+                      </span>
+                      <span>
+                        <span class="block text-sm font-semibold text-burgundy dark:text-sand">UK Visas</span>
+                        <span class="mt-0.5 block text-xs leading-relaxed text-stone-500 dark:text-stone-400">Work, family, study, visit &amp; settlement applications</span>
+                      </span>
+                    </a>
+                    <a href="#schengen" class="flex gap-4 rounded-xl p-3 transition-colors duration-200 hover:bg-cream dark:hover:bg-white/5">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sand text-burgundy dark:bg-rose/15 dark:text-rose">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                      </span>
+                      <span>
+                        <span class="block text-sm font-semibold text-burgundy dark:text-sand">Schengen Visit Visa</span>
+                        <span class="mt-0.5 block text-xs leading-relaxed text-stone-500 dark:text-stone-400">Short trips to Europe for UK residents</span>
+                      </span>
+                    </a>
+                    <a href="#document-checking" class="flex gap-4 rounded-xl p-3 transition-colors duration-200 hover:bg-cream dark:hover:bg-white/5">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sand text-burgundy dark:bg-rose/15 dark:text-rose">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+                      </span>
+                      <span>
+                        <span class="block text-sm font-semibold text-burgundy dark:text-sand">Document Checking</span>
+                        <span class="mt-0.5 block text-xs leading-relaxed text-stone-500 dark:text-stone-400">Have your application reviewed before you submit</span>
+                      </span>
+                    </a>
+                  </div>
+                  <a href="#consultation" class="flex items-center justify-between border-t border-stone-100 bg-cream px-5 py-3 text-xs font-medium text-stone-600 transition-colors duration-200 hover:bg-sand dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10">
+                    Not sure which service you need?
+                    <span class="font-semibold text-burgundy dark:text-rose">Book a free call &rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <li><a href="#process" class="rounded-full px-4 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:bg-sand/50 hover:text-burgundy dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-sand">Process</a></li>
+            <li><a href="#faqs" class="rounded-full px-4 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:bg-sand/50 hover:text-burgundy dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-sand">FAQs</a></li>
+          </ul>
+
+          <!-- Right side -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Light / dark toggle -->
+            <button id="theme-toggle" type="button" aria-label="Switch to dark mode" class="flex h-10 w-10 items-center justify-center rounded-full text-stone-700 transition-colors duration-200 hover:bg-sand/60 hover:text-burgundy focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose dark:text-stone-200 dark:hover:bg-white/10 dark:hover:text-sand">
+              <!-- moon (shown in light mode) -->
+              <svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+              <!-- sun (shown in dark mode) -->
+              <svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+            </button>
+
+            <span class="hidden h-6 w-px bg-stone-200 dark:bg-white/15 lg:block" aria-hidden="true"></span>
+
+            <!-- Desktop CTA -->
+            <a href="#consultation" class="hidden items-center rounded-full bg-burgundy px-6 py-2.5 text-sm font-semibold text-cream shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy/90 hover:shadow-lg hover:shadow-burgundy/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose lg:inline-flex">
+              Book Free Consultation
+            </a>
+
+            <!-- Hamburger (mobile & tablet) -->
+            <button id="menu-toggle" type="button" data-open="false" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="group/toggle relative flex h-10 w-10 items-center justify-center rounded-full text-burgundy transition-colors hover:bg-sand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose dark:text-sand dark:hover:bg-white/10 lg:hidden">
+              <span class="absolute h-0.5 w-5 -translate-y-1.5 rounded-full bg-current transition-all duration-300 group-data-[open=true]/toggle:translate-y-0 group-data-[open=true]/toggle:rotate-45"></span>
+              <span class="absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 group-data-[open=true]/toggle:opacity-0"></span>
+              <span class="absolute h-0.5 w-5 translate-y-1.5 rounded-full bg-current transition-all duration-300 group-data-[open=true]/toggle:translate-y-0 group-data-[open=true]/toggle:-rotate-45"></span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile drawer (drops below the pill) -->
+        <div id="mobile-menu" data-open="false" class="absolute inset-x-0 top-full mt-2 grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 lg:hidden">
+          <div class="overflow-hidden">
+            <div class="max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-stone-200 bg-white px-4 pb-5 pt-2 shadow-xl shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:shadow-black/40 sm:px-5">
+              <ul class="flex flex-col">
+                <li><a href="#home" class="block border-b border-stone-200/70 py-3.5 text-base font-medium text-burgundy dark:border-white/10 dark:text-sand">Home</a></li>
+                <li>
+                  <button id="mobile-services-toggle" type="button" data-open="false" aria-expanded="false" aria-controls="mobile-services" class="group/ms flex w-full items-center justify-between border-b border-stone-200/70 py-3.5 text-base font-medium text-burgundy dark:border-white/10 dark:text-sand">
+                    Services
+                    <svg class="h-5 w-5 transition-transform duration-300 group-data-[open=true]/ms:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                  </button>
+                  <div id="mobile-services" data-open="false" class="grid grid-rows-[0fr] transition-all duration-300 ease-out data-[open=true]:grid-rows-[1fr]">
+                    <div class="overflow-hidden">
+                      <ul class="space-y-1 border-b border-stone-200/70 py-2 dark:border-white/10">
+                        <li><a href="#uk-visas" class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-cream dark:hover:bg-white/5"><span class="block text-sm font-semibold text-burgundy dark:text-sand">UK Visas</span><span class="block text-xs text-stone-500 dark:text-stone-400">Work, family, study, visit &amp; settlement</span></a></li>
+                        <li><a href="#schengen" class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-cream dark:hover:bg-white/5"><span class="block text-sm font-semibold text-burgundy dark:text-sand">Schengen Visit Visa</span><span class="block text-xs text-stone-500 dark:text-stone-400">Short trips to Europe for UK residents</span></a></li>
+                        <li><a href="#document-checking" class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-cream dark:hover:bg-white/5"><span class="block text-sm font-semibold text-burgundy dark:text-sand">Document Checking</span><span class="block text-xs text-stone-500 dark:text-stone-400">Reviewed before you submit</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+                <li><a href="#process" class="block border-b border-stone-200/70 py-3.5 text-base font-medium text-burgundy dark:border-white/10 dark:text-sand">Process</a></li>
+                <li><a href="#faqs" class="block border-b border-stone-200/70 py-3.5 text-base font-medium text-burgundy dark:border-white/10 dark:text-sand">FAQs</a></li>
+              </ul>
+              <a href="#consultation" class="mt-5 flex w-full items-center justify-center rounded-full bg-burgundy px-5 py-3 text-sm font-semibold text-cream shadow-sm transition-all duration-300 hover:bg-burgundy/90">
+                Book Free Consultation
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== Hero Carousel ===================== -->
+  <section id="home" class="relative bg-cream dark:bg-night" aria-roledescription="carousel" aria-label="Our visa services">
+    <div id="hero" class="relative overflow-hidden">
+      <div class="grid">
+
+        <!-- Slide 1: Work & Skilled Worker -->
+        <article data-slide data-active="true" role="group" aria-roledescription="slide" aria-label="1 of 3" class="group/slide relative col-start-1 row-start-1 opacity-0 transition-opacity duration-1000 ease-out motion-reduce:transition-none data-[active=true]:z-10 data-[active=true]:opacity-100">
+          <div class="absolute inset-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=2000&q=80"
+                 srcset="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=75 800w,
+                         https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=80 1400w,
+                         https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=2000&q=80 2000w"
+                 sizes="100vw" alt="Aerial view of London and Tower Bridge along the River Thames" fetchpriority="high"
+                 class="h-full w-full scale-110 object-cover transition-transform duration-[7000ms] ease-out motion-reduce:transition-none group-data-[active=true]/slide:scale-100">
+          </div>
+          <div class="absolute inset-0 bg-cream/80 lg:bg-transparent dark:lg:bg-transparent lg:bg-gradient-to-r lg:from-cream/90 lg:via-cream/65 lg:to-cream/10 dark:bg-night/80 dark:lg:from-night/90 dark:lg:via-night/65 dark:lg:to-night/10"></div>
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cream/50 to-transparent dark:from-night/50"></div>
+
+          <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-28 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-12 lg:px-8 lg:pb-28 lg:pt-32">
+            <div class="lg:col-span-7">
+              <p class="inline-flex translate-y-6 items-center gap-2 rounded-full border border-rose/40 bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-150 dark:bg-night-card/80 dark:text-sand">
+                <span class="h-1.5 w-1.5 rounded-full bg-rose"></span> Work &amp; Business Immigration
+              </p>
+              <h1 class="mt-5 translate-y-6 font-serif text-[2rem] font-bold leading-[1.12] text-stone-900 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-300 sm:text-[2.75rem] lg:text-5xl dark:text-sand">
+                Your Route to a <span class="relative whitespace-nowrap text-burgundy dark:text-sand">UK Career<svg class="absolute -bottom-2 left-0 h-3 w-full text-rose" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span> Starts Here
+              </h1>
+              <p class="mt-5 max-w-xl translate-y-6 text-base leading-relaxed text-stone-700 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-[450ms] sm:text-lg dark:text-stone-200">
+                Expert guidance on Skilled Worker, Global Talent and Health &amp; Care visas, for professionals and the UK employers who sponsor them.
+              </p>
+              <div class="mt-8 flex translate-y-6 flex-col gap-3 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-[650ms] sm:flex-row">
+                <a href="#consultation" class="inline-flex items-center justify-center gap-2 rounded-lg bg-burgundy px-7 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-burgundy/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy/90 hover:shadow-xl hover:shadow-burgundy/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose dark:shadow-black/40 dark:hover:shadow-black/40">
+                  Book Free Consultation
+                  <svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="#uk-visas" class="inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white/70 hover:border-burgundy px-7 py-3 text-sm font-semibold text-stone-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose dark:border-white/20 dark:bg-night-card/70 dark:text-sand">
+                  Explore Visas
+                </a>
+              </div>
+            </div>
+
+            <!-- Info card -->
+            <div class="hidden translate-x-8 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-x-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-500 lg:col-span-5 lg:block">
+              <div class="ml-auto max-w-sm rounded-2xl border border-white/60 bg-white/90 p-6 shadow-2xl shadow-burgundy/15 backdrop-blur-md dark:border-white/10 dark:bg-night-card/90 dark:shadow-black/40">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-sand">Skilled Worker Visa</h2>
+                  <span class="rounded-full bg-rose/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-burgundy dark:text-sand">Most requested</span>
+                </div>
+                <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">How we handle your application</p>
+                <ol class="mt-5 space-y-3">
+                  <li class="flex gap-3.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-xs font-bold text-stone-900 dark:bg-rose/15 dark:text-rose">1</span><span class="text-sm font-medium text-stone-900 dark:text-sand">Job offer &amp; eligibility review</span></li>
+                  <li class="flex gap-3.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-xs font-bold text-stone-900 dark:bg-rose/15 dark:text-rose">2</span><span class="text-sm font-medium text-stone-900 dark:text-sand">CoS check &amp; tailored document checklist</span></li>
+                  <li class="flex gap-3.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-xs font-bold text-stone-900 dark:bg-rose/15 dark:text-rose">3</span><span class="text-sm font-medium text-stone-900 dark:text-sand">Application prepared &amp; submitted</span></li>
+                  <li class="flex gap-3.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose text-xs font-bold text-white">4</span><span class="text-sm font-medium text-stone-900 dark:text-sand">Biometrics &amp; decision support</span></li>
+                </ol>
+                <div class="mt-5 flex items-center gap-2 border-t border-stone-200 pt-5 text-sm text-stone-600 dark:border-white/10 dark:text-stone-300">
+                  <svg class="h-5 w-5 text-stone-900 dark:text-sand" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                  Priority &amp; super priority options available
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2: Spouse & Family -->
+        <article data-slide data-active="false" role="group" aria-roledescription="slide" aria-label="2 of 3" class="group/slide relative col-start-1 row-start-1 opacity-0 transition-opacity duration-1000 ease-out motion-reduce:transition-none data-[active=true]:z-10 data-[active=true]:opacity-100">
+          <div class="absolute inset-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2000&q=80"
+                 srcset="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=75 800w,
+                         https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=80 1400w,
+                         https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2000&q=80 2000w"
+                 sizes="100vw" alt="A family of several generations holding hands at sunset" loading="lazy"
+                 class="h-full w-full scale-110 object-cover transition-transform duration-[7000ms] ease-out motion-reduce:transition-none group-data-[active=true]/slide:scale-100">
+          </div>
+          <div class="absolute inset-0 bg-cream/80 lg:bg-transparent dark:lg:bg-transparent lg:bg-gradient-to-r lg:from-cream/90 lg:via-cream/65 lg:to-cream/10 dark:bg-night/80 dark:lg:from-night/90 dark:lg:via-night/65 dark:lg:to-night/10"></div>
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cream/50 to-transparent dark:from-night/50"></div>
+
+          <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-28 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-12 lg:px-8 lg:pb-28 lg:pt-32">
+            <div class="lg:col-span-7">
+              <p class="inline-flex translate-y-6 items-center gap-2 rounded-full border border-rose/40 bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-150 dark:bg-night-card/80 dark:text-sand">
+                <span class="h-1.5 w-1.5 rounded-full bg-rose"></span> Family &amp; Settlement
+              </p>
+              <h2 class="mt-5 translate-y-6 font-serif text-[2rem] font-bold leading-[1.12] text-stone-900 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-300 sm:text-[2.75rem] lg:text-5xl dark:text-sand">
+                Bringing Your Family <span class="relative text-burgundy dark:text-sand">Together in the UK<svg class="absolute -bottom-2 left-0 h-3 w-full text-rose" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+              </h2>
+              <p class="mt-5 max-w-xl translate-y-6 text-base leading-relaxed text-stone-700 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-[450ms] sm:text-lg dark:text-stone-200">
+                Spouse, partner, fianc&eacute;(e) and dependant visas, through to settlement and British citizenship.
+              </p>
+              <div class="mt-8 flex translate-y-6 flex-col gap-3 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-[650ms] sm:flex-row sm:items-center sm:gap-6">
+                <a href="#consultation" class="inline-flex items-center justify-center gap-2 rounded-lg bg-burgundy px-7 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-burgundy/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy/90 hover:shadow-xl hover:shadow-burgundy/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose dark:shadow-black/40 dark:hover:shadow-black/40">
+                  Check Eligibility
+                  <svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="#uk-visas" class="group/link inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-burgundy transition-colors hover:text-burgundy dark:text-sand dark:hover:text-sand">
+                  View family routes
+                  <svg class="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Info card -->
+            <div class="hidden translate-x-8 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-x-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-500 lg:col-span-5 lg:block">
+              <div class="ml-auto max-w-sm rounded-2xl border border-white/60 bg-white/90 p-6 shadow-2xl shadow-burgundy/15 backdrop-blur-md dark:border-white/10 dark:bg-night-card/90 dark:shadow-black/40">
+                <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-sand">Family routes we cover</h3>
+                <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">Entry, extension &amp; settlement</p>
+                <ul class="mt-4 divide-y divide-stone-100 dark:divide-white/10">
+                  <li class="flex items-center justify-between py-2.5 text-sm font-medium text-stone-900 dark:text-sand">Spouse &amp; Civil Partner Visa<svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg></li>
+                  <li class="flex items-center justify-between py-2.5 text-sm font-medium text-stone-900 dark:text-sand">Unmarried Partner Visa<svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg></li>
+                  <li class="flex items-center justify-between py-2.5 text-sm font-medium text-stone-900 dark:text-sand">Fianc&eacute;(e) Visa<svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg></li>
+                  <li class="flex items-center justify-between py-2.5 text-sm font-medium text-stone-900 dark:text-sand">Parent &amp; Child Visas<svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg></li>
+                  <li class="flex items-center justify-between py-2.5 text-sm font-medium text-stone-900 dark:text-sand">ILR &amp; British Citizenship<svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3: Student & Graduate -->
+        <article data-slide data-active="false" role="group" aria-roledescription="slide" aria-label="3 of 3" class="group/slide relative col-start-1 row-start-1 opacity-0 transition-opacity duration-1000 ease-out motion-reduce:transition-none data-[active=true]:z-10 data-[active=true]:opacity-100">
+          <div class="absolute inset-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=80"
+                 srcset="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=75 800w,
+                         https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80 1400w,
+                         https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=80 2000w"
+                 sizes="100vw" alt="Students working together on laptops in a university library" loading="lazy"
+                 class="h-full w-full scale-110 object-cover transition-transform duration-[7000ms] ease-out motion-reduce:transition-none group-data-[active=true]/slide:scale-100">
+          </div>
+          <div class="absolute inset-0 bg-cream/80 lg:bg-transparent dark:lg:bg-transparent lg:bg-gradient-to-r lg:from-cream/90 lg:via-cream/65 lg:to-cream/10 dark:bg-night/80 dark:lg:from-night/90 dark:lg:via-night/65 dark:lg:to-night/10"></div>
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cream/50 to-transparent dark:from-night/50"></div>
+
+          <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-28 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-12 lg:px-8 lg:pb-28 lg:pt-32">
+            <div class="lg:col-span-7">
+              <p class="inline-flex translate-y-6 items-center gap-2 rounded-full border border-rose/40 bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-150 dark:bg-night-card/80 dark:text-sand">
+                <span class="h-1.5 w-1.5 rounded-full bg-rose"></span> Study &amp; Graduate Routes
+              </p>
+              <h2 class="mt-5 translate-y-6 font-serif text-[2rem] font-bold leading-[1.12] text-stone-900 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-300 sm:text-[2.75rem] lg:text-5xl dark:text-sand">
+                Study in the UK. <span class="relative text-burgundy dark:text-sand">Build Your Future Here.<svg class="absolute -bottom-2 left-0 h-3 w-full text-rose" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+              </h2>
+              <p class="mt-5 max-w-xl translate-y-6 text-base leading-relaxed text-stone-700 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-[450ms] sm:text-lg dark:text-stone-200">
+                Student visas, the Graduate route and switching into skilled work, with clear advice at every stage.
+              </p>
+              <div class="mt-8 flex translate-y-6 flex-col gap-3 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-y-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-[650ms] sm:flex-row">
+                <a href="#consultation" class="inline-flex items-center justify-center gap-2 rounded-lg bg-burgundy px-7 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-burgundy/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy/90 hover:shadow-xl hover:shadow-burgundy/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose dark:shadow-black/40 dark:hover:shadow-black/40">
+                  Speak to an Advisor
+                  <svg class="h-4 w-4 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Info card -->
+            <div class="hidden translate-x-8 opacity-0 transition-all duration-700 group-data-[active=true]/slide:translate-x-0 group-data-[active=true]/slide:opacity-100 group-data-[active=true]/slide:delay-500 lg:col-span-5 lg:block">
+              <div class="ml-auto max-w-sm rounded-2xl border border-white/60 bg-white/90 p-6 shadow-2xl shadow-burgundy/15 backdrop-blur-md dark:border-white/10 dark:bg-night-card/90 dark:shadow-black/40">
+                <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-sand">Your UK study journey</h3>
+                <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">We support you at every step</p>
+                <ol class="relative mt-5 space-y-4 border-l-2 border-dashed border-rose/50 pl-6">
+                  <li class="relative"><span class="absolute -left-[33px] top-0.5 h-4 w-4 rounded-full border-4 border-white bg-burgundy ring-1 ring-burgundy dark:border-night-card"></span><p class="text-sm font-semibold text-stone-900 dark:text-sand">Student Visa</p><p class="text-xs text-stone-500 dark:text-stone-400">CAS, funds &amp; application</p></li>
+                  <li class="relative"><span class="absolute -left-[33px] top-0.5 h-4 w-4 rounded-full border-4 border-white bg-burgundy ring-1 ring-burgundy dark:border-night-card"></span><p class="text-sm font-semibold text-stone-900 dark:text-sand">Graduate Route</p><p class="text-xs text-stone-500 dark:text-stone-400">Stay and work after your degree</p></li>
+                  <li class="relative"><span class="absolute -left-[33px] top-0.5 h-4 w-4 rounded-full border-4 border-white bg-burgundy ring-1 ring-burgundy dark:border-night-card"></span><p class="text-sm font-semibold text-stone-900 dark:text-sand">Skilled Worker</p><p class="text-xs text-stone-500 dark:text-stone-400">Switch with a sponsoring employer</p></li>
+                  <li class="relative"><span class="absolute -left-[33px] top-0.5 h-4 w-4 rounded-full border-4 border-white bg-rose ring-1 ring-rose dark:border-night-card"></span><p class="text-sm font-semibold text-stone-900 dark:text-sand">Settlement</p><p class="text-xs text-stone-500 dark:text-stone-400">Long-term route to ILR</p></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Carousel controls -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-12 z-20">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div class="pointer-events-auto flex items-center gap-4">
+            <div class="flex items-center gap-2" role="group" aria-label="Choose slide">
+              <button type="button" data-dot="0" data-active="true" aria-label="Go to slide 1: Work visas" class="h-2.5 w-2.5 rounded-full bg-burgundy/25 transition-all duration-300 hover:bg-burgundy/50 data-[active=true]:w-8 data-[active=true]:bg-burgundy dark:data-[active=true]:bg-rose dark:bg-sand/25 dark:hover:bg-sand/50"></button>
+              <button type="button" data-dot="1" data-active="false" aria-label="Go to slide 2: Family visas" class="h-2.5 w-2.5 rounded-full bg-burgundy/25 transition-all duration-300 hover:bg-burgundy/50 data-[active=true]:w-8 data-[active=true]:bg-burgundy dark:data-[active=true]:bg-rose dark:bg-sand/25 dark:hover:bg-sand/50"></button>
+              <button type="button" data-dot="2" data-active="false" aria-label="Go to slide 3: Student visas" class="h-2.5 w-2.5 rounded-full bg-burgundy/25 transition-all duration-300 hover:bg-burgundy/50 data-[active=true]:w-8 data-[active=true]:bg-burgundy dark:data-[active=true]:bg-rose dark:bg-sand/25 dark:hover:bg-sand/50"></button>
+            </div>
+            <p class="font-serif text-sm font-semibold tabular-nums text-stone-900 dark:text-sand" aria-hidden="true"><span id="hero-current">01</span> <span class="text-burgundy/40dark:text-sand/40">/ 03</span></p>
+          </div>
+          <div class="pointer-events-auto flex items-center gap-2.5">
+            <button id="hero-prev" type="button" aria-label="Previous slide" class="flex h-11 w-11 items-center justify-center rounded-full border border-burgundy/15 bg-white/90 text-stone-900 shadow-md backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy hover:bg-burgundy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose dark:border-white/15 dark:bg-night-card/90 dark:text-sand dark:hover:border-sand">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </button>
+            <button id="hero-next" type="button" aria-label="Next slide" class="flex h-11 w-11 items-center justify-center rounded-full border border-burgundy/15 bg-white/90 text-stone-900 shadow-md backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy hover:bg-burgundy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose dark:border-white/15 dark:bg-night-card/90 dark:text-sand dark:hover:border-sand">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="relative z-20 mx-auto -mt-10 max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 divide-y divide-stone-100 rounded-2xl border border-stone-100 bg-white shadow-xl shadow-burgundy/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x dark:divide-white/10 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
+        <div class="flex items-start gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand text-burgundy dark:bg-rose/15 dark:text-sand">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          </span>
+          <div><p class="font-semibold text-stone-900 dark:text-sand">IAA Regulated</p><p class="mt-0.5 text-sm text-stone-500 dark:text-stone-400">Advisers authorised by the Immigration Advice Authority</p></div>
+        </div>
+        <div class="flex items-start gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand text-burgundy dark:bg-rose/15 dark:text-sand">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/></svg>
+          </span>
+          <div><p class="font-semibold text-stone-900 dark:text-sand">Fixed, Transparent Fees</p><p class="mt-0.5 text-sm text-stone-500 dark:text-stone-400">A clear quote upfront, with no hidden costs</p></div>
+        </div>
+        <div class="flex items-start gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand text-burgundy dark:bg-rose/15 dark:text-sand">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>
+          </span>
+          <div><p class="font-semibold text-stone-900 dark:text-sand">UK-Wide &amp; Overseas</p><p class="mt-0.5 text-sm text-stone-500 dark:text-stone-400">Video consultations wherever you are</p></div>
+        </div>
+        <div class="flex items-start gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand text-burgundy dark:bg-rose/15 dark:text-sand">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+          </span>
+          <div><p class="font-semibold text-stone-900 dark:text-sand">Fast Response</p><p class="mt-0.5 text-sm text-stone-500 dark:text-stone-400">We reply within one working day</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1. UK Visas ===================== -->
+  <section id="uk-visas" class="scroll-mt-24 overflow-hidden bg-cream py-20 dark:bg-night lg:py-28" aria-labelledby="uk-visas-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div class="lg:col-span-7" data-reveal="left">
+          <p class="flex items-center gap-3 text-sm font-semibold text-burgundy dark:text-rose"><span class="h-px w-10 bg-burgundy dark:bg-rose"></span>UK Visas</p>
+          <h2 id="uk-visas-title" class="mt-4 text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">UK visa applications, handled end to end</h2>
+        </div>
+        <div class="lg:col-span-5" data-reveal="right" style="--d:150ms">
+          <p class="text-base leading-relaxed text-stone-600 dark:text-stone-300">Work, family, study or visit: we check your eligibility, prepare your evidence and submit a complete application.</p>
+        </div>
+      </div>
+
+      <!-- Key figures -->
+      <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 dark:border-white/10 dark:bg-white/10 lg:grid-cols-4">
+        <div class="flex flex-col-reverse gap-2 bg-white p-6 dark:bg-night-card sm:p-8" data-reveal style="--d:0ms">
+          <dt class="text-sm leading-snug text-stone-500 dark:text-stone-400">General salary threshold for Skilled Worker visas</dt>
+          <dd class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl"><span data-count="41700" data-prefix="&pound;">&pound;41,700</span></dd>
+        </div>
+        <div class="flex flex-col-reverse gap-2 bg-white p-6 dark:bg-night-card sm:p-8" data-reveal style="--d:100ms">
+          <dt class="text-sm leading-snug text-stone-500 dark:text-stone-400">Minimum income for spouse &amp; partner visas</dt>
+          <dd class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl"><span data-count="29000" data-prefix="&pound;">&pound;29,000</span></dd>
+        </div>
+        <div class="flex flex-col-reverse gap-2 bg-white p-6 dark:bg-night-card sm:p-8" data-reveal style="--d:200ms">
+          <dt class="text-sm leading-snug text-stone-500 dark:text-stone-400">English level for new Skilled Worker applicants</dt>
+          <dd class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl">B2</dd>
+        </div>
+        <div class="flex flex-col-reverse gap-2 bg-white p-6 dark:bg-night-card sm:p-8" data-reveal style="--d:300ms">
+          <dt class="text-sm leading-snug text-stone-500 dark:text-stone-400">Graduate visa length from 1 January 2027</dt>
+          <dd class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl"><span data-count="18" data-suffix=" months">18 months</span></dd>
+        </div>
+      </dl>
+      <p class="mt-4 text-xs text-stone-500 dark:text-stone-400" data-reveal>Figures correct as of December 2026 and subject to change.</p>
+
+      <!-- Visa route cards -->
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div data-reveal style="--d:0ms">
+          <article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-burgundy/30 hover:shadow-2xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:border-rose/40 dark:hover:shadow-black/40">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+              </span>
+              <span class="text-sm font-medium text-stone-300 dark:text-stone-600">01</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Skilled Worker Visa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">For professionals with a UK job offer.</p>
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-5 dark:border-white/10">
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Salary of &pound;41,700 or the going rate, if higher</li>
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>English at B2 level for new applicants</li>
+            </ul>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy dark:text-rose">Enquire about this visa <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+          </article>
+        </div>
+
+        <div data-reveal style="--d:120ms">
+          <article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-burgundy/30 hover:shadow-2xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:border-rose/40 dark:hover:shadow-black/40">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+              </span>
+              <span class="text-sm font-medium text-stone-300 dark:text-stone-600">02</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Spouse &amp; Partner Visa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Join a British or settled partner in the UK.</p>
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-5 dark:border-white/10">
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Minimum income of &pound;29,000 a year</li>
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Evidence of a genuine relationship</li>
+            </ul>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy dark:text-rose">Enquire about this visa <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+          </article>
+        </div>
+
+        <div data-reveal style="--d:240ms">
+          <article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-burgundy/30 hover:shadow-2xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:border-rose/40 dark:hover:shadow-black/40">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>
+              </span>
+              <span class="text-sm font-medium text-stone-300 dark:text-stone-600">03</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Student Visa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Study at a UK university or college.</p>
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-5 dark:border-white/10">
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Unconditional offer &amp; CAS from a licensed sponsor</li>
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Proof of funds for course fees &amp; living costs</li>
+            </ul>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy dark:text-rose">Enquire about this visa <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+          </article>
+        </div>
+
+        <div data-reveal style="--d:0ms">
+          <article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-burgundy/30 hover:shadow-2xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:border-rose/40 dark:hover:shadow-black/40">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
+              </span>
+              <span class="text-sm font-medium text-stone-300 dark:text-stone-600">04</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Graduate Visa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Stay and work in the UK after your degree.</p>
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-5 dark:border-white/10">
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>No job offer or sponsor needed</li>
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>18 months for applications from 1 January 2027</li>
+            </ul>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy dark:text-rose">Enquire about this visa <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+          </article>
+        </div>
+
+        <div data-reveal style="--d:120ms">
+          <article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-burgundy/30 hover:shadow-2xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:border-rose/40 dark:hover:shadow-black/40">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+              </span>
+              <span class="text-sm font-medium text-stone-300 dark:text-stone-600">05</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Standard Visitor Visa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">For holidays, family visits and business trips.</p>
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-5 dark:border-white/10">
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Stay for up to 6 months per visit</li>
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Clear evidence you will leave at the end of your visit</li>
+            </ul>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy dark:text-rose">Enquire about this visa <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+          </article>
+        </div>
+
+        <div data-reveal style="--d:240ms">
+          <article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-burgundy/30 hover:shadow-2xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:border-rose/40 dark:hover:shadow-black/40">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+              </span>
+              <span class="text-sm font-medium text-stone-300 dark:text-stone-600">06</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">ILR &amp; British Citizenship</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Settle permanently and become British.</p>
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-5 dark:border-white/10">
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Qualifying residence &amp; time spent outside the UK</li>
+              <li class="flex gap-2.5 text-sm text-stone-700 dark:text-stone-200"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Life in the UK test &amp; English requirement</li>
+            </ul>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy dark:text-rose">Enquire about this visa <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. Schengen Visit Visa ===================== -->
+  <section id="schengen" class="scroll-mt-24 overflow-hidden bg-white py-20 dark:bg-night-card lg:py-28" aria-labelledby="schengen-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid items-center gap-16 lg:grid-cols-2">
+        <!-- Image with floating figures -->
+        <div class="relative mb-8 lg:mb-0" data-reveal="left">
+          <div class="relative h-80 overflow-hidden rounded-3xl sm:h-[28rem] lg:h-[34rem]">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80" alt="The Eiffel Tower and the River Seine in Paris at dusk" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/50 via-transparent to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-8 left-4 right-4 grid grid-cols-3 gap-3 sm:left-8 sm:right-8">
+            <div class="rounded-2xl bg-white p-4 text-center shadow-xl shadow-stone-900/10 dark:bg-night dark:shadow-black/40" data-reveal="zoom" style="--d:300ms">
+              <p class="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-3xl"><span data-count="29">29</span></p>
+              <p class="mt-1 text-[11px] leading-tight text-stone-500 dark:text-stone-400 sm:text-xs">countries, one visa</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 text-center shadow-xl shadow-stone-900/10 dark:bg-night dark:shadow-black/40" data-reveal="zoom" style="--d:450ms">
+              <p class="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-3xl"><span data-count="90">90</span></p>
+              <p class="mt-1 text-[11px] leading-tight text-stone-500 dark:text-stone-400 sm:text-xs">days in any 180</p>
+            </div>
+            <div class="rounded-2xl bg-burgundy p-4 text-center shadow-xl shadow-burgundy/20" data-reveal="zoom" style="--d:600ms">
+              <p class="text-2xl font-semibold tracking-tight text-cream sm:text-3xl"><span data-count="15">15</span></p>
+              <p class="mt-1 text-[11px] leading-tight text-cream/80 sm:text-xs">days usual decision</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div>
+          <p class="flex items-center gap-3 text-sm font-semibold text-burgundy dark:text-rose" data-reveal><span class="h-px w-10 bg-burgundy dark:bg-rose"></span>Schengen Visit Visa</p>
+          <h2 id="schengen-title" class="mt-4 text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]" data-reveal style="--d:100ms">Schengen visas for UK residents</h2>
+          <p class="mt-5 leading-relaxed text-stone-600 dark:text-stone-300" data-reveal style="--d:200ms">Living in the UK on a non-EU passport? One Schengen visa covers short stays in all 29 countries, and we help you apply to the right embassy.</p>
+
+          <div class="mt-6 flex gap-3 rounded-xl border border-stone-200 bg-cream p-4 text-sm text-stone-700 dark:border-white/10 dark:bg-white/5 dark:text-stone-300" data-reveal style="--d:300ms">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z" clip-rule="evenodd"/></svg>
+            <p>British passport holders don't need a Schengen visa for short stays.</p>
+          </div>
+
+          <ul class="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <li class="flex gap-2.5 text-sm font-medium text-stone-800 dark:text-stone-200" data-reveal style="--d:0ms"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Choosing the correct embassy</li>
+            <li class="flex gap-2.5 text-sm font-medium text-stone-800 dark:text-stone-200" data-reveal style="--d:80ms"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Application form completed</li>
+            <li class="flex gap-2.5 text-sm font-medium text-stone-800 dark:text-stone-200" data-reveal style="--d:160ms"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Cover letter &amp; travel itinerary</li>
+            <li class="flex gap-2.5 text-sm font-medium text-stone-800 dark:text-stone-200" data-reveal style="--d:320ms"><svg class="mt-0.5 h-4 w-4 shrink-0 text-burgundy dark:text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>Insurance &amp; bank statement checks</li>
+          </ul>
+
+          <a href="#consultation" class="mt-9 inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-burgundy/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy/90 hover:shadow-xl" data-reveal style="--d:200ms">
+            Start Your Schengen Application
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Documents + key facts -->
+      <div class="mt-24 grid gap-6 lg:grid-cols-3">
+        <div class="rounded-3xl border border-stone-200 bg-cream p-7 dark:border-white/10 dark:bg-white/5 sm:p-10 lg:col-span-2" data-reveal>
+          <h3 class="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Documents you will usually need</h3>
+          <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">We give you the exact list for your embassy.</p>
+          <ol class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            <li class="flex gap-4" data-reveal style="--d:0ms"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-burgundy ring-1 ring-stone-200 dark:bg-night-card dark:text-rose dark:ring-white/10">1</span><p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300"><span class="font-semibold text-stone-900 dark:text-stone-50">Valid passport</span> under 10 years old</p></li>
+            <li class="flex gap-4" data-reveal style="--d:80ms"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-burgundy ring-1 ring-stone-200 dark:bg-night-card dark:text-rose dark:ring-white/10">2</span><p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300"><span class="font-semibold text-stone-900 dark:text-stone-50">Proof of UK residence</span>, e.g. eVisa</p></li>
+            <li class="flex gap-4" data-reveal style="--d:160ms"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-burgundy ring-1 ring-stone-200 dark:bg-night-card dark:text-rose dark:ring-white/10">3</span><p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300"><span class="font-semibold text-stone-900 dark:text-stone-50">Application form</span> and photos</p></li>
+            <li class="flex gap-4" data-reveal style="--d:240ms"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-burgundy ring-1 ring-stone-200 dark:bg-night-card dark:text-rose dark:ring-white/10">4</span><p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300"><span class="font-semibold text-stone-900 dark:text-stone-50">Travel insurance</span> with &euro;30,000+ cover</p></li>
+            <li class="flex gap-4" data-reveal style="--d:320ms"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-burgundy ring-1 ring-stone-200 dark:bg-night-card dark:text-rose dark:ring-white/10">5</span><p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300"><span class="font-semibold text-stone-900 dark:text-stone-50">Flight &amp; hotel</span> bookings</p></li>
+            <li class="flex gap-4" data-reveal style="--d:400ms"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-burgundy ring-1 ring-stone-200 dark:bg-night-card dark:text-rose dark:ring-white/10">6</span><p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300"><span class="font-semibold text-stone-900 dark:text-stone-50">Recent bank statements</span></p></li>
+          </ol>
+        </div>
+
+        <div class="flex flex-col rounded-3xl bg-burgundy p-7 text-cream sm:p-10" data-reveal="right" style="--d:150ms">
+          <h3 class="text-2xl font-semibold tracking-tight">Key facts</h3>
+          <dl class="mt-8 flex-1 space-y-6">
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-cream/60">When to apply</dt><dd class="mt-1 text-sm leading-relaxed">6 months to 15 days before travel</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-cream/60">Decision time</dt><dd class="mt-1 text-sm leading-relaxed">Usually within 15 days</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-cream/60">Visa fee</dt><dd class="mt-1 text-sm leading-relaxed">&euro;90 adults, &euro;45 children aged 6 to 11</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-cream/60">Where to apply</dt><dd class="mt-1 text-sm leading-relaxed">Embassy of your main destination</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Process -->
+      <div class="mt-24">
+        <h3 class="text-center text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-3xl" data-reveal>How your Schengen application works</h3>
+        <div class="relative mt-14">
+          <div class="absolute left-6 right-[calc(25%-3rem)] top-6 hidden h-0.5 bg-stone-200 dark:bg-white/10 lg:block" aria-hidden="true">
+            <div class="h-full w-full bg-burgundy dark:bg-rose" data-reveal="line-x" style="--d:200ms"></div>
+          </div>
+          <ol class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            <li class="relative" data-reveal style="--d:0ms">
+              <span class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-burgundy bg-white text-base font-semibold text-burgundy dark:border-rose dark:bg-night-card dark:text-rose">1</span>
+              <h4 class="mt-5 text-lg font-semibold text-stone-900 dark:text-stone-50">Free assessment</h4>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Right embassy, visa type and timing.</p>
+            </li>
+            <li class="relative" data-reveal style="--d:250ms">
+              <span class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-burgundy bg-white text-base font-semibold text-burgundy dark:border-rose dark:bg-night-card dark:text-rose">2</span>
+              <h4 class="mt-5 text-lg font-semibold text-stone-900 dark:text-stone-50">Your file is prepared</h4>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Form, cover letter and documents checked.</p>
+            </li>
+            <li class="relative" data-reveal style="--d:500ms">
+              <span class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-burgundy bg-white text-base font-semibold text-burgundy dark:border-rose dark:bg-night-card dark:text-rose">3</span>
+              <h4 class="mt-5 text-lg font-semibold text-stone-900 dark:text-stone-50">Appointment &amp; biometrics</h4>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Visit VFS, TLScontact or BLS with your file.</p>
+            </li>
+            <li class="relative" data-reveal style="--d:750ms">
+              <span class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-burgundy bg-burgundy text-base font-semibold text-cream dark:border-rose dark:bg-rose dark:text-white">4</span>
+              <h4 class="mt-5 text-lg font-semibold text-stone-900 dark:text-stone-50">Decision</h4>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Your passport is returned with the decision.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. Document Checking ===================== -->
+  <section id="document-checking" class="scroll-mt-24 overflow-hidden bg-cream py-20 dark:bg-night lg:py-28" aria-labelledby="documents-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="flex items-center justify-center gap-3 text-sm font-semibold text-burgundy dark:text-rose" data-reveal><span class="h-px w-10 bg-burgundy dark:bg-rose"></span>Document Checking<span class="h-px w-10 bg-burgundy dark:bg-rose"></span></p>
+        <h2 id="documents-title" class="mt-4 text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]" data-reveal style="--d:100ms">An expert review before you submit</h2>
+        <p class="mt-5 text-base leading-relaxed text-stone-600 dark:text-stone-300 sm:text-lg" data-reveal style="--d:200ms">Applying yourself? We check your form and documents line by line before you submit.</p>
+      </div>
+
+      <div class="mt-16 grid gap-8 lg:grid-cols-12">
+        <!-- What we check -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <div data-reveal="zoom" style="--d:0ms"><div class="group h-full rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:shadow-black/40">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg></span>
+            <h3 class="mt-5 font-semibold text-stone-900 dark:text-stone-50">Application form</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Every answer checked for accuracy.</p>
+          </div></div>
+          <div data-reveal="zoom" style="--d:100ms"><div class="group h-full rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:shadow-black/40">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></span>
+            <h3 class="mt-5 font-semibold text-stone-900 dark:text-stone-50">Financial evidence</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Bank statements and payslips reviewed.</p>
+          </div></div>
+          <div data-reveal="zoom" style="--d:200ms"><div class="group h-full rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:shadow-black/40">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg></span>
+            <h3 class="mt-5 font-semibold text-stone-900 dark:text-stone-50">Supporting documents</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Gaps and missing items flagged.</p>
+          </div></div>
+          <div data-reveal="zoom" style="--d:300ms"><div class="group h-full rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:shadow-black/40">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802"/></svg></span>
+            <h3 class="mt-5 font-semibold text-stone-900 dark:text-stone-50">Translations</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Certified translations checked.</p>
+          </div></div>
+          <div data-reveal="zoom" style="--d:400ms"><div class="group h-full rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:shadow-black/40">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></span>
+            <h3 class="mt-5 font-semibold text-stone-900 dark:text-stone-50">Relationship &amp; sponsor evidence</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Relationship and sponsor documents reviewed.</p>
+          </div></div>
+          <div data-reveal="zoom" style="--d:500ms"><div class="group h-full rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-burgundy/10 dark:border-white/10 dark:bg-night-card dark:hover:shadow-black/40">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-hover:bg-burgundy group-hover:text-cream dark:bg-rose/15 dark:text-rose dark:group-hover:bg-rose dark:group-hover:text-white"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg></span>
+            <h3 class="mt-5 font-semibold text-stone-900 dark:text-stone-50">Travel history &amp; ties</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Your travel history presented clearly.</p>
+          </div></div>
+        </div>
+
+        <!-- How it works -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-stone-200 bg-white p-7 shadow-xl shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/30 sm:p-9 lg:sticky lg:top-28" data-reveal="right">
+            <h3 class="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">How it works</h3>
+            <ol class="relative mt-8 space-y-8">
+              <div class="absolute bottom-3 left-[19px] top-3 w-0.5 bg-stone-200 dark:bg-white/10" aria-hidden="true">
+                <div class="h-full w-full bg-burgundy dark:bg-rose" data-reveal="line-y" style="--d:300ms"></div>
+              </div>
+              <li class="relative flex gap-5" data-reveal style="--d:150ms">
+                <span class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-burgundy bg-white text-sm font-semibold text-burgundy dark:border-rose dark:bg-night-card dark:text-rose">1</span>
+                <div><h4 class="font-semibold text-stone-900 dark:text-stone-50">Send your documents</h4><p class="mt-1 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Share your draft securely.</p></div>
+              </li>
+              <li class="relative flex gap-5" data-reveal style="--d:350ms">
+                <span class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-burgundy bg-white text-sm font-semibold text-burgundy dark:border-rose dark:bg-night-card dark:text-rose">2</span>
+                <div><h4 class="font-semibold text-stone-900 dark:text-stone-50">Expert review</h4><p class="mt-1 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Checked against the rules.</p></div>
+              </li>
+              <li class="relative flex gap-5" data-reveal style="--d:550ms">
+                <span class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-burgundy bg-white text-sm font-semibold text-burgundy dark:border-rose dark:bg-night-card dark:text-rose">3</span>
+                <div><h4 class="font-semibold text-stone-900 dark:text-stone-50">Written report</h4><p class="mt-1 text-sm leading-relaxed text-stone-600 dark:text-stone-300">A clear list of fixes.</p></div>
+              </li>
+              <li class="relative flex gap-5" data-reveal style="--d:750ms">
+                <span class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-burgundy bg-burgundy text-sm font-semibold text-cream dark:border-rose dark:bg-rose dark:text-white">4</span>
+                <div><h4 class="font-semibold text-stone-900 dark:text-stone-50">Follow-up call, then submit</h4><p class="mt-1 text-sm leading-relaxed text-stone-600 dark:text-stone-300">Then apply with confidence.</p></div>
+              </li>
+            </ol>
+            <a href="#consultation" class="mt-9 flex w-full items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-burgundy/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy/90 hover:shadow-xl">
+              Get Your Documents Checked
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common refusal reasons -->
+      <div class="mt-16 rounded-3xl border border-stone-200 bg-white p-7 dark:border-white/10 dark:bg-night-card sm:p-10" data-reveal>
+        <div class="lg:flex lg:items-start lg:gap-12">
+          <div class="lg:w-1/3">
+            <h3 class="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Common reasons applications are refused</h3>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">Most of these can be spotted and fixed before you apply.</p>
+          </div>
+          <ul class="mt-6 grid flex-1 gap-3 sm:grid-cols-2 lg:mt-0">
+            <li class="flex items-center gap-3 rounded-xl bg-cream px-4 py-3 text-sm font-medium text-stone-800 dark:bg-white/5 dark:text-stone-200" data-reveal style="--d:0ms"><svg class="h-4 w-4 shrink-0 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>Missing or incomplete documents</li>
+            <li class="flex items-center gap-3 rounded-xl bg-cream px-4 py-3 text-sm font-medium text-stone-800 dark:bg-white/5 dark:text-stone-200" data-reveal style="--d:80ms"><svg class="h-4 w-4 shrink-0 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>Bank statements that don't meet the rules</li>
+            <li class="flex items-center gap-3 rounded-xl bg-cream px-4 py-3 text-sm font-medium text-stone-800 dark:bg-white/5 dark:text-stone-200" data-reveal style="--d:160ms"><svg class="h-4 w-4 shrink-0 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>Dates or details that don't match</li>
+            <li class="flex items-center gap-3 rounded-xl bg-cream px-4 py-3 text-sm font-medium text-stone-800 dark:bg-white/5 dark:text-stone-200" data-reveal style="--d:240ms"><svg class="h-4 w-4 shrink-0 text-rose" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>Documents without certified translations</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Help banner -->
+      <div class="relative mt-16 overflow-hidden rounded-3xl bg-burgundy px-6 py-10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:px-14" data-reveal="zoom">
+        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-white/5"></div>
+        <div class="relative max-w-2xl">
+          <h3 class="text-2xl font-semibold tracking-tight text-cream sm:text-3xl">Not sure which service you need?</h3>
+          <p class="mt-3 text-sand/90">Book a free 15-minute call and we'll point you to the right option.</p>
+        </div>
+        <div class="relative mt-7 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
+          <a href="#consultation" class="inline-flex items-center justify-center rounded-full bg-cream px-7 py-3.5 text-sm font-semibold text-burgundy shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-sand hover:shadow-xl">Book Free Consultation</a>
+          <a href="#consultation" class="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Process (expanding panels, GSAP) ===================== -->
+  <section id="process" class="scroll-mt-24 overflow-hidden bg-white py-20 dark:bg-night-card lg:py-28" aria-labelledby="process-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div class="lg:col-span-7" data-reveal="left">
+          <p class="flex items-center gap-3 text-sm font-semibold text-burgundy dark:text-rose"><span class="h-px w-10 bg-burgundy dark:bg-rose"></span>Our Process</p>
+          <h2 id="process-title" class="mt-4 text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]">Five steps from first call to decision</h2>
+        </div>
+        <div class="lg:col-span-5" data-reveal="right" style="--d:150ms">
+          <p class="text-base leading-relaxed text-stone-600 dark:text-stone-300">The same clear process for every case, so you always know what's next.</p>
+        </div>
+      </div>
+
+      <div id="process-accordion" class="pp-wrap mt-14">
+
+        <!-- 01 -->
+        <article class="pp" data-active="true" style="--c:#241C1E">
+          <button type="button" class="pp-head" aria-expanded="true" aria-controls="pp-body-1" id="pp-head-1">
+            <span class="pp-num">01</span>
+            <span class="pp-title">Free Assessment</span>
+            <svg class="pp-chev h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="pp-body" id="pp-body-1" role="region" aria-labelledby="pp-head-1">
+            <div class="pp-inner">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+                <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="chat" aria-hidden="true">
+                  <div class="w-64 sm:w-72">
+                    <div data-g="bubble" class="w-52 rounded-2xl rounded-bl-sm bg-white/15 p-4 ring-1 ring-white/20"><div class="h-2 w-36 rounded-full bg-white/70"></div><div class="mt-2 h-2 w-24 rounded-full bg-white/40"></div></div>
+                    <div data-g="bubble" class="ml-auto mt-3 w-44 rounded-2xl rounded-br-sm bg-white p-4 shadow-lg"><div class="h-2 w-28 rounded-full bg-[color:var(--c)] opacity-60"></div><div class="mt-2 h-2 w-16 rounded-full bg-[color:var(--c)] opacity-30"></div></div>
+                    <div data-g="bubble" class="mt-3 inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm bg-white/15 px-4 py-3 ring-1 ring-white/20"><span data-g="dot" class="h-2 w-2 rounded-full bg-white"></span><span data-g="dot" class="h-2 w-2 rounded-full bg-white"></span><span data-g="dot" class="h-2 w-2 rounded-full bg-white"></span></div>
+                  </div>
+                </div>
+                <div class="mt-6 max-w-md">
+                  <p data-anim class="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Step 01 &middot; 15 minutes</p>
+                  <h3 data-anim class="mt-3 hidden text-3xl font-semibold tracking-tight lg:block lg:text-4xl">Free Assessment</h3>
+                  <p data-anim class="mt-3 text-[15px] leading-relaxed text-white/85">A short call to confirm your eligibility, best route and timeline.</p>
+                  <a data-anim href="#consultation" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--c)] transition-transform duration-300 hover:-translate-y-0.5">Book Your Free Call <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="pp" data-active="false" style="--c:#800020">
+          <button type="button" class="pp-head" aria-expanded="false" aria-controls="pp-body-2" id="pp-head-2">
+            <span class="pp-num">02</span>
+            <span class="pp-title">Quote &amp; Checklist</span>
+            <svg class="pp-chev h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="pp-body" id="pp-body-2" role="region" aria-labelledby="pp-head-2">
+            <div class="pp-inner">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+                <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="checklist" aria-hidden="true">
+                  <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                    <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
+                    <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
+                    <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
+                    <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
+                    <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
+                    <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
+                  </div>
+                </div>
+                <div class="mt-6 max-w-md">
+                  <p data-anim class="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Step 02 &middot; Fixed fee</p>
+                  <h3 data-anim class="mt-3 hidden text-3xl font-semibold tracking-tight lg:block lg:text-4xl">Quote &amp; Checklist</h3>
+                  <p data-anim class="mt-3 text-[15px] leading-relaxed text-white/85">A fixed-fee quote and a personal document checklist.</p>
+                  <a data-anim href="#uk-visas" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--c)] transition-transform duration-300 hover:-translate-y-0.5">See Our Services <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="pp" data-active="false" style="--c:#5B3F9E">
+          <button type="button" class="pp-head" aria-expanded="false" aria-controls="pp-body-3" id="pp-head-3">
+            <span class="pp-num">03</span>
+            <span class="pp-title">Application Preparation</span>
+            <svg class="pp-chev h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="pp-body" id="pp-body-3" role="region" aria-labelledby="pp-head-3">
+            <div class="pp-inner">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+                <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="document" aria-hidden="true">
+                  <div class="w-60 rounded-2xl bg-white p-5 shadow-2xl shadow-black/20 sm:w-64">
+                    <div class="flex items-center gap-3"><span class="h-8 w-8 rounded-full bg-[color:var(--c)] opacity-20"></span><div><div class="h-2 w-20 rounded-full bg-stone-300"></div><div class="mt-1.5 h-2 w-12 rounded-full bg-stone-200"></div></div></div>
+                    <div class="mt-5 space-y-2.5">
+                      <div data-g="line" class="h-2 w-full rounded-full bg-stone-200"></div>
+                      <div data-g="line" class="h-2 w-11/12 rounded-full bg-stone-200"></div>
+                      <div data-g="line" class="h-2 w-full rounded-full bg-stone-200"></div>
+                      <div data-g="line" class="h-2 w-3/4 rounded-full bg-stone-200"></div>
+                    </div>
+                    <div class="mt-5 flex items-center justify-between text-[11px] font-semibold text-stone-500"><span>Preparing</span><span data-g="pct">0%</span></div>
+                    <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-stone-100"><div data-g="bar" class="h-full w-0 rounded-full bg-[color:var(--c)]"></div></div>
+                  </div>
+                </div>
+                <div class="mt-6 max-w-md">
+                  <p data-anim class="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Step 03 &middot; Done for you</p>
+                  <h3 data-anim class="mt-3 hidden text-3xl font-semibold tracking-tight lg:block lg:text-4xl">Application Preparation</h3>
+                  <p data-anim class="mt-3 text-[15px] leading-relaxed text-white/85">We prepare your forms, cover letter and evidence.</p>
+                  <a data-anim href="#document-checking" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--c)] transition-transform duration-300 hover:-translate-y-0.5">What We Check <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="pp" data-active="false" style="--c:#0E6655">
+          <button type="button" class="pp-head" aria-expanded="false" aria-controls="pp-body-4" id="pp-head-4">
+            <span class="pp-num">04</span>
+            <span class="pp-title">Submission &amp; Biometrics</span>
+            <svg class="pp-chev h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="pp-body" id="pp-body-4" role="region" aria-labelledby="pp-head-4">
+            <div class="pp-inner">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+                <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="submit" aria-hidden="true">
+                  <div class="relative h-40 w-40">
+                    <svg class="h-40 w-40 -rotate-90" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
+                      <circle data-g="ring" cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span data-g="ring-pct" class="text-3xl font-semibold">0%</span>
+                      <span class="text-[11px] font-medium uppercase tracking-wider text-white/70">Submitted</span>
+                    </div>
+                    <svg data-g="plane" class="absolute -right-6 -top-4 h-9 w-9 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+                  </div>
+                </div>
+                <div class="mt-6 max-w-md">
+                  <p data-anim class="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Step 04 &middot; Submitted</p>
+                  <h3 data-anim class="mt-3 hidden text-3xl font-semibold tracking-tight lg:block lg:text-4xl">Submission &amp; Biometrics</h3>
+                  <p data-anim class="mt-3 text-[15px] leading-relaxed text-white/85">We submit and prepare you for biometrics.</p>
+                  <a data-anim href="#consultation" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--c)] transition-transform duration-300 hover:-translate-y-0.5">Start Your Application <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="pp" data-active="false" style="--c:#9A4513">
+          <button type="button" class="pp-head" aria-expanded="false" aria-controls="pp-body-5" id="pp-head-5">
+            <span class="pp-num">05</span>
+            <span class="pp-title">Decision &amp; Aftercare</span>
+            <svg class="pp-chev h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="pp-body" id="pp-body-5" role="region" aria-labelledby="pp-head-5">
+            <div class="pp-inner">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+                <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="decision" aria-hidden="true">
+                  <div class="relative flex h-44 w-44 items-center justify-center">
+                    <span data-g="ripple" class="absolute inset-4 rounded-full border-2 border-white/40"></span>
+                    <span data-g="ripple" class="absolute inset-4 rounded-full border-2 border-white/40"></span>
+                    <span data-g="spark" class="absolute left-2 top-6 h-2.5 w-2.5 rounded-full bg-white"></span>
+                    <span data-g="spark" class="absolute right-1 top-12 h-2 w-2 rounded-full bg-white/80"></span>
+                    <span data-g="spark" class="absolute bottom-4 left-6 h-2 w-2 rounded-full bg-white/80"></span>
+                    <span data-g="spark" class="absolute bottom-8 right-4 h-3 w-3 rounded-full bg-white"></span>
+                    <div data-g="badge" class="relative flex h-28 w-28 items-center justify-center rounded-full bg-white shadow-2xl shadow-black/25">
+                      <svg class="h-14 w-14 text-[color:var(--c)]" viewBox="0 0 52 52" fill="none"><path data-g="check" d="M14 27 l8 8 l16 -18" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="0"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-6 max-w-md">
+                  <p data-anim class="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Step 05 &middot; Decision</p>
+                  <h3 data-anim class="mt-3 hidden text-3xl font-semibold tracking-tight lg:block lg:text-4xl">Decision &amp; Aftercare</h3>
+                  <p data-anim class="mt-3 text-[15px] leading-relaxed text-white/85">We follow your case to a decision and plan what's next.</p>
+                  <a data-anim href="#consultation" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--c)] transition-transform duration-300 hover:-translate-y-0.5">Book Free Consultation <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQs ===================== -->
+  <section id="faqs" class="relative scroll-mt-24 overflow-hidden bg-cream py-20 dark:bg-night lg:py-28" aria-labelledby="faqs-title">
+    <span class="pointer-events-none absolute -left-6 top-24 select-none font-serif text-[16rem] font-bold leading-none text-burgundy/[0.04] dark:text-white/[0.03]" data-float aria-hidden="true">?</span>
+    <span class="pointer-events-none absolute right-10 top-1/3 select-none font-serif text-[10rem] font-bold leading-none text-burgundy/[0.05] dark:text-white/[0.04]" data-float aria-hidden="true">?</span>
+    <span class="pointer-events-none absolute bottom-10 left-1/3 select-none font-serif text-[12rem] font-bold leading-none text-rose/[0.06] dark:text-rose/[0.05]" data-float aria-hidden="true">?</span>
+    <div class="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+
+      <!-- Left: intro (sticky on desktop) -->
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-32">
+          <p class="flex items-center gap-3 text-sm font-semibold text-burgundy dark:text-rose" data-reveal><span class="h-px w-10 bg-burgundy dark:bg-rose"></span>FAQs</p>
+          <h2 id="faqs-title" class="mt-4 text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]" data-reveal style="--d:100ms">Questions we are asked every day</h2>
+          <p class="mt-5 leading-relaxed text-stone-600 dark:text-stone-300" data-reveal style="--d:200ms">Quick answers to common questions.</p>
+
+          <div class="mt-8 overflow-hidden rounded-3xl bg-burgundy p-7 text-cream" data-reveal="zoom" style="--d:300ms">
+            <div class="flex -space-x-2">
+              <span data-bob class="flex h-10 w-10 items-center justify-center rounded-full bg-sand text-sm font-semibold text-burgundy ring-2 ring-burgundy">S</span>
+              <span data-bob class="flex h-10 w-10 items-center justify-center rounded-full bg-rose text-sm font-semibold text-white ring-2 ring-burgundy">C</span>
+              <span data-bob class="flex h-10 w-10 items-center justify-center rounded-full bg-cream text-burgundy ring-2 ring-burgundy"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg></span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">Still have a question?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-sand/90">Speak to an adviser in a free 15-minute call. No obligation.</p>
+            <a href="#consultation" class="mt-6 inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-burgundy transition-all duration-300 hover:-translate-y-0.5 hover:bg-sand">Ask an Adviser <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: filters + questions -->
+      <div class="lg:col-span-8">
+        <div id="faq-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter questions" data-reveal>
+          <button type="button" data-filter="all" data-active="true" aria-pressed="true" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-white">All questions</button>
+          <button type="button" data-filter="uk" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-white">UK Visas</button>
+          <button type="button" data-filter="schengen" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-white">Schengen</button>
+          <button type="button" data-filter="documents" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-white">Document Checking</button>
+          <button type="button" data-filter="fees" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-white">Fees &amp; Process</button>
+        </div>
+
+        <div id="faq-list" class="mt-8 space-y-3">
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="uk" data-open="false" data-reveal style="--d:0ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">How long does a UK visa decision take?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-1" role="region" aria-labelledby="faq-q-1" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">It depends on the visa. Skilled Worker and visitor visas from outside the UK usually take about 3 weeks; spouse visas can take up to 12 weeks. Faster priority services are often available.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="uk" data-open="false" data-reveal style="--d:240ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">What can I do if my visa is refused?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-4" role="region" aria-labelledby="faq-q-4" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">You may be able to request a review, appeal or reapply. We read your refusal letter and advise on the best next step.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="schengen" data-open="false" data-reveal style="--d:0ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Do I need a Schengen visa if I live in the UK?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-5" role="region" aria-labelledby="faq-q-5" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">It depends on your nationality. British citizens don't need one for stays of up to 90 days in 180; many other nationalities living in the UK do.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="schengen" data-open="false" data-reveal style="--d:80ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Which embassy should I apply to?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-6" role="region" aria-labelledby="faq-q-6" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">Apply to the country where you'll spend the most time. If it's equal, apply to the country you enter first.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="documents" data-open="false" data-reveal style="--d:240ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">What is the difference between document checking and full application support?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-8" role="region" aria-labelledby="faq-q-8" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">With document checking you apply yourself and we review it first. With full support, we prepare everything for you.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="documents" data-open="false" data-reveal style="--d:80ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Can you guarantee my visa will be approved?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-10" role="region" aria-labelledby="faq-q-10" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">No. Only UKVI or the embassy decides, and no adviser can guarantee an outcome. We make your application as strong as possible.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="fees" data-open="false" data-reveal style="--d:160ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">How much do your services cost?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-11" role="region" aria-labelledby="faq-q-11" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">You get a fixed-fee quote after your free assessment. Government fees are paid separately.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item group/faq rounded-2xl border border-stone-200 bg-white transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="fees" data-open="false" data-reveal style="--d:240ms">
+            <h3>
+              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12">
+                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Are your advisers regulated?</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-white"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
+              </button>
+            </h3>
+            <div id="faq-a-12" role="region" aria-labelledby="faq-q-12" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">Yes. Our advisers are regulated by the Immigration Advice Authority (IAA), and you can check us on the IAA register.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Contact / Book a consultation ===================== -->
+  <section id="consultation" class="relative scroll-mt-24 overflow-hidden bg-white py-20 dark:bg-night-card lg:py-28" aria-labelledby="contact-title">
+    <div class="pointer-events-none absolute -left-40 top-10 h-[28rem] w-[28rem] rounded-full bg-rose/15 blur-3xl dark:bg-rose/10" data-blob aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-burgundy/10 blur-3xl dark:bg-burgundy/30" data-blob aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div id="contact" class="grid overflow-hidden rounded-[32px] border border-stone-200 bg-white shadow-2xl shadow-burgundy/10 dark:border-white/10 dark:bg-night dark:shadow-black/40 lg:grid-cols-5" data-reveal>
+
+        <!-- Left: info -->
+        <div class="relative overflow-hidden bg-burgundy p-8 text-cream sm:p-10 lg:col-span-2 lg:p-12">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[36px] border-white/5" data-spin aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full border border-dashed border-white/15" data-spin aria-hidden="true"></div>
+
+          <div class="relative">
+            <p class="flex items-center gap-3 text-sm font-semibold text-sand"><span class="h-px w-10 bg-sand"></span>Contact Us</p>
+            <h2 id="contact-title" class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Book your free 15-minute consultation</h2>
+            <p class="mt-4 leading-relaxed text-sand/90">Tell us about your case and we'll arrange a call.</p>
+
+            <h3 class="mt-10 text-xs font-semibold uppercase tracking-[0.16em] text-sand/70">What happens next</h3>
+            <ol class="mt-5 space-y-5">
+              <li class="flex gap-4" data-contact-step><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-semibold ring-1 ring-white/20">1</span><p class="pt-1 text-sm leading-relaxed text-cream/90">We reply within one working day.</p></li>
+              <li class="flex gap-4" data-contact-step><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-semibold ring-1 ring-white/20">2</span><p class="pt-1 text-sm leading-relaxed text-cream/90">A 15-minute call with an adviser.</p></li>
+              <li class="flex gap-4" data-contact-step><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-semibold ring-1 ring-white/20">3</span><p class="pt-1 text-sm leading-relaxed text-cream/90">A fixed-fee quote, no obligation.</p></li>
+            </ol>
+
+            <ul class="mt-10 space-y-4 border-t border-white/15 pt-8 text-sm">
+              <li class="flex items-center gap-4" data-contact-step>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg></span>
+                <div><p class="text-xs text-sand/70">Call us</p><a href="tel:+442079460000" class="font-semibold hover:underline">020 7946 0000</a></div>
+              </li>
+              <li class="flex items-center gap-4" data-contact-step>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg></span>
+                <div><p class="text-xs text-sand/70">Email</p><a href="mailto:hello@example.co.uk" class="font-semibold hover:underline">hello@example.co.uk</a></div>
+              </li>
+              <li class="flex items-center gap-4" data-contact-step>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+                <div><p class="text-xs text-sand/70">Office hours</p><p class="font-semibold">Mon to Fri, 9:00 to 18:00</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="relative p-8 sm:p-10 lg:col-span-3 lg:p-12">
+          <form id="consult-form" novalidate data-endpoint="">
+            <h3 class="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Tell us about your case</h3>
+            <p class="mt-1.5 text-sm text-stone-500 dark:text-stone-400">Fields marked * are required.</p>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+              <div class="relative" data-field>
+                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="cf-name-err" class="peer block w-full rounded-xl border border-stone-300 bg-transparent px-4 pb-2.5 pt-6 text-[15px] text-stone-900 outline-none transition-all duration-300 focus:border-burgundy focus:ring-4 focus:ring-burgundy/10 aria-[invalid=true]:border-rose aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose/10 dark:border-white/15 dark:text-stone-50 dark:focus:border-rose dark:focus:ring-rose/15">
+                <label for="cf-name" class="pointer-events-none absolute left-4 top-4 text-[15px] text-stone-500 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:font-medium peer-focus:text-burgundy peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs dark:text-stone-400 dark:peer-focus:text-rose">Full name *</label>
+                <p id="cf-name-err" class="mt-1.5 hidden text-xs font-medium text-rose" data-error>Please enter your full name.</p>
+              </div>
+              <div class="relative" data-field>
+                <input id="cf-email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="cf-email-err" class="peer block w-full rounded-xl border border-stone-300 bg-transparent px-4 pb-2.5 pt-6 text-[15px] text-stone-900 outline-none transition-all duration-300 focus:border-burgundy focus:ring-4 focus:ring-burgundy/10 aria-[invalid=true]:border-rose aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose/10 dark:border-white/15 dark:text-stone-50 dark:focus:border-rose dark:focus:ring-rose/15">
+                <label for="cf-email" class="pointer-events-none absolute left-4 top-4 text-[15px] text-stone-500 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:font-medium peer-focus:text-burgundy peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs dark:text-stone-400 dark:peer-focus:text-rose">Email address *</label>
+                <p id="cf-email-err" class="mt-1.5 hidden text-xs font-medium text-rose" data-error>Please enter a valid email address.</p>
+              </div>
+              <div class="relative" data-field>
+                <input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder=" " class="peer block w-full rounded-xl border border-stone-300 bg-transparent px-4 pb-2.5 pt-6 text-[15px] text-stone-900 outline-none transition-all duration-300 focus:border-burgundy focus:ring-4 focus:ring-burgundy/10 aria-[invalid=true]:border-rose aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose/10 dark:border-white/15 dark:text-stone-50 dark:focus:border-rose dark:focus:ring-rose/15">
+                <label for="cf-phone" class="pointer-events-none absolute left-4 top-4 text-[15px] text-stone-500 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:font-medium peer-focus:text-burgundy peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs dark:text-stone-400 dark:peer-focus:text-rose">Phone number</label>
+              </div>
+              <div class="relative" data-field>
+                <input id="cf-nationality" name="nationality" type="text" autocomplete="country-name" placeholder=" " class="peer block w-full rounded-xl border border-stone-300 bg-transparent px-4 pb-2.5 pt-6 text-[15px] text-stone-900 outline-none transition-all duration-300 focus:border-burgundy focus:ring-4 focus:ring-burgundy/10 aria-[invalid=true]:border-rose aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose/10 dark:border-white/15 dark:text-stone-50 dark:focus:border-rose dark:focus:ring-rose/15">
+                <label for="cf-nationality" class="pointer-events-none absolute left-4 top-4 text-[15px] text-stone-500 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:font-medium peer-focus:text-burgundy peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs dark:text-stone-400 dark:peer-focus:text-rose">Nationality</label>
+              </div>
+            </div>
+
+            <fieldset class="mt-7" data-group="service">
+              <legend class="text-sm font-semibold text-stone-900 dark:text-stone-50">Which service do you need? *</legend>
+              <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <label class="group/opt relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-stone-300 px-3 py-4 text-center text-sm font-medium text-stone-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-cream has-[:checked]:shadow-lg has-[:checked]:shadow-burgundy/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:hover:border-rose/50 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose dark:has-[:checked]:text-white">
+                  <input type="radio" name="service" value="UK Visa" class="sr-only" aria-describedby="cf-service-err">
+                  <svg class="h-6 w-6 transition-transform duration-500 group-hover/opt:scale-110 group-has-[:checked]/opt:rotate-[360deg]" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+                  UK Visa
+                </label>
+                <label class="group/opt relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-stone-300 px-3 py-4 text-center text-sm font-medium text-stone-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-cream has-[:checked]:shadow-lg has-[:checked]:shadow-burgundy/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:hover:border-rose/50 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose dark:has-[:checked]:text-white">
+                  <input type="radio" name="service" value="Schengen Visa" class="sr-only" aria-describedby="cf-service-err">
+                  <svg class="h-6 w-6 transition-transform duration-500 group-hover/opt:scale-110 group-has-[:checked]/opt:rotate-[360deg]" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                  Schengen Visa
+                </label>
+                <label class="group/opt relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-stone-300 px-3 py-4 text-center text-sm font-medium text-stone-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-cream has-[:checked]:shadow-lg has-[:checked]:shadow-burgundy/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:hover:border-rose/50 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose dark:has-[:checked]:text-white">
+                  <input type="radio" name="service" value="Document Check" class="sr-only" aria-describedby="cf-service-err">
+                  <svg class="h-6 w-6 transition-transform duration-500 group-hover/opt:scale-110 group-has-[:checked]/opt:rotate-[360deg]" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                  Document Check
+                </label>
+                <label class="group/opt relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-stone-300 px-3 py-4 text-center text-sm font-medium text-stone-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-cream has-[:checked]:shadow-lg has-[:checked]:shadow-burgundy/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:hover:border-rose/50 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose dark:has-[:checked]:text-white">
+                  <input type="radio" name="service" value="Not sure yet" class="sr-only" aria-describedby="cf-service-err">
+                  <svg class="h-6 w-6 transition-transform duration-500 group-hover/opt:scale-110 group-has-[:checked]/opt:rotate-[360deg]" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"/></svg>
+                  Not sure yet
+                </label>
+              </div>
+              <p class="mt-2 hidden text-xs font-medium text-rose" data-error id="cf-service-err">Please choose a service.</p>
+            </fieldset>
+
+            <fieldset class="mt-7">
+              <legend class="text-sm font-semibold text-stone-900 dark:text-stone-50">How should we contact you?</legend>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <label class="cursor-pointer rounded-full border border-stone-300 px-5 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-sand has-[:checked]:text-burgundy has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose/15 dark:has-[:checked]:text-rose">
+                  <input type="radio" name="contact_method" value="Email" class="sr-only" checked>Email
+                </label>
+                <label class="cursor-pointer rounded-full border border-stone-300 px-5 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-sand has-[:checked]:text-burgundy has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose/15 dark:has-[:checked]:text-rose">
+                  <input type="radio" name="contact_method" value="Phone" class="sr-only">Phone
+                </label>
+                <label class="cursor-pointer rounded-full border border-stone-300 px-5 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy/50 has-[:checked]:border-burgundy has-[:checked]:bg-sand has-[:checked]:text-burgundy has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-burgundy/20 dark:border-white/15 dark:text-stone-300 dark:has-[:checked]:border-rose dark:has-[:checked]:bg-rose/15 dark:has-[:checked]:text-rose">
+                  <input type="radio" name="contact_method" value="WhatsApp" class="sr-only">WhatsApp
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="relative mt-7" data-field>
+              <textarea id="cf-message" name="message" rows="4" placeholder=" " class="peer block w-full resize-none rounded-xl border border-stone-300 bg-transparent px-4 pb-3 pt-7 text-[15px] text-stone-900 outline-none transition-all duration-300 focus:border-burgundy focus:ring-4 focus:ring-burgundy/10 dark:border-white/15 dark:text-stone-50 dark:focus:border-rose dark:focus:ring-rose/15"></textarea>
+              <label for="cf-message" class="pointer-events-none absolute left-4 top-4 text-[15px] text-stone-500 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:font-medium peer-focus:text-burgundy peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs dark:text-stone-400 dark:peer-focus:text-rose">Briefly describe your situation</label>
+            </div>
+
+            <div class="mt-6" data-field>
+              <label class="flex cursor-pointer items-start gap-3 text-sm text-stone-600 dark:text-stone-300">
+                <input id="cf-consent" name="consent" type="checkbox" required aria-describedby="cf-consent-err" class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-stone-300 accent-[#800020]">
+                <span>I agree to Sterling &amp; Crown storing my details to respond to this enquiry, in line with UK GDPR. *</span>
+              </label>
+              <p id="cf-consent-err" class="mt-1.5 hidden text-xs font-medium text-rose" data-error>Please tick to let us contact you.</p>
+            </div>
+
+            <button type="submit" id="cf-submit" data-loading="false" class="group relative mt-8 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-burgundy px-8 py-4 text-sm font-semibold text-cream shadow-lg shadow-burgundy/25 transition-[box-shadow,background-color] duration-300 hover:bg-[#99102f] hover:shadow-xl hover:shadow-burgundy/30 disabled:cursor-wait disabled:opacity-80 dark:bg-rose dark:text-night dark:hover:bg-[#e0697a] sm:w-auto">
+              <span class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" aria-hidden="true"></span>
+              <svg class="hidden h-4 w-4 animate-spin group-data-[loading=true]:block" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              <span class="relative group-data-[loading=true]:hidden">Request My Free Consultation</span>
+              <span class="relative hidden group-data-[loading=true]:inline">Sending&hellip;</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-data-[loading=true]:hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg>
+            </button>
+            <p id="cf-status" class="mt-4 text-sm font-medium text-rose" role="alert" aria-live="assertive"></p>
+          </form>
+
+          <!-- Success state -->
+          <div id="cf-success" class="hidden flex-col items-center justify-center py-12 text-center" tabindex="-1">
+            <div class="relative flex h-28 w-28 items-center justify-center">
+              <span class="absolute inset-0 rounded-full bg-burgundy/10 dark:bg-rose/15" data-success-ring></span>
+              <svg class="relative h-16 w-16 text-burgundy dark:text-rose" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="23" stroke="currentColor" stroke-width="3" stroke-dasharray="145" stroke-dashoffset="145" data-success-circle/><path d="M15 27 l8 8 l14 -16" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" data-success-check/></svg>
+            </div>
+            <h3 class="mt-6 text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Thank you, we have your details</h3>
+            <p class="mt-3 max-w-sm text-stone-600 dark:text-stone-300">An adviser will contact you within one working day to arrange your free consultation.</p>
+            <button type="button" id="cf-again" class="mt-8 text-sm font-semibold text-burgundy underline-offset-4 hover:underline dark:text-rose">Send another enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="relative overflow-hidden bg-[#1A0F12] text-stone-300" aria-labelledby="footer-heading">
+    <h2 id="footer-heading" class="sr-only">Footer</h2>
+    <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-burgundy/30 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <!-- CTA row -->
+      <div class="flex flex-col gap-6 border-b border-white/10 py-12 md:flex-row md:items-center md:justify-between" data-reveal>
+        <div>
+          <p class="text-2xl font-semibold tracking-tight text-cream sm:text-3xl">Ready to start your application?</p>
+          <p class="mt-2 text-stone-400">Speak to an adviser in a free 15-minute call. No obligation.</p>
+        </div>
+        <a href="#consultation" class="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-cream px-7 py-3.5 text-sm font-semibold text-burgundy transition-all duration-300 hover:-translate-y-0.5 hover:bg-sand hover:shadow-xl hover:shadow-black/30 md:self-auto">
+          Book Free Consultation
+          <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
+
+      <!-- Main columns -->
+      <div class="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+
+        <!-- Brand -->
+        <div class="lg:col-span-4" data-reveal>
+          <a href="#home" class="inline-flex" aria-label="Sterling &amp; Crown Immigration, back to top">
+            <img src="logo-light.png" alt="Sterling &amp; Crown" width="750" height="240" loading="lazy" class="h-14 w-auto">
+          </a>
+          <p class="mt-6 max-w-xs text-sm leading-relaxed text-stone-400">UK visas, Schengen visas and document checks, done properly.</p>
+          <div class="mt-6 flex gap-2.5">
+            <a href="#" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-stone-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-burgundy hover:text-cream">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-stone-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-burgundy hover:text-cream">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-stone-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-burgundy hover:text-cream">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-stone-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-burgundy hover:text-cream">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44Zm8.04-17.48A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.68 12.04c0 2 .52 3.96 1.52 5.68L.6 23.6l6.02-1.58a11.34 11.34 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.03Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="lg:col-span-2" data-reveal style="--d:100ms">
+          <h3 class="text-sm font-semibold text-cream">Services</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#uk-visas" class="footer-link">UK Visas</a></li>
+            <li><a href="#uk-visas" class="footer-link">Skilled Worker</a></li>
+            <li><a href="#uk-visas" class="footer-link">Spouse &amp; Family</a></li>
+            <li><a href="#schengen" class="footer-link">Schengen Visit Visa</a></li>
+            <li><a href="#document-checking" class="footer-link">Document Checking</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="lg:col-span-2" data-reveal style="--d:200ms">
+          <h3 class="text-sm font-semibold text-cream">Company</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#home" class="footer-link">Home</a></li>
+            <li><a href="#process" class="footer-link">Our Process</a></li>
+            <li><a href="#faqs" class="footer-link">FAQs</a></li>
+            <li><a href="#consultation" class="footer-link">Book a Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="sm:col-span-2 lg:col-span-4" data-reveal style="--d:300ms">
+          <h3 class="text-sm font-semibold text-cream">Get in touch</h3>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+              <a href="tel:+442079460000" class="footer-link">020 7946 0000</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+              <a href="mailto:hello@example.co.uk" class="footer-link">hello@example.co.uk</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+              <span class="text-stone-400">London, United Kingdom<br>Consultations in person or by video</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              <span class="text-stone-400">Mon to Fri, 9:00 to 18:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Regulation note -->
+      <div class="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:flex-row sm:items-center" data-reveal>
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-burgundy text-cream">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        </span>
+        <p class="text-xs leading-relaxed text-stone-400">Sterling &amp; Crown Immigration is regulated by the Immigration Advice Authority (IAA), reference number <span class="font-semibold text-stone-300">F000000</span>. We are not affiliated with UK Visas and Immigration or any embassy.</p>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-10 flex flex-col gap-5 border-t border-white/10 py-8 text-xs text-stone-500 md:flex-row md:items-center md:justify-between">
+        <p>&copy; <span data-year>2026</span> Sterling &amp; Crown Immigration Consultants. All rights reserved.</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">Terms of Business</a></li>
+          <li><a href="#" class="footer-link">Complaints Procedure</a></li>
+          <li><a href="#" class="footer-link">Cookie Policy</a></li>
+        </ul>
+        <button type="button" id="back-to-top" class="group inline-flex items-center gap-2 self-start text-xs font-semibold text-stone-300 transition-colors hover:text-cream md:self-auto">
+          Back to top
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 ring-1 ring-white/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-burgundy">
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 17a.75.75 0 0 1-.75-.75V5.612L5.29 9.77a.75.75 0 0 1-1.08-1.04l5.25-5.5a.75.75 0 0 1 1.08 0l5.25 5.5a.75.75 0 1 1-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0 1 10 17Z" clip-rule="evenodd"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger (Process section animations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
