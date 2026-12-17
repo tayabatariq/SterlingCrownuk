@@ -2,8 +2,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initSplitHeadings(); // before initScrollReveal, so split headings skip the plain fade
   initTicker();
   initStickyHeader();
+  initGlobeHero();
+  initCountryCards();
+  initHeroPlanes();
   initMobileMenu();
-  initHeroCarousel();
   initServicesDropdown();
   initThemeToggle();
   initScrollReveal();
@@ -543,44 +545,6 @@ function initServicesDropdown() {
   });
 }
 
-/* ---------- Hero carousel: background images cross-fade every 2 seconds ---------- */
-function initHeroCarousel() {
-  const hero = document.getElementById('hero');
-  if (!hero) return;
-
-  const slides = Array.from(hero.querySelectorAll('[data-slide]'));
-  const dots = Array.from(hero.querySelectorAll('[data-dot]'));
-  if (slides.length < 2) return;
-
-  const INTERVAL = 2000;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
-  let timer = null;
-
-  function goTo(index) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.dataset.active = String(i === current); });
-    dots.forEach((dot, i) => {
-      dot.dataset.active = String(i === current);
-      if (i === current) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
-  }
-
-  function start() {
-    clearInterval(timer);
-    timer = null;
-    if (reduceMotion || document.hidden) return;
-    timer = setInterval(() => goTo(current + 1), INTERVAL);
-  }
-
-  // Clicking a bar jumps to that image and restarts the 2-second timer.
-  dots.forEach((dot) => dot.addEventListener('click', () => { goTo(Number(dot.dataset.dot)); start(); }));
-  document.addEventListener('visibilitychange', start);
-  goTo(0);
-  start();
-}
-
 /* ---------- Announcement ticker: rotates every 4 seconds ---------- */
 function initTicker() {
   const ticker = document.getElementById('ticker');
@@ -694,4 +658,292 @@ function initMobileMenu() {
   desktop.addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });
+}
+
+/* ---------- Schengen countries: popular-country chips, search, "view all" and Apply ---------- */
+function initCountryCards() {
+  const grid = document.getElementById('sc-grid');
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll('.sc-card')];
+  const chips = [...document.querySelectorAll('.sc-chip')];
+  const search = document.getElementById('sc-search');
+  const count = document.getElementById('sc-count');
+  const empty = document.getElementById('sc-empty');
+  const emptyQ = document.getElementById('sc-empty-q');
+  const more = document.getElementById('sc-more');
+  const moreWrap = more && more.closest('.sc-more');
+  const total = cards.length;
+  let filter = 'all';
+  let expanded = false;
+
+  // Ignore accents and case, so "reykjavik" finds "Reykjavík".
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  const render = () => {
+    const q = norm(search ? search.value : '');
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = (filter === 'all' || card.dataset.country === filter)
+        && (!q || norm(card.dataset.search).includes(q));
+      card.hidden = !match;
+      if (match) shown++;
+    });
+
+    // Only the full, unfiltered list is shortened behind "View all".
+    const full = filter === 'all' && !q;
+    grid.classList.toggle('is-collapsed', full && !expanded);
+    if (moreWrap) moreWrap.hidden = !full;
+
+    empty.hidden = shown > 0;
+    if (emptyQ) emptyQ.textContent = search ? search.value.trim() : '';
+    count.textContent = full
+      ? `Showing ${expanded ? 'all ' + total : '8 of ' + total} Schengen countries`
+      : `${shown} ${shown === 1 ? 'country' : 'countries'} found`;
+  };
+
+  const setFilter = (value) => {
+    filter = value;
+    chips.forEach((c) => {
+      const on = c.dataset.filter === value;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+  };
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    setFilter(chip.dataset.filter);
+    if (search) search.value = '';
+    render();
+  }));
+
+  if (search) search.addEventListener('input', () => {
+    // Searching always looks through all 29, so drop the chip filter.
+    setFilter('all');
+    render();
+  });
+
+  if (more) more.addEventListener('click', () => {
+    expanded = !expanded;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.firstChild.textContent = expanded ? 'Show fewer countries ' : 'View all 29 countries ';
+    render();
+    if (!expanded) grid.closest('section').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  });
+
+  document.getElementById('sc-reset')?.addEventListener('click', () => {
+    setFilter('all');
+    if (search) { search.value = ''; search.focus(); }
+    render();
+  });
+
+  // Once the visitor types their own message, Apply no longer overwrites it.
+  document.getElementById('cf-message')?.addEventListener('input', (e) => { e.target.dataset.autofill = 'false'; });
+
+  // Apply: pre-fill the consultation form with "Schengen Visa" and the chosen country.
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-apply]');
+    if (!btn) return;
+    const country = btn.dataset.apply;
+    const radio = document.querySelector('input[name="service"][value="Schengen Visa"]');
+    if (radio) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const msg = document.getElementById('cf-message');
+    if (msg && (!msg.value.trim() || msg.dataset.autofill === 'true')) {
+      msg.value = `I would like to apply for a Schengen visa for ${country}.`;
+      msg.dataset.autofill = 'true';
+    }
+  });
+
+  render();
+}
+
+/* ---------- Hero 2: Vanta globe in the site colours, follows light / dark theme ---------- */
+function initGlobeHero() {
+  const bgEl = document.getElementById('gx-globe');       // desktop: full-section background
+  const mobileEl = document.getElementById('gx-globe-m'); // mobile / tablet: inside the route map, under the content
+  if (!bgEl || !window.VANTA || !window.VANTA.GLOBE || prefersReducedMotion) return;
+
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const target = () => (desktop.matches || !mobileEl ? bgEl : mobileEl);
+  let inView = false;
+
+  const root = document.documentElement;
+  const palette = () => root.classList.contains('dark')
+    ? { color: 0x8cc0eb, color2: 0x2e6a9e, backgroundColor: 0x0b0f14 }   // dark theme
+    : { color: 0x2e6a9e, color2: 0x8cc0eb, backgroundColor: 0xf4f8fc };  // light theme
+
+  let effect = null;
+  const create = () => {
+    if (effect) return;
+    const el = target();
+    effect = window.VANTA.GLOBE({
+      el,
+      backgroundAlpha: el === mobileEl ? 0 : 1,
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.0,
+      minWidth: 200.0,
+      scale: 1.0,
+      scaleMobile: 1.0,
+      size: 1.1,
+      ...palette(),
+    });
+  };
+  const destroy = () => {
+    if (!effect) return;
+    effect.destroy();
+    effect = null;
+  };
+
+  // Only run the WebGL animation while the section is on screen (saves battery on laptops / phones).
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    inView ? create() : destroy();
+  }, { rootMargin: '200px' })
+    .observe(bgEl.closest('section') || bgEl);
+
+  // Move the globe between the background (desktop) and the map box (mobile) when the screen size changes.
+  desktop.addEventListener('change', () => {
+    destroy();
+    if (inView) create();
+  });
+
+  // Re-colour when the light / dark toggle is used.
+  // (Globe colours are baked in when it is built, so rebuild it with the new palette.)
+  let wasDark = root.classList.contains('dark');
+  new MutationObserver(() => {
+    const isDark = root.classList.contains('dark');
+    if (isDark === wasDark) return;
+    wasDark = isDark;
+    if (effect) { destroy(); create(); }
+  })
+    .observe(root, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ---------- Hero 1: flock of small airplanes (Vanta "birds" style, drawn as planes) ---------- */
+function initHeroPlanes() {
+  const canvas = document.getElementById('hx-planes');
+  const section = canvas && canvas.closest('section');
+  if (!canvas || !section) return;
+
+  const ctx = canvas.getContext('2d');
+  const root = document.documentElement;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w = 0, h = 0, planes = [], running = false, onScreen = true, frame = 0;
+  const mouse = { x: -9999, y: -9999 };
+
+  const colours = () => root.classList.contains('dark')
+    ? ['rgba(140,192,235,.75)', 'rgba(255,255,255,.55)']   // dark theme
+    : ['rgba(46,106,158,.6)', 'rgba(140,192,235,.85)'];     // light theme
+
+  function resize() {
+    w = section.clientWidth;
+    h = section.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = w < 640 ? 18 : w < 1024 ? 28 : 40;
+    while (planes.length < count) {
+      const a = Math.random() * Math.PI * 2;
+      planes.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: Math.cos(a) * 1.2, vy: Math.sin(a) * 1.2,
+        size: 6 + Math.random() * 6, tone: Math.random() < 0.5 ? 0 : 1,
+      });
+    }
+    planes.length = count;
+  }
+
+  // Classic boids: keep apart, fly the same way, stay together, dodge the mouse.
+  function step() {
+    const MAX = 1.6, MIN = 0.7, VIEW = 70, SEP = 26;
+    for (const p of planes) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      for (const q of planes) {
+        if (q === p) continue;
+        const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+        if (d < VIEW) {
+          ax += q.vx; ay += q.vy; cx += q.x; cy += q.y; n++;
+          if (d < SEP && d > 0) { sx -= dx / d; sy -= dy / d; }
+        }
+      }
+      if (n) {
+        p.vx += (ax / n - p.vx) * 0.04 + (cx / n - p.x) * 0.0006;
+        p.vy += (ay / n - p.vy) * 0.04 + (cy / n - p.y) * 0.0006;
+      }
+      p.vx += sx * 0.05;
+      p.vy += sy * 0.05;
+
+      const mdx = p.x - mouse.x, mdy = p.y - mouse.y, md = Math.hypot(mdx, mdy);
+      if (md < 120 && md > 0) { p.vx += (mdx / md) * 0.35; p.vy += (mdy / md) * 0.35; }
+
+      const sp = Math.hypot(p.vx, p.vy);
+      if (sp > MAX) { p.vx = (p.vx / sp) * MAX; p.vy = (p.vy / sp) * MAX; }
+      if (sp < MIN) { p.vx = (p.vx / sp) * MIN; p.vy = (p.vy / sp) * MIN; }
+
+      p.x += p.vx; p.y += p.vy;
+      const m = 20; // wrap around the edges
+      if (p.x < -m) p.x = w + m; else if (p.x > w + m) p.x = -m;
+      if (p.y < -m) p.y = h + m; else if (p.y > h + m) p.y = -m;
+    }
+  }
+
+  // Small airplane silhouette pointing along +x.
+  function drawPlane(p, fill) {
+    const s = p.size / 10;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(Math.atan2(p.vy, p.vx));
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(10, 0);
+    ctx.lineTo(4, -1.4); ctx.lineTo(-1, -9); ctx.lineTo(-3.5, -9); ctx.lineTo(-0.5, -1.6);
+    ctx.lineTo(-7, -1.4); ctx.lineTo(-9, -4.5); ctx.lineTo(-10.5, -4.5); ctx.lineTo(-9.2, 0);
+    ctx.lineTo(-10.5, 4.5); ctx.lineTo(-9, 4.5); ctx.lineTo(-7, 1.4); ctx.lineTo(-0.5, 1.6);
+    ctx.lineTo(-3.5, 9); ctx.lineTo(-1, 9); ctx.lineTo(4, 1.4);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function draw() {
+    const c = colours();
+    ctx.clearRect(0, 0, w, h);
+    for (const p of planes) drawPlane(p, c[p.tone]);
+  }
+
+  function loop() {
+    if (!running) return;
+    step();
+    draw();
+    frame = requestAnimationFrame(loop);
+  }
+  const start = () => {
+    if (running || prefersReducedMotion || !onScreen || document.hidden) return;
+    running = true;
+    frame = requestAnimationFrame(loop);
+  };
+  const stop = () => { running = false; cancelAnimationFrame(frame); };
+
+  section.addEventListener('pointermove', (e) => {
+    const r = section.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  });
+  section.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+
+  new ResizeObserver(() => { resize(); draw(); }).observe(section);
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; onScreen ? start() : stop(); })
+    .observe(section);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  // Redraw in the new colours when the theme changes (also covers reduced-motion, where nothing moves).
+  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  resize();
+  draw(); // reduced motion: a still picture of the planes
+  start();
 }
