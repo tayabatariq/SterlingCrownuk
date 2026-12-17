@@ -34,9 +34,14 @@ function initSplitHeadings() {
     const text = h.textContent.trim().replace(/\s+/g, ' ');
     h.setAttribute('aria-label', text);
     h.removeAttribute('data-reveal');
-    h.innerHTML = text
-      .split(' ')
-      .map((w) => `<span class="split-word" aria-hidden="true"><span>${w}</span></span>`)
+    // Keep the italic accent words (<span class="accent">) styled after splitting.
+    const words = [];
+    h.childNodes.forEach((n) => {
+      const accent = n.nodeType === 1 && n.classList.contains('accent');
+      n.textContent.split(/\s+/).filter(Boolean).forEach((w) => words.push({ w, accent }));
+    });
+    h.innerHTML = words
+      .map(({ w, accent }) => `<span class="split-word" aria-hidden="true"><span${accent ? ' class="accent"' : ''}>${w}</span></span>`)
       .join(' ');
 
     gsap.from(h.querySelectorAll('.split-word > span'), {
@@ -485,25 +490,27 @@ function initThemeToggle() {
   sync();
 }
 
-/* ---------- Services dropdown (desktop) + Services accordion (mobile) ---------- */
+/* ---------- Navbar dropdowns (desktop) + accordions (mobile drawer) ---------- */
 function initServicesDropdown() {
-  const menu = document.getElementById('services-menu');
-  const toggle = document.getElementById('services-toggle');
-  const panel = document.getElementById('services-panel');
+  const menus = [...document.querySelectorAll('[data-dd]')];
 
-  if (menu && toggle && panel) {
+  menus.forEach((menu) => {
+    const toggle = menu.querySelector('[data-dd-toggle]');
+    const panel = menu.querySelector('[data-dd-panel]');
+    if (!toggle || !panel) return;
     let closeTimer = null;
 
     const setOpen = (open) => {
       clearTimeout(closeTimer);
+      if (open) menus.forEach((m) => m !== menu && m.close && m.close()); // one open at a time
       toggle.dataset.open = String(open);
       panel.dataset.open = String(open);
       toggle.setAttribute('aria-expanded', String(open));
     };
     const isOpen = () => panel.dataset.open === 'true';
+    menu.close = () => setOpen(false);
 
-    // Click / tap toggles.
-    // (A mouse click keeps it open, because hovering has already opened it.)
+    // Click / tap toggles. (A mouse click keeps it open, because hovering has already opened it.)
     toggle.addEventListener('click', (e) => setOpen(e.pointerType === 'mouse' ? true : !isOpen()));
 
     // Hover opens with a mouse; a short delay before closing so it doesn't flicker.
@@ -512,19 +519,19 @@ function initServicesDropdown() {
       if (e.pointerType === 'mouse') closeTimer = setTimeout(() => setOpen(false), 150);
     });
 
-    // Close after picking a service, clicking elsewhere, pressing Escape or tabbing away.
+    // Close after picking an item, clicking elsewhere, pressing Escape or tabbing away.
     panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
     });
     menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget)) setOpen(false); });
-  }
+  });
 
-  // Mobile accordion inside the drawer.
-  const mToggle = document.getElementById('mobile-services-toggle');
-  const mPanel = document.getElementById('mobile-services');
-  if (mToggle && mPanel) {
+  // Mobile accordions inside the drawer.
+  document.querySelectorAll('[data-mdd-toggle]').forEach((mToggle) => {
+    const mPanel = document.getElementById(mToggle.getAttribute('aria-controls'));
+    if (!mPanel) return;
     const setOpen = (open) => {
       mToggle.dataset.open = String(open);
       mPanel.dataset.open = String(open);
@@ -533,101 +540,43 @@ function initServicesDropdown() {
     };
     setOpen(false);
     mToggle.addEventListener('click', () => setOpen(mPanel.dataset.open !== 'true'));
-  }
+  });
 }
 
-/* ---------- Hero carousel: auto-play, arrows, dots, swipe, keyboard ---------- */
+/* ---------- Hero carousel: background images cross-fade every 2 seconds ---------- */
 function initHeroCarousel() {
   const hero = document.getElementById('hero');
   if (!hero) return;
 
   const slides = Array.from(hero.querySelectorAll('[data-slide]'));
   const dots = Array.from(hero.querySelectorAll('[data-dot]'));
-  const prev = document.getElementById('hero-prev');
-  const next = document.getElementById('hero-next');
-  const counter = document.getElementById('hero-current');
   if (slides.length < 2) return;
 
-  const INTERVAL = 5000;
+  const INTERVAL = 2000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
   let timer = null;
-  let paused = false;
 
   function goTo(index) {
     current = (index + slides.length) % slides.length;
-
-    slides.forEach((slide, i) => {
-      const active = i === current;
-      slide.dataset.active = String(active);
-      slide.inert = !active; // hidden slides: not clickable or focusable
-      slide.setAttribute('aria-hidden', String(!active));
-    });
-
+    slides.forEach((slide, i) => { slide.dataset.active = String(i === current); });
     dots.forEach((dot, i) => {
-      const active = i === current;
-      dot.dataset.active = String(active);
-      if (active) dot.setAttribute('aria-current', 'true');
+      dot.dataset.active = String(i === current);
+      if (i === current) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
-
-    if (counter) counter.textContent = String(current + 1).padStart(2, '0');
-  }
-
-  function stop() {
-    clearInterval(timer);
-    timer = null;
   }
 
   function start() {
-    stop();
-    if (paused || reduceMotion || document.hidden) return;
+    clearInterval(timer);
+    timer = null;
+    if (reduceMotion || document.hidden) return;
     timer = setInterval(() => goTo(current + 1), INTERVAL);
   }
 
-  // Manual navigation restarts the 5-second countdown.
-  const navigate = (index) => {
-    goTo(index);
-    start();
-  };
-
-  prev?.addEventListener('click', () => navigate(current - 1));
-  next?.addEventListener('click', () => navigate(current + 1));
-  dots.forEach((dot) => dot.addEventListener('click', () => navigate(Number(dot.dataset.dot))));
-
-  // Pause while the user is hovering or using the keyboard inside the hero.
-  const pause = () => { paused = true; stop(); };
-  const resume = () => { paused = false; start(); };
-  // (Mouse only: on phones a tap would otherwise pause the carousel for good.)
-  hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pause(); });
-  hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') resume(); });
-  hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) pause(); });
-  hero.addEventListener('focusout', (e) => {
-    if (!hero.contains(e.relatedTarget)) resume();
-  });
+  // Clicking a bar jumps to that image and restarts the 2-second timer.
+  dots.forEach((dot) => dot.addEventListener('click', () => { goTo(Number(dot.dataset.dot)); start(); }));
   document.addEventListener('visibilitychange', start);
-
-  // Left / right arrow keys when focus is inside the carousel.
-  hero.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') navigate(current - 1);
-    if (e.key === 'ArrowRight') navigate(current + 1);
-  });
-
-  // Swipe on touch screens.
-  let startX = 0;
-  let startY = 0;
-  hero.addEventListener('touchstart', (e) => {
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-  }, { passive: true });
-  hero.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-      navigate(dx < 0 ? current + 1 : current - 1);
-    }
-  }, { passive: true });
-
   goTo(0);
   start();
 }
@@ -715,7 +664,7 @@ function initMobileMenu() {
   if (!toggle || !menu) return;
 
   const header = document.getElementById('site-header');
-  const desktop = window.matchMedia('(min-width: 1024px)'); // Tailwind `lg`
+  const desktop = window.matchMedia('(min-width: 1280px)'); // Tailwind `xl` (desktop nav)
 
   const setOpen = (open) => {
     if (header) header.dataset.menu = open ? 'open' : 'closed'; // solid white bar while open

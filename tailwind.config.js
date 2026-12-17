@@ -8,14 +8,18 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'], // headings
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'], // italic accent words
       },
       colors: {
-        burgundy: '#800020',
-        sand: '#F3E6D5',
-        cream: '#FFF9F2',
-        rose: '#D45060',
-        night: { DEFAULT: '#140B0E', card: '#1F1418' },
+        // Pastel palette (colorhunt.co/palette/fff9d2ffebccbfddf08cc0eb).
+        // Token names kept so existing classes still work.
+        burgundy: '#2E6A9E', // primary: deep pastel blue (buttons, links, light-mode accents)
+        sky: '#BFDDF0',      // soft blue
+        sand: '#FFEBCC',     // peach
+        cream: '#FFF9D2',    // butter yellow (light page background)
+        rose: '#8CC0EB',     // pastel blue (decorations + dark-mode accent)
+        night: { DEFAULT: '#000000', card: '#141414' }, // dark mode: black page, near-black cards
       },
       keyframes: {
         'fade-up': {
