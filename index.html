@@ -500,122 +500,6 @@
     .dark .gx-plane path { fill: #FFFFFF; }
     @media (prefers-reduced-motion: reduce) { .gx-routes path, .gx-city .gx-pulse { animation: none; } .gx-plane { display: none; } }
 
-    /* ---------- Schengen countries: chips, search, cards ---------- */
-    .sc { background: #fff; padding: 5rem 0; }
-    .dark .sc { background: #000; }
-    @media (min-width: 1024px) { .sc { padding: 7rem 0; } }
-    .sc-inner { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
-    @media (min-width: 640px) { .sc-inner { padding: 0 1.5rem; } }
-    @media (min-width: 1024px) { .sc-inner { padding: 0 2rem; } }
-
-    .sc-top { display: grid; gap: 1.25rem; align-items: end; }
-    @media (min-width: 1024px) { .sc-top { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
-    .sc-title { margin-top: 1rem; font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 3.6vw, 2.85rem); line-height: 1.1; font-weight: 600; letter-spacing: -.015em; color: #14202E; }
-    .sc-title .accent { font-style: italic; font-weight: 500; }
-    .dark .sc-title { color: #F5F5F4; }
-    .sc-lead { font-size: 1rem; line-height: 1.7; color: #4B5563; }
-    .dark .sc-lead { color: #C9CDD2; }
-
-    /* toolbar: popular countries + search */
-    .sc-toolbar { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
-    @media (min-width: 900px) { .sc-toolbar { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .sc-chips { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: .25rem .1rem; margin: -.25rem -.1rem; }
-    .sc-chips::-webkit-scrollbar { display: none; }
-    .sc-chip { flex: none; padding: .6rem 1.05rem; border-radius: 9999px; border: 1px solid #E2E8F0; background: #fff; font-size: .85rem; font-weight: 600; color: #334155; cursor: pointer; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
-    .sc-chip:hover { border-color: #2E6A9E; color: #2E6A9E; transform: translateY(-1px); }
-    .sc-chip.is-active { background: #2E6A9E; border-color: #2E6A9E; color: #fff; }
-    .dark .sc-chip { background: transparent; border-color: rgba(255,255,255,.15); color: #E5E7EB; }
-    .dark .sc-chip:hover { border-color: #8CC0EB; color: #8CC0EB; }
-    .dark .sc-chip.is-active { background: #8CC0EB; border-color: #8CC0EB; color: #000; }
-
-    .sc-search { position: relative; display: flex; align-items: center; flex: none; width: 100%; }
-    @media (min-width: 900px) { .sc-search { width: 17rem; } }
-    .sc-search svg { position: absolute; left: 1rem; width: 1.1rem; height: 1.1rem; color: #64748B; pointer-events: none; transition: color .25s ease; }
-    .sc-search input { width: 100%; padding: .75rem 1rem .75rem 2.75rem; border-radius: 9999px; border: 1px solid #E2E8F0; background: #F8FAFC; font-size: .9rem; color: #14202E; outline: none; transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
-    .sc-search input::placeholder { color: #94A3B8; }
-    .sc-search input:focus { border-color: #2E6A9E; background: #fff; box-shadow: 0 0 0 4px rgba(46,106,158,.12); }
-    .sc-search:focus-within svg { color: #2E6A9E; }
-    .dark .sc-search input { background: #141414; border-color: rgba(255,255,255,.15); color: #F5F5F4; }
-    .dark .sc-search input:focus { border-color: #8CC0EB; box-shadow: 0 0 0 4px rgba(140,192,235,.15); }
-    .dark .sc-search:focus-within svg { color: #8CC0EB; }
-
-    .sc-count { margin-top: 1.25rem; font-size: .82rem; color: #64748B; }
-    .dark .sc-count { color: #9CA3AF; }
-
-    /* grid + cards */
-    .sc-grid { margin-top: 1.25rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); }
-    .sc-grid.is-collapsed .sc-card:nth-child(n+9) { display: none; }
-    .sc-card[hidden] { display: none !important; }
-    .sc-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.1rem; background: #fff; border: 1px solid #E8EEF4; box-shadow: 0 1px 2px rgba(20,32,46,.04); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s cubic-bezier(.2,.7,.2,1), border-color .45s ease; animation: sc-in .5s cubic-bezier(.2,.7,.2,1) backwards; }
-    .sc-card:hover { transform: translateY(-6px); border-color: rgba(46,106,158,.25); box-shadow: 0 24px 48px -22px rgba(20,32,46,.35); }
-    .dark .sc-card { background: #141414; border-color: rgba(255,255,255,.08); }
-    .dark .sc-card:hover { border-color: rgba(140,192,235,.35); box-shadow: 0 24px 48px -22px rgba(0,0,0,.8); }
-    @keyframes sc-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-    .sc-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #E2E8F0; }
-    .dark .sc-media { background: #1F2937; }
-    .sc-media > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform 1.1s cubic-bezier(.2,.7,.2,1), filter .6s ease; }
-    .sc-card:hover .sc-media > img { transform: scale(1.09); filter: saturate(1.08); }
-    /* soft shade at the bottom + light sweep across the photo on hover */
-    .sc-media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20,32,46,0) 45%, rgba(20,32,46,.45) 100%); opacity: .7; transition: opacity .5s ease; pointer-events: none; }
-    .sc-card:hover .sc-media::before { opacity: 1; }
-    .sc-media::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: 1; background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-18deg); pointer-events: none; }
-    .sc-card:hover .sc-media::after { animation: sc-shine .9s ease; }
-    @keyframes sc-shine { to { left: 130%; } }
-
-    .sc-flag { position: absolute; z-index: 2; top: .85rem; left: .85rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 9999px; background: rgba(255,255,255,.95); box-shadow: 0 4px 14px rgba(0,0,0,.18); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-    .sc-flag img { width: 1.4rem; height: auto; border-radius: 2px; }
-    .sc-card:hover .sc-flag { transform: scale(1.08) rotate(-4deg); }
-    .sc-badge { position: absolute; z-index: 2; left: .85rem; bottom: .85rem; padding: .35rem .65rem; border-radius: 9999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: .7rem; font-weight: 600; letter-spacing: .04em; color: #fff; transform: translateY(6px); opacity: .9; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s ease; }
-    .sc-card:hover .sc-badge { transform: none; opacity: 1; }
-
-    .sc-body { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.2rem 1.2rem; }
-    .sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
-    .sc-name { font-family: var(--font); font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; color: #14202E; transition: color .3s ease; }
-    .sc-card:hover .sc-name { color: #2E6A9E; }
-    .sc-capital { flex: none; font-size: .75rem; font-weight: 500; color: #64748B; }
-    .sc-text { margin: .45rem 0 1.1rem; font-size: .875rem; line-height: 1.55; color: #4B5563; }
-    .dark .sc-name { color: #F5F5F4; }
-    .dark .sc-card:hover .sc-name { color: #8CC0EB; }
-    .dark .sc-capital { color: #9CA3AF; }
-    .dark .sc-text { color: #C9CDD2; }
-
-    .sc-foot { margin-top: auto; padding-top: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-top: 1px dashed #E2E8F0; }
-    .dark .sc-foot { border-color: rgba(255,255,255,.1); }
-    .sc-price { display: flex; flex-direction: column; line-height: 1.1; }
-    .sc-price span { font-size: .7rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: #64748B; }
-    .sc-price strong { margin-top: .2rem; font-family: var(--font); font-size: 1.35rem; font-weight: 700; color: #14202E; }
-    .dark .sc-price span { color: #9CA3AF; }
-    .dark .sc-price strong { color: #F5F5F4; }
-
-    /* Apply button: fill sweeps in from the left, arrow slides on hover */
-    .sc-apply { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: .45rem; padding: .65rem 1.05rem; border-radius: .55rem; border: 1px solid #2E6A9E; font-size: .85rem; font-weight: 600; color: #2E6A9E; transition: color .35s ease, box-shadow .35s ease; }
-    .sc-apply::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #2E6A9E; transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
-    .sc-apply svg { width: .95rem; height: .95rem; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-    .sc-card:hover .sc-apply, .sc-apply:focus-visible { color: #fff; box-shadow: 0 10px 22px -10px rgba(46,106,158,.7); }
-    .sc-card:hover .sc-apply::before, .sc-apply:focus-visible::before { transform: scaleX(1); }
-    .sc-apply:hover svg { transform: translateX(4px); }
-    .dark .sc-apply { border-color: #8CC0EB; color: #8CC0EB; }
-    .dark .sc-apply::before { background: #8CC0EB; }
-    .dark .sc-card:hover .sc-apply, .dark .sc-apply:focus-visible { color: #000; box-shadow: none; }
-
-    .sc-empty { margin-top: 2rem; padding: 2.5rem 1rem; border: 1px dashed #CBD5E1; border-radius: 1rem; text-align: center; color: #4B5563; }
-    .sc-empty .hx-btn { margin-top: 1rem; }
-    .dark .sc-empty { border-color: rgba(255,255,255,.15); color: #C9CDD2; }
-    .sc-more { margin-top: 2.5rem; display: flex; justify-content: center; }
-    .sc-more[hidden] { display: none; }
-    .sc-more svg { transition: transform .3s ease; }
-    .sc-more [aria-expanded="true"] svg { transform: rotate(180deg); }
-    .sc-note { margin-top: 2rem; font-size: .8rem; line-height: 1.6; color: #64748B; text-align: center; }
-    .sc-credits { margin-top: .4rem; font-size: .7rem; color: #94A3B8; text-align: center; }
-    .sc-credits a { text-decoration: underline; text-underline-offset: 2px; }
-    .dark .sc-note { color: #9CA3AF; }
-    .dark .sc-credits { color: #6B7280; }
-    @media (prefers-reduced-motion: reduce) {
-      .sc-card, .sc-media > img, .sc-badge, .sc-flag, .sc-apply::before { animation: none; transition: none; }
-      .sc-card:hover { transform: none; }
-      .sc-card:hover .sc-media::after { animation: none; }
-    }
     /* ---------- Our Services: scroll-driven cards ---------- */
     .svx { position: relative; padding: 4.5rem 0; }
     .svx-anchor { position: absolute; top: -96px; }
@@ -861,40 +745,36 @@
         <!-- Desktop links -->
         <ul class="hidden items-center gap-0.5 xl:flex">
           <li class="relative" data-dd>
+            <button type="button" data-dd-toggle data-open="false" aria-expanded="false" aria-controls="dd-uk" class="group/dd inline-flex items-center gap-1 rounded-md px-3 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:text-burgundy dark:text-stone-200 dark:hover:text-rose data-[open=true]:text-burgundy dark:data-[open=true]:text-rose">
+              UK Immigration
+              <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+            <div id="dd-uk" data-dd-panel data-open="false" class="invisible absolute left-0 top-full z-50 translate-y-1 pt-3 opacity-0 transition-all duration-150 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
+              <ul class="grid w-[26rem] grid-cols-2 gap-x-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
+                  <li><a href="uk-study-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Study Visa</a></li>
+                  <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
+                  <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
+                  <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
+                  <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
+                  <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
+                  <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
+                  <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
+                  <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
+                  <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
+                  <li><a href="uk-flr.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">FLR (Further Leave to Remain)</a></li>
+                  <li><a href="uk-global-talent.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Global Talent</a></li>
+                  <li><a href="uk-innovator-founder.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Innovator Founder</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="relative" data-dd>
             <button type="button" data-dd-toggle data-open="false" aria-expanded="false" aria-controls="dd-schengen" class="group/dd inline-flex items-center gap-1 rounded-md px-3 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:text-burgundy dark:text-stone-200 dark:hover:text-rose data-[open=true]:text-burgundy dark:data-[open=true]:text-rose">
               Schengen Visa
               <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
             </button>
             <div id="dd-schengen" data-dd-panel data-open="false" class="invisible absolute left-0 top-full z-50 translate-y-1 pt-3 opacity-0 transition-all duration-150 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
               <ul class="w-64 gap-x-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
-                  <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Tourist Visa</a></li>
-                  <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Business Visa</a></li>
-                  <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family &amp; Friends Visit</a></li>
-                  <li><a href="#document-checking" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Document Check Service</a></li>
-                  <li><a href="#document-checking" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Cover Letter &amp; Application Support</a></li>
-                  <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Browse all 29 countries</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="relative" data-dd>
-            <button type="button" data-dd-toggle data-open="false" aria-expanded="false" aria-controls="dd-worldwide" class="group/dd inline-flex items-center gap-1 rounded-md px-3 py-2 text-[15px] font-medium text-stone-700 transition-colors duration-200 hover:text-burgundy dark:text-stone-200 dark:hover:text-rose data-[open=true]:text-burgundy dark:data-[open=true]:text-rose">
-              Worldwide
-              <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-            </button>
-            <div id="dd-worldwide" data-dd-panel data-open="false" class="invisible absolute left-0 top-full z-50 translate-y-1 pt-3 opacity-0 transition-all duration-150 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
-              <ul class="grid w-[26rem] grid-cols-2 gap-x-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">USA Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Canada Visa</a></li>
-                  <li><a href="#uk-visas" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">UK Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Ireland Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Türkiye Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">China Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Saudi Arabia Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">UAE Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">India Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Australia Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Japan Visa</a></li>
-                  <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Cyprus Visa</a></li>
+                  <li><a href="schengen-countries.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Explore Countries</a></li>
               </ul>
             </div>
           </li>
@@ -979,40 +859,36 @@
           <div class="max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-stone-200 bg-white px-4 pb-6 pt-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night sm:px-6">
             <ul class="mx-auto flex max-w-7xl flex-col">
               <li class="border-b border-stone-200/70 dark:border-white/10">
+                <button type="button" data-mdd-toggle data-open="false" aria-expanded="false" aria-controls="m-dd-uk" class="group/dd flex w-full items-center justify-between py-3.5 text-base font-medium text-stone-800 dark:text-stone-100">
+                  UK Immigration
+                  <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </button>
+                <div id="m-dd-uk" data-open="false" class="grid grid-rows-[0fr] transition-all duration-300 ease-out data-[open=true]:grid-rows-[1fr]">
+                  <ul class="overflow-hidden pb-1">
+                    <li><a href="uk-study-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Study Visa</a></li>
+                    <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
+                    <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
+                    <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
+                    <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
+                    <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
+                    <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
+                    <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
+                    <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
+                    <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
+                    <li><a href="uk-flr.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">FLR (Further Leave to Remain)</a></li>
+                    <li><a href="uk-global-talent.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Global Talent</a></li>
+                    <li><a href="uk-innovator-founder.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Innovator Founder</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="border-b border-stone-200/70 dark:border-white/10">
                 <button type="button" data-mdd-toggle data-open="false" aria-expanded="false" aria-controls="m-dd-schengen" class="group/dd flex w-full items-center justify-between py-3.5 text-base font-medium text-stone-800 dark:text-stone-100">
                   Schengen Visa
                   <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
                 </button>
                 <div id="m-dd-schengen" data-open="false" class="grid grid-rows-[0fr] transition-all duration-300 ease-out data-[open=true]:grid-rows-[1fr]">
                   <ul class="overflow-hidden pb-1">
-                    <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Tourist Visa</a></li>
-                    <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Business Visa</a></li>
-                    <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family &amp; Friends Visit</a></li>
-                    <li><a href="#document-checking" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Document Check Service</a></li>
-                    <li><a href="#document-checking" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Cover Letter &amp; Application Support</a></li>
-                    <li><a href="#schengen" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Browse all 29 countries</a></li>
-                  </ul>
-                </div>
-              </li>
-              <li class="border-b border-stone-200/70 dark:border-white/10">
-                <button type="button" data-mdd-toggle data-open="false" aria-expanded="false" aria-controls="m-dd-worldwide" class="group/dd flex w-full items-center justify-between py-3.5 text-base font-medium text-stone-800 dark:text-stone-100">
-                  Worldwide
-                  <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-                </button>
-                <div id="m-dd-worldwide" data-open="false" class="grid grid-rows-[0fr] transition-all duration-300 ease-out data-[open=true]:grid-rows-[1fr]">
-                  <ul class="overflow-hidden pb-1">
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">USA Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Canada Visa</a></li>
-                    <li><a href="#uk-visas" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">UK Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Ireland Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Türkiye Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">China Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Saudi Arabia Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">UAE Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">India Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Australia Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Japan Visa</a></li>
-                    <li><a href="contact.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Cyprus Visa</a></li>
+                    <li><a href="schengen-countries.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Explore Countries</a></li>
                   </ul>
                 </div>
               </li>
@@ -1144,577 +1020,6 @@
     <a href="#services" class="ukx-scroll" aria-label="Scroll to the next section"><span></span></a>
   </section>
 
-    <!-- ===================== Schengen countries: filter, search and 29 country cards ===================== -->
-  <section id="countries" class="sc scroll-mt-24" aria-labelledby="sc-title">
-    <div class="sc-inner">
-      <div class="sc-top" data-reveal>
-        <div>
-          <p class="hx-eyebrow"><span aria-hidden="true"></span>Schengen destinations</p>
-          <h2 id="sc-title" class="sc-title font-display">Choose your <span class="accent">Schengen country</span></h2>
-        </div>
-        <p class="sc-lead">One Schengen visa covers all 29 countries. You apply to the country where you will spend the most time, or where you arrive first if your days are equal. Pick your main destination and we will prepare the application for that embassy.</p>
-      </div>
-
-      <!-- Popular countries + search -->
-      <div class="sc-toolbar" data-reveal style="--d:120ms">
-        <div class="sc-chips" role="group" aria-label="Filter by popular country">
-          <button type="button" class="sc-chip is-active" data-filter="all" aria-pressed="true">All 29</button>
-          <button type="button" class="sc-chip" data-filter="france" aria-pressed="false">France</button>
-          <button type="button" class="sc-chip" data-filter="italy" aria-pressed="false">Italy</button>
-          <button type="button" class="sc-chip" data-filter="spain" aria-pressed="false">Spain</button>
-          <button type="button" class="sc-chip" data-filter="germany" aria-pressed="false">Germany</button>
-          <button type="button" class="sc-chip" data-filter="greece" aria-pressed="false">Greece</button>
-          <button type="button" class="sc-chip" data-filter="netherlands" aria-pressed="false">Netherlands</button>
-          <button type="button" class="sc-chip" data-filter="portugal" aria-pressed="false">Portugal</button>
-        </div>
-        <label class="sc-search">
-          <span class="sr-only">Search Schengen countries</span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 17 17"/></svg>
-          <input type="search" id="sc-search" placeholder="Search a country or city" autocomplete="off">
-        </label>
-      </div>
-      <p class="sc-count" id="sc-count" aria-live="polite">Showing all 29 Schengen countries</p>
-
-      <div class="sc-grid is-collapsed" id="sc-grid">
-        <article class="sc-card" data-country="austria" data-search="Austria Vienna">
-          <div class="sc-media">
-            <img src="assests/images/countries/austria.jpg" alt="Vienna skyline and St Stephen's Cathedral at dusk" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/at.png" srcset="https://flagcdn.com/w80/at.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Austria</h3>
-              <span class="sc-capital">Vienna</span>
-            </div>
-            <p class="sc-text">Imperial palaces, Alpine lakes and world-class ski resorts.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Austria" class="sc-apply" data-apply="Austria" aria-label="Apply for a Austria Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="belgium" data-search="Belgium Brussels">
-          <div class="sc-media">
-            <img src="assests/images/countries/belgium.jpg" alt="The Cinquantenaire triumphal arch in Brussels" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/be.png" srcset="https://flagcdn.com/w80/be.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Belgium</h3>
-              <span class="sc-capital">Brussels</span>
-            </div>
-            <p class="sc-text">Grand medieval squares, Bruges canals and fine chocolate.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Belgium" class="sc-apply" data-apply="Belgium" aria-label="Apply for a Belgium Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="bulgaria" data-search="Bulgaria Sofia">
-          <div class="sc-media">
-            <img src="assests/images/countries/bulgaria.jpg" alt="Alexander Nevsky Cathedral in Sofia" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/bg.png" srcset="https://flagcdn.com/w80/bg.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Bulgaria</h3>
-              <span class="sc-capital">Sofia</span>
-            </div>
-            <p class="sc-text">Black Sea beaches, Balkan mountains and historic monasteries.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Bulgaria" class="sc-apply" data-apply="Bulgaria" aria-label="Apply for a Bulgaria Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="croatia" data-search="Croatia Zagreb">
-          <div class="sc-media">
-            <img src="assests/images/countries/croatia.jpg" alt="Split harbour on the Croatian coast seen from above" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/hr.png" srcset="https://flagcdn.com/w80/hr.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Croatia</h3>
-              <span class="sc-capital">Zagreb</span>
-            </div>
-            <p class="sc-text">The Adriatic coast, island hopping and Dubrovnik's old walls.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Croatia" class="sc-apply" data-apply="Croatia" aria-label="Apply for a Croatia Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="czechia" data-search="Czechia Prague">
-          <div class="sc-media">
-            <img src="assests/images/countries/czechia.jpg" alt="Red rooftops and church domes of Prague's old town" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/cz.png" srcset="https://flagcdn.com/w80/cz.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Czechia</h3>
-              <span class="sc-capital">Prague</span>
-            </div>
-            <p class="sc-text">Gothic spires, Prague's old town and historic spa towns.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Czechia" class="sc-apply" data-apply="Czechia" aria-label="Apply for a Czechia Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="denmark" data-search="Denmark Copenhagen">
-          <div class="sc-media">
-            <img src="assests/images/countries/denmark.jpg" alt="Colourful houses and boats at Nyhavn in Copenhagen" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/dk.png" srcset="https://flagcdn.com/w80/dk.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Denmark</h3>
-              <span class="sc-capital">Copenhagen</span>
-            </div>
-            <p class="sc-text">Scandinavian design, harbour life and Nyhavn's coloured houses.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Denmark" class="sc-apply" data-apply="Denmark" aria-label="Apply for a Denmark Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="estonia" data-search="Estonia Tallinn">
-          <div class="sc-media">
-            <img src="assests/images/countries/estonia.jpg" alt="Tallinn old town towers and St Olaf's Church in winter" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/ee.png" srcset="https://flagcdn.com/w80/ee.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Estonia</h3>
-              <span class="sc-capital">Tallinn</span>
-            </div>
-            <p class="sc-text">A walled medieval old town on the edge of the Baltic Sea.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Estonia" class="sc-apply" data-apply="Estonia" aria-label="Apply for a Estonia Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="finland" data-search="Finland Helsinki">
-          <div class="sc-media">
-            <img src="assests/images/countries/finland.jpg" alt="Helsinki Cathedral above the harbour" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/fi.png" srcset="https://flagcdn.com/w80/fi.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Finland</h3>
-              <span class="sc-capital">Helsinki</span>
-            </div>
-            <p class="sc-text">Lakes, saunas and the Northern Lights in Finnish Lapland.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Finland" class="sc-apply" data-apply="Finland" aria-label="Apply for a Finland Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="france" data-search="France Paris">
-          <div class="sc-media">
-            <img src="assests/images/countries/france.jpg" alt="The Eiffel Tower and the River Seine in Paris" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/fr.png" srcset="https://flagcdn.com/w80/fr.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">France</h3>
-              <span class="sc-capital">Paris</span>
-            </div>
-            <p class="sc-text">Paris, the Riviera, the Alps and famous wine regions.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=France" class="sc-apply" data-apply="France" aria-label="Apply for a France Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="germany" data-search="Germany Berlin">
-          <div class="sc-media">
-            <img src="assests/images/countries/germany.jpg" alt="The Brandenburg Gate in Berlin" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/de.png" srcset="https://flagcdn.com/w80/de.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Germany</h3>
-              <span class="sc-capital">Berlin</span>
-            </div>
-            <p class="sc-text">Berlin, Bavaria, Christmas markets and major trade fairs.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Germany" class="sc-apply" data-apply="Germany" aria-label="Apply for a Germany Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="greece" data-search="Greece Athens">
-          <div class="sc-media">
-            <img src="assests/images/countries/greece.jpg" alt="White houses of Oia in Santorini at sunset" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/gr.png" srcset="https://flagcdn.com/w80/gr.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Greece</h3>
-              <span class="sc-capital">Athens</span>
-            </div>
-            <p class="sc-text">Ancient Athens and the sunlit islands of the Aegean.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Greece" class="sc-apply" data-apply="Greece" aria-label="Apply for a Greece Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="hungary" data-search="Hungary Budapest">
-          <div class="sc-media">
-            <img src="assests/images/countries/hungary.jpg" alt="Budapest and the Danube river from above at sunrise" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/hu.png" srcset="https://flagcdn.com/w80/hu.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Hungary</h3>
-              <span class="sc-capital">Budapest</span>
-            </div>
-            <p class="sc-text">Thermal baths and grand bridges along the Danube.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Hungary" class="sc-apply" data-apply="Hungary" aria-label="Apply for a Hungary Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="iceland" data-search="Iceland Reykjavík">
-          <div class="sc-media">
-            <img src="assests/images/countries/iceland.jpg" alt="A mossy river canyon in Iceland" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/is.png" srcset="https://flagcdn.com/w80/is.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Iceland</h3>
-              <span class="sc-capital">Reykjavík</span>
-            </div>
-            <p class="sc-text">Waterfalls, glaciers and dramatic volcanic landscapes.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Iceland" class="sc-apply" data-apply="Iceland" aria-label="Apply for a Iceland Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="italy" data-search="Italy Rome">
-          <div class="sc-media">
-            <img src="assests/images/countries/italy.jpg" alt="The Grand Canal in Venice at sunset" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/it.png" srcset="https://flagcdn.com/w80/it.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Italy</h3>
-              <span class="sc-capital">Rome</span>
-            </div>
-            <p class="sc-text">Rome, Venice, Florence and the Amalfi Coast.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Italy" class="sc-apply" data-apply="Italy" aria-label="Apply for a Italy Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="latvia" data-search="Latvia Riga">
-          <div class="sc-media">
-            <img src="assests/images/countries/latvia.jpg" alt="Riga old town and the Daugava river from above" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/lv.png" srcset="https://flagcdn.com/w80/lv.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Latvia</h3>
-              <span class="sc-capital">Riga</span>
-            </div>
-            <p class="sc-text">Art Nouveau Riga, old town spires and the Baltic coast.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Latvia" class="sc-apply" data-apply="Latvia" aria-label="Apply for a Latvia Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="liechtenstein" data-search="Liechtenstein Vaduz">
-          <div class="sc-media">
-            <img src="assests/images/countries/liechtenstein.jpg" alt="Vaduz Castle on a wooded hillside in Liechtenstein" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/li.png" srcset="https://flagcdn.com/w80/li.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Liechtenstein</h3>
-              <span class="sc-capital">Vaduz</span>
-            </div>
-            <p class="sc-text">A tiny Alpine principality between Switzerland and Austria.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Liechtenstein" class="sc-apply" data-apply="Liechtenstein" aria-label="Apply for a Liechtenstein Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="lithuania" data-search="Lithuania Vilnius">
-          <div class="sc-media">
-            <img src="assests/images/countries/lithuania.jpg" alt="Vilnius old town from above at sunset" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/lt.png" srcset="https://flagcdn.com/w80/lt.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Lithuania</h3>
-              <span class="sc-capital">Vilnius</span>
-            </div>
-            <p class="sc-text">A baroque old town and the dunes of the Curonian Spit.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Lithuania" class="sc-apply" data-apply="Lithuania" aria-label="Apply for a Lithuania Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="luxembourg" data-search="Luxembourg Luxembourg">
-          <div class="sc-media">
-            <img src="assests/images/countries/luxembourg.jpg" alt="The Grund quarter of Luxembourg City at night" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/lu.png" srcset="https://flagcdn.com/w80/lu.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Luxembourg</h3>
-              <span class="sc-capital">Luxembourg</span>
-            </div>
-            <p class="sc-text">A clifftop fortress city, castles and the Moselle valley.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Luxembourg" class="sc-apply" data-apply="Luxembourg" aria-label="Apply for a Luxembourg Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="malta" data-search="Malta Valletta">
-          <div class="sc-media">
-            <img src="assests/images/countries/malta.jpg" alt="Valletta skyline seen from the sea" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/mt.png" srcset="https://flagcdn.com/w80/mt.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Malta</h3>
-              <span class="sc-capital">Valletta</span>
-            </div>
-            <p class="sc-text">Year-round sun, clear seas and the fortified city of Valletta.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Malta" class="sc-apply" data-apply="Malta" aria-label="Apply for a Malta Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="netherlands" data-search="Netherlands Amsterdam">
-          <div class="sc-media">
-            <img src="assests/images/countries/netherlands.jpg" alt="A tree-lined canal in Amsterdam" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/nl.png" srcset="https://flagcdn.com/w80/nl.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Netherlands</h3>
-              <span class="sc-capital">Amsterdam</span>
-            </div>
-            <p class="sc-text">Canals, world-class museums and spring tulip fields.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Netherlands" class="sc-apply" data-apply="Netherlands" aria-label="Apply for a Netherlands Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="norway" data-search="Norway Oslo">
-          <div class="sc-media">
-            <img src="assests/images/countries/norway.jpg" alt="A boat crossing the Geirangerfjord in Norway" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/no.png" srcset="https://flagcdn.com/w80/no.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Norway</h3>
-              <span class="sc-capital">Oslo</span>
-            </div>
-            <p class="sc-text">Fjords, coastal voyages and the midnight sun.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Norway" class="sc-apply" data-apply="Norway" aria-label="Apply for a Norway Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="poland" data-search="Poland Warsaw">
-          <div class="sc-media">
-            <img src="assests/images/countries/poland.jpg" alt="Warsaw skyline at night with the Palace of Culture and Science" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/pl.png" srcset="https://flagcdn.com/w80/pl.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Poland</h3>
-              <span class="sc-capital">Warsaw</span>
-            </div>
-            <p class="sc-text">Kraków, Warsaw and the Baltic port city of Gdańsk.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Poland" class="sc-apply" data-apply="Poland" aria-label="Apply for a Poland Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="portugal" data-search="Portugal Lisbon">
-          <div class="sc-media">
-            <img src="assests/images/countries/portugal.jpg" alt="The Ribeira riverfront in Porto" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/pt.png" srcset="https://flagcdn.com/w80/pt.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Portugal</h3>
-              <span class="sc-capital">Lisbon</span>
-            </div>
-            <p class="sc-text">Lisbon, Porto, the Algarve beaches and Madeira.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Portugal" class="sc-apply" data-apply="Portugal" aria-label="Apply for a Portugal Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="romania" data-search="Romania Bucharest">
-          <div class="sc-media">
-            <img src="assests/images/countries/romania.jpg" alt="The CEC Palace in Bucharest" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/ro.png" srcset="https://flagcdn.com/w80/ro.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Romania</h3>
-              <span class="sc-capital">Bucharest</span>
-            </div>
-            <p class="sc-text">Transylvanian castles, painted monasteries and the Carpathians.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Romania" class="sc-apply" data-apply="Romania" aria-label="Apply for a Romania Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="slovakia" data-search="Slovakia Bratislava">
-          <div class="sc-media">
-            <img src="assests/images/countries/slovakia.jpg" alt="Bratislava Castle above the Danube" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/sk.png" srcset="https://flagcdn.com/w80/sk.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Slovakia</h3>
-              <span class="sc-capital">Bratislava</span>
-            </div>
-            <p class="sc-text">Hilltop castles, the High Tatras and the Danube.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Slovakia" class="sc-apply" data-apply="Slovakia" aria-label="Apply for a Slovakia Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="slovenia" data-search="Slovenia Ljubljana">
-          <div class="sc-media">
-            <img src="assests/images/countries/slovenia.jpg" alt="Lake Bled and its island church in Slovenia" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/si.png" srcset="https://flagcdn.com/w80/si.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Slovenia</h3>
-              <span class="sc-capital">Ljubljana</span>
-            </div>
-            <p class="sc-text">Lake Bled, the Julian Alps and spectacular caves.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Slovenia" class="sc-apply" data-apply="Slovenia" aria-label="Apply for a Slovenia Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="spain" data-search="Spain Madrid">
-          <div class="sc-media">
-            <img src="assests/images/countries/spain.jpg" alt="Barcelona and the Sagrada Família from above" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/es.png" srcset="https://flagcdn.com/w80/es.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Spain</h3>
-              <span class="sc-capital">Madrid</span>
-            </div>
-            <p class="sc-text">Madrid, Barcelona, the Costas and the Spanish islands.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Spain" class="sc-apply" data-apply="Spain" aria-label="Apply for a Spain Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="sweden" data-search="Sweden Stockholm">
-          <div class="sc-media">
-            <img src="assests/images/countries/sweden.jpg" alt="Stockholm old town across the water at sunset" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/se.png" srcset="https://flagcdn.com/w80/se.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Sweden</h3>
-              <span class="sc-capital">Stockholm</span>
-            </div>
-            <p class="sc-text">Stockholm's archipelago and the wilds of Swedish Lapland.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Sweden" class="sc-apply" data-apply="Sweden" aria-label="Apply for a Sweden Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="sc-card" data-country="switzerland" data-search="Switzerland Bern">
-          <div class="sc-media">
-            <img src="assests/images/countries/switzerland.jpg" alt="Chalets and waterfalls in the Lauterbrunnen valley" width="800" height="600" loading="lazy" decoding="async">
-            <span class="sc-flag"><img src="https://flagcdn.com/w40/ch.png" srcset="https://flagcdn.com/w80/ch.png 2x" width="24" height="18" alt="" loading="lazy"></span>
-            <span class="sc-badge">Up to 90 days</span>
-          </div>
-          <div class="sc-body">
-            <div class="sc-head">
-              <h3 class="sc-name">Switzerland</h3>
-              <span class="sc-capital">Bern</span>
-            </div>
-            <p class="sc-text">Alpine peaks, glacier lakes and scenic mountain railways.</p>
-            <div class="sc-foot">
-              <p class="sc-price"><span>From</span><strong>&pound;99</strong></p>
-              <a href="contact.html?service=Schengen%20Visa&amp;country=Switzerland" class="sc-apply" data-apply="Switzerland" aria-label="Apply for a Switzerland Schengen visa">Apply <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="sc-empty" id="sc-empty" hidden>
-        <p>No Schengen country matches &ldquo;<span id="sc-empty-q"></span>&rdquo;.</p>
-        <button type="button" class="hx-btn hx-btn-ghost" id="sc-reset">Show all countries</button>
-      </div>
-
-      <div class="sc-more">
-        <button type="button" class="hx-btn hx-btn-ghost" id="sc-more" aria-controls="sc-grid" aria-expanded="false">
-          View all 29 countries
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
-        </button>
-      </div>
-
-     
-    </div>
-  </section>
   <!-- ===================== 1. Our Services (scroll-driven) ===================== -->
   <!-- UK figures checked against GOV.UK on 18 December 2026. -->
   <section id="services" class="svx scroll-mt-24 bg-white dark:bg-night" aria-labelledby="services-title">
@@ -1874,7 +1179,7 @@
             </ul>
             <footer class="svx-foot" data-svx>
               <dl class="svx-facts"><div><dt>Service from</dt><dd>&pound;99</dd></div><div><dt>Purpose</dt><dd>Tourist &middot; Business</dd></div></dl>
-              <a href="#countries" class="svx-cta">View countries <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+              <a href="schengen-countries.html" class="svx-cta">View countries <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
             </footer>
           </article>
 

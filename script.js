@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyHeader();
   initGlobeHero();
   initCountryCards();
+  initSchengenMap();
   initHeroParallax();
   initHeroGlobe();
   initMobileMenu();
@@ -1184,3 +1185,168 @@ function smoothScrollTo(top) {
     card.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); dragged = false; } });
   });
 })();
+
+/* ---------- Schengen page: map shows a country's name on hover; click finds it in the list ---------- */
+function initSchengenMap() {
+  const wrap = document.getElementById('smap');
+  const tip = document.getElementById('smap-tip');
+  if (!wrap || !tip) return;
+  let current = null;
+
+  const show = (el, e) => {
+    if (current && current !== el) current.classList.remove('is-hover');
+    current = el;
+    el.classList.add('is-hover');
+    tip.textContent = el.dataset.name;
+    const box = wrap.getBoundingClientRect();
+    tip.style.left = `${e.clientX - box.left}px`;
+    tip.style.top = `${e.clientY - box.top}px`;
+    tip.classList.add('is-on');
+  };
+  const hide = () => {
+    if (current) current.classList.remove('is-hover');
+    current = null;
+    tip.classList.remove('is-on');
+  };
+
+  // Only Schengen countries carry data-name, so only they show a label.
+  wrap.addEventListener('pointermove', (e) => {
+    const el = e.target.closest('[data-name]');
+    if (el) show(el, e); else hide();
+  });
+  wrap.addEventListener('pointerleave', hide);
+
+  wrap.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-name]');
+    if (!el) return;
+    // Touch screens have no hover: the first tap shows the name, the second finds the country.
+    if (e.pointerType !== 'mouse' && window.matchMedia('(hover: none)').matches && !el.dataset.tapped) {
+      wrap.querySelectorAll('[data-tapped]').forEach((n) => delete n.dataset.tapped);
+      el.dataset.tapped = '1';
+      show(el, e);
+      return;
+    }
+    delete el.dataset.tapped;
+    const search = document.getElementById('sc-search');
+    const section = document.getElementById('countries');
+    if (search) {
+      search.value = el.dataset.name;
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (section) smoothScrollTo(section.getBoundingClientRect().top + window.scrollY - 90);
+  });
+
+  initSchengenTour(wrap);
+}
+
+/* A plane flies from country to country; where it lands, that country's flag and name pop up.
+   It pauses while the visitor hovers the map, and when the map is off screen. */
+function initSchengenTour(wrap) {
+  const svg = wrap.querySelector('.smap-svg');
+  const plane = document.getElementById('smap-plane');
+  const flag = document.getElementById('smap-flag');
+  const trail = document.getElementById('smap-trail');
+  if (!svg || !plane || !flag || prefersReducedMotion) return;
+
+  const order = ['Portugal', 'Spain', 'France', 'Belgium', 'Luxembourg', 'Netherlands', 'Germany', 'Denmark',
+    'Norway', 'Iceland', 'Sweden', 'Finland', 'Estonia', 'Latvia', 'Lithuania', 'Poland', 'Czechia', 'Slovakia',
+    'Hungary', 'Romania', 'Bulgaria', 'Greece', 'Malta', 'Italy', 'Slovenia', 'Croatia', 'Austria',
+    'Liechtenstein', 'Switzerland'];
+  const stops = order
+    .map((name) => wrap.querySelector(`path[data-name="${name}"]`))
+    .filter(Boolean)
+    .map((el) => ({ el, name: el.dataset.name, iso: el.dataset.iso, x: +el.dataset.x, y: +el.dataset.y }));
+  if (stops.length < 2) return;
+
+  const vb = svg.viewBox.baseVal;
+  const flagImg = flag.querySelector('img');
+  const flagName = flag.querySelector('span');
+  // Map coordinates -> pixels inside the figure (the legend sits under the map, so use the SVG's own box).
+  const place = (node, x, y) => {
+    const box = wrap.getBoundingClientRect();
+    const map = svg.getBoundingClientRect();
+    node.style.left = `${map.left - box.left + (x / vb.width) * map.width}px`;
+    node.style.top = `${map.top - box.top + (y / vb.height) * map.height}px`;
+  };
+  // Preload the flags so each one appears the moment the plane lands.
+  stops.forEach((s) => { new Image().src = `https://flagcdn.com/w80/${s.iso}.png`; });
+
+  let paused = false;
+  let visible = true;
+  wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+  wrap.addEventListener('pointerleave', () => { paused = false; });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(wrap);
+  }
+
+  // Wait that also counts paused time as "not passed".
+  const wait = (ms) => new Promise((resolve) => {
+    let left = ms;
+    let last = null;
+    const tick = (now) => {
+      if (last !== null && !paused && visible) left -= Math.max(0, Math.min(100, now - last));
+      last = now;
+      if (left <= 0) resolve(); else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  // Fly along a gentle curve from a to b.
+  const fly = (a, b) => new Promise((resolve) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy);
+    const bend = Math.min(80, dist * 0.25);
+    const cx = (a.x + b.x) / 2 - (dy / dist) * bend;
+    const cy = (a.y + b.y) / 2 + (dx / dist) * bend;
+    const duration = Math.min(2600, Math.max(1000, dist * 5));
+    if (trail) trail.setAttribute('d', `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`);
+    let t = 0;
+    let last = null;
+    const step = (now) => {
+      if (last !== null && !paused && visible) t = Math.min(1, t + Math.max(0, Math.min(100, now - last)) / duration);
+      last = now;
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // ease in-out
+      const u = 1 - e;
+      const x = u * u * a.x + 2 * u * e * cx + e * e * b.x;
+      const y = u * u * a.y + 2 * u * e * cy + e * e * b.y;
+      // Heading = direction of the curve at this point (the icon points up, hence +90deg).
+      const tx = 2 * u * (cx - a.x) + 2 * e * (b.x - cx);
+      const ty = 2 * u * (cy - a.y) + 2 * e * (b.y - cy);
+      const angle = (Math.atan2(ty, tx) * 180) / Math.PI + 90;
+      place(plane, x, y);
+      plane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+      if (t < 1) requestAnimationFrame(step); else resolve();
+    };
+    requestAnimationFrame(step);
+  });
+
+  const land = (s) => {
+    s.el.classList.add('is-tour');
+    flagImg.src = `https://flagcdn.com/w80/${s.iso}.png`;
+    flagName.textContent = s.name;
+    place(flag, s.x, s.y);
+    flag.classList.add('is-on');
+  };
+  const takeOff = (s) => {
+    s.el.classList.remove('is-tour');
+    flag.classList.remove('is-on');
+  };
+
+  (async () => {
+    let i = 0;
+    place(plane, stops[0].x, stops[0].y);
+    await wait(600);
+    plane.classList.add('is-on');
+    land(stops[0]);
+    for (;;) {
+      await wait(1800);
+      const from = stops[i];
+      const to = stops[(i + 1) % stops.length];
+      takeOff(from);
+      await fly(from, to);
+      land(to);
+      i = (i + 1) % stops.length;
+    }
+  })();
+}
