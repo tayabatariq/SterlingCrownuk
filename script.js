@@ -1,16 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
+  initSmoothScroll(); // first, so every ScrollTrigger below follows the smooth scroll
   initSplitHeadings(); // before initScrollReveal, so split headings skip the plain fade
   initTicker();
   initStickyHeader();
   initGlobeHero();
   initCountryCards();
-  initHeroPlanes();
+  initHeroParallax();
+  initHeroGlobe();
   initMobileMenu();
   initServicesDropdown();
   initThemeToggle();
   initScrollReveal();
   initCounters();
   initProcess();
+  initServices();
   initFaq();
   initContactForm();
   initContactAnimations();
@@ -22,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function initFooter() {
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
   document.getElementById('back-to-top')?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    smoothScrollTo(0);
   });
 }
 
@@ -122,6 +125,21 @@ function initFaq() {
   });
 }
 
+/* ---------- Contact page: pre-fill from the link, e.g. contact.html?service=Schengen%20Visa&country=France ---------- */
+function prefillContactForm(form) {
+  const params = new URLSearchParams(window.location.search);
+  const service = params.get('service');
+  const country = params.get('country');
+  if (service) {
+    const radio = [...form.querySelectorAll('input[name="service"]')].find((r) => r.value === service);
+    if (radio) radio.checked = true;
+  }
+  const msg = document.getElementById('cf-message');
+  if (country && msg && !msg.value.trim()) {
+    msg.value = `I would like to apply for a Schengen visa for ${country}.`;
+  }
+}
+
 /* ---------- Contact form: validation, sending, success state ---------- */
 function initContactForm() {
   const form = document.getElementById('consult-form');
@@ -132,6 +150,7 @@ function initContactForm() {
   const gsap = window.gsap;
   const animate = !!gsap && !prefersReducedMotion;
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  prefillContactForm(form);
 
   const showError = (input, errEl, on) => {
     if (input) input.setAttribute('aria-invalid', String(on));
@@ -736,26 +755,7 @@ function initCountryCards() {
     render();
   });
 
-  // Once the visitor types their own message, Apply no longer overwrites it.
-  document.getElementById('cf-message')?.addEventListener('input', (e) => { e.target.dataset.autofill = 'false'; });
-
-  // Apply: pre-fill the consultation form with "Schengen Visa" and the chosen country.
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-apply]');
-    if (!btn) return;
-    const country = btn.dataset.apply;
-    const radio = document.querySelector('input[name="service"][value="Schengen Visa"]');
-    if (radio) {
-      radio.checked = true;
-      radio.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    const msg = document.getElementById('cf-message');
-    if (msg && (!msg.value.trim() || msg.dataset.autofill === 'true')) {
-      msg.value = `I would like to apply for a Schengen visa for ${country}.`;
-      msg.dataset.autofill = 'true';
-    }
-  });
-
+  // Apply links open contact.html?service=…&country=…, which pre-fills the form (see prefillContactForm).
   render();
 }
 
@@ -947,3 +947,234 @@ function initHeroPlanes() {
   draw(); // reduced motion: a still picture of the planes
   start();
 }
+
+/* ---------- Our Services: pinned on desktop, cards switch as you scroll ---------- */
+function initServices() {
+  const stage = document.getElementById('svx-stage');
+  if (!stage) return;
+  const cards = Array.from(stage.querySelectorAll('.svx-card'));
+  const panels = Array.from(stage.querySelectorAll('.svx-panel'));
+  const bars = cards.map((c) => c.querySelector('.svx-bar > span'));
+  const gsap = window.gsap;
+  const ST = window.ScrollTrigger;
+  const useGsap = !!gsap && !!ST && !prefersReducedMotion;
+  const n = cards.length;
+  let current = 0;
+  let pinTrigger = null;
+
+  function activate(index) {
+    if (index === current) return;
+    current = index;
+    cards.forEach((card, i) => {
+      const on = i === index;
+      card.classList.toggle('is-active', on);
+      card.setAttribute('aria-selected', String(on));
+      card.tabIndex = on ? 0 : -1;
+      if (!pinTrigger && bars[i]) bars[i].style.transform = 'scaleX(0)';
+    });
+    panels.forEach((p, i) => p.classList.toggle('is-active', i === index));
+    // Keep the active tab visible in the horizontal list on small screens.
+    if (!pinTrigger) cards[index].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+    if (useGsap) {
+      gsap.fromTo(
+        panels[index].querySelectorAll('[data-svx]'),
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, delay: 0.1, ease: 'power3.out', overwrite: true }
+      );
+    }
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (pinTrigger) {
+        // While pinned, clicking scrolls to that card's part of the section.
+        const top = pinTrigger.start + (pinTrigger.end - pinTrigger.start) * ((i + 0.08) / n);
+        smoothScrollTo(top);
+      } else {
+        activate(i);
+      }
+    });
+    card.addEventListener('keydown', (e) => {
+      const keys = ['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      const next = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+      cards[next].focus();
+      cards[next].click();
+    });
+  });
+
+  if (!useGsap) return;
+  gsap.registerPlugin(ST);
+
+  // Entrance: cards slide in from the left, the detail card from the right.
+  gsap.from(cards, {
+    x: -40, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+    scrollTrigger: { trigger: stage, start: 'top 80%', once: true },
+  });
+  gsap.from(stage.querySelector('.svx-detail'), {
+    x: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: stage, start: 'top 80%', once: true },
+  });
+
+  // Desktop only: pin the stage and step through the services while scrolling.
+  gsap.matchMedia().add('(min-width: 1024px)', () => {
+    pinTrigger = ST.create({
+      trigger: stage,
+      // Centre the stage in the space below the 80px sticky header.
+      start: () => `top ${Math.round(Math.max(84, (window.innerHeight + 80 - stage.offsetHeight) / 2))}px`,
+      end: () => '+=' + Math.round(window.innerHeight * 0.55 * n),
+      pin: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const pos = self.progress * n;
+        const index = Math.min(n - 1, Math.floor(pos));
+        activate(index);
+        bars.forEach((bar, i) => {
+          const fill = i < index ? 1 : i > index ? 0 : Math.min(1, pos - index);
+          if (bar) bar.style.transform = `scaleX(${i === index ? fill : 0})`;
+        });
+      },
+    });
+    return () => {
+      pinTrigger = null;
+      bars.forEach((bar) => bar && (bar.style.transform = 'scaleX(0)'));
+    };
+  });
+}
+
+/* ---------- Hero: London photo moves slower than the page (parallax) ---------- */
+function initHeroParallax() {
+  const hero = document.querySelector('.ukx');
+  const gsap = window.gsap;
+  if (!hero || !gsap || !window.ScrollTrigger || prefersReducedMotion) return;
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  const scrub = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to(hero.querySelector('.ukx-bg'), { yPercent: 14, ease: 'none', scrollTrigger: scrub });
+  gsap.to(hero.querySelector('.ukx-copy'), { y: -70, opacity: 0.15, ease: 'none', scrollTrigger: { ...scrub } });
+  gsap.to(hero.querySelector('.ukx-gcard'), { y: -110, ease: 'none', scrollTrigger: { ...scrub } });
+  gsap.to(hero.querySelector('.ukx-overlay'), { opacity: 1.0, backgroundColor: 'rgba(8,20,40,.35)', ease: 'none', scrollTrigger: { ...scrub } });
+}
+
+/* ---------- Hero: rotating night-side earth (globe.gl), routes from world cities to London ---------- */
+function initHeroGlobe() {
+  const el = document.getElementById('ukx-globe');
+  if (!el || typeof window.Globe !== 'function') return;
+
+  const LONDON = { lat: 51.5074, lng: -0.1278 };
+  const FROM = [
+    [40.71, -74.0], [43.65, -79.38], [6.52, 3.38], [-26.2, 28.05], [25.2, 55.27],
+    [24.86, 67.0], [31.55, 74.34], [19.08, 72.88], [14.6, 120.98], [22.32, 114.17], [-33.87, 151.2],
+  ];
+  const arcs = FROM.map(([lat, lng]) => ({ startLat: lat, startLng: lng, endLat: LONDON.lat, endLng: LONDON.lng }));
+
+  let globe = null;
+  let visible = true;
+
+  function build(places) {
+    const isLondon = (d) => d.properties.name === 'London';
+    globe = new window.Globe(el, { animateIn: !prefersReducedMotion })
+      .width(el.clientWidth)
+      .height(el.clientHeight)
+      .backgroundColor('rgba(0,0,0,0)')
+      .globeImageUrl('assests/globe/earth-night.jpg')
+      .showAtmosphere(true)
+      .atmosphereColor('#8CC0EB')
+      .atmosphereAltitude(0.18)
+      // city labels (like the globe.gl world-cities example), London highlighted
+      .labelsData(places)
+      .labelLat((d) => d.properties.latitude)
+      .labelLng((d) => d.properties.longitude)
+      .labelText((d) => d.properties.name)
+      .labelSize((d) => (isLondon(d) ? 1.4 : Math.sqrt(d.properties.pop_max) * 4e-4))
+      .labelDotRadius((d) => (isLondon(d) ? 0.7 : Math.sqrt(d.properties.pop_max) * 4e-4))
+      .labelColor((d) => (isLondon(d) ? '#ffffff' : 'rgba(255, 165, 0, 0.75)'))
+      .labelResolution(2)
+      // routes to London
+      .arcsData(arcs)
+      .arcColor(() => ['rgba(255,179,71,0.15)', 'rgba(169,209,242,0.95)'])
+      .arcStroke(0.45)
+      .arcAltitudeAutoScale(0.45)
+      .arcDashLength(0.4)
+      .arcDashGap(0.8)
+      .arcDashInitialGap(() => Math.random())
+      .arcDashAnimateTime(prefersReducedMotion ? 0 : 3200)
+      // pulse around London
+      .ringsData([LONDON])
+      .ringColor(() => (t) => `rgba(169,209,242,${1 - t})`)
+      .ringMaxRadius(4)
+      .ringPropagationSpeed(2)
+      .ringRepeatPeriod(1400);
+
+    const controls = globe.controls();
+    controls.autoRotate = !prefersReducedMotion;
+    controls.autoRotateSpeed = 0.6;
+    controls.enableZoom = false;
+    controls.enableRotate = true;
+    controls.rotateSpeed = 0.5;
+    globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    // Let vertical swipes scroll the page on phones (drag sideways to spin the globe).
+    globe.renderer().domElement.style.touchAction = "pan-y";
+    globe.pointOfView({ lat: 30, lng: 15, altitude: 2.25 }, 0);
+
+    // Keep the canvas sized to its box.
+    new ResizeObserver(() => globe.width(el.clientWidth).height(el.clientHeight)).observe(el);
+    if (!visible) globe.pauseAnimation();
+  }
+
+  // Only animate while the hero is on screen.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!globe) return;
+    visible ? globe.resumeAnimation() : globe.pauseAnimation();
+  }).observe(el);
+
+  fetch('assests/globe/places.geojson')
+    .then((r) => r.json())
+    .then((geo) => build(geo.features.filter((d) => d.properties.name === 'London' || d.properties.pop_max >= 1500000)))
+    .catch(() => build([]));
+}
+
+/* ---------- Smooth scrolling (Lenis), kept in step with GSAP ScrollTrigger ---------- */
+let lenis = null;
+function initSmoothScroll() {
+  if (!window.Lenis || prefersReducedMotion) return;
+  lenis = new window.Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    anchors: { offset: -88 }, // menu links like #services land just below the 80px header
+  });
+  const gsap = window.gsap;
+  if (gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(window.ScrollTrigger);
+    lenis.on('scroll', window.ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    const loop = (time) => { lenis.raf(time); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+}
+
+function smoothScrollTo(top) {
+  if (lenis) lenis.scrollTo(top);
+  else window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+}
+
+/* ---------- Globe card: dragging spins the globe, a plain click opens About ---------- */
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const card = document.querySelector('.ukx-gcard');
+    if (!card) return;
+    let x = 0, y = 0, dragged = false;
+    card.addEventListener('pointerdown', (e) => { x = e.clientX; y = e.clientY; dragged = false; });
+    card.addEventListener('pointermove', (e) => {
+      if (e.buttons && Math.hypot(e.clientX - x, e.clientY - y) > 6) dragged = true;
+    });
+    card.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); dragged = false; } });
+  });
+})();

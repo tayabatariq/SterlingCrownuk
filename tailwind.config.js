@@ -2,7 +2,7 @@
  *  tailwindcss.exe -c tailwind.config.js -i tailwind.input.css -o styles.css --minify
  */
 module.exports = {
-  content: ['./index.html', './script.js'],
+  content: ['./index.html', './contact.html', './script.js'],
   darkMode: 'class',
   theme: {
     extend: {
