@@ -974,7 +974,13 @@ function initServices() {
     });
     panels.forEach((p, i) => p.classList.toggle('is-active', i === index));
     // Keep the active tab visible in the horizontal list on small screens.
-    if (!pinTrigger) cards[index].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    // Scroll only the tab row (not the page) so the screen doesn't jump.
+    if (!pinTrigger) {
+      const list = cards[index].parentElement;
+      const card = cards[index];
+      const left = card.offsetLeft - (list.clientWidth - card.offsetWidth) / 2;
+      list.scrollTo({ left: Math.max(0, left), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
 
     if (useGsap) {
       gsap.fromTo(

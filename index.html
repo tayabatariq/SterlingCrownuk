@@ -782,13 +782,16 @@
 
     /* tablet / mobile: horizontal tabs above the card, no pinning */
     @media (max-width: 1023px) {
-      .svx { padding: 3.5rem 0; }
-      .svx-stage { grid-template-columns: 1fr; gap: 1.5rem; }
+      .svx { padding: 3.5rem 0; overflow-x: clip; }
+      /* minmax(0,1fr) + min-width:0 stop the scrolling tab row from widening the whole page */
+      .svx-stage { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .svx-left, .svx-detail, .svx-panel { min-width: 0; }
+      .svx-head { max-width: none; }
       .svx-list { margin-top: 1.5rem; }
       .svx-help, .svx-group { display: none; }
       .svx-list .svx-card-sub { display: none; }
       .svx-list {
-        flex-direction: row; overflow-x: auto; gap: .6rem; padding-bottom: .25rem;
+        position: relative; flex-direction: row; overflow-x: auto; gap: .6rem; padding-bottom: .25rem;
         scroll-snap-type: x mandatory; scrollbar-width: none;
       }
       .svx-list::-webkit-scrollbar { display: none; }
@@ -800,11 +803,22 @@
       .svx-paper { inset: 10px -6px -10px 6px; }
     }
     @media (max-width: 639px) {
-      .svx-card { min-width: 0; }
-      .svx-panel { padding: 1.4rem 1.25rem; }
-      .svx-panel-top { flex-direction: column; gap: .35rem; }
-      .svx-title { font-size: 1.35rem; }
+      .svx { padding: 3rem 0; }
+      .svx-list { gap: .5rem; margin-right: -1rem; padding-right: 1rem; }
+      .svx-card { min-width: 0; padding: .75rem 1rem; gap: .6rem; }
+      .svx-num { font-size: 1.05rem; }
+      .svx-card-title { font-size: .875rem; white-space: nowrap; }
+      .svx-paper { inset: 8px -4px -8px 4px; }
+      .svx-panel { padding: 1.25rem 1rem; border-radius: 18px; column-gap: .75rem; }
+      .svx-panel-top { flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+      .svx-icon { width: 2.4rem; height: 2.4rem; border-radius: 12px; }
+      .svx-icon svg { width: 1.3rem; height: 1.3rem; }
+      .svx-title { font-size: 1.2rem; }
+      .svx-desc { font-size: .9rem; }
+      .svx-points li { padding: .6rem .7rem; gap: .65rem; font-size: .82rem; }
+      .svx-points strong { font-size: .88rem; }
       .svx-foot { flex-direction: column; align-items: stretch; }
+      .svx-facts { gap: 1.25rem; flex-wrap: wrap; }
       .svx-cta { justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
