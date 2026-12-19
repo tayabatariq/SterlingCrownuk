@@ -29,6 +29,7 @@
 
   <!-- Tailwind CSS (pre-built: see tailwind.config.js) -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/megamenu.css">
   <!-- Scroll animations -->
   <style>
     .js [data-reveal] {
@@ -68,7 +69,8 @@
     .pp-inner { overflow: hidden; min-height: 0; }
 
     @media (min-width: 1024px) {
-      .pp-wrap { flex-direction: row; height: 580px; }
+      .pp-wrap { flex-direction: row; height: 660px; }
+      .pp-graphic { min-height: 0; }
       .pp { flex: 0 0 96px; transition: flex-grow .9s cubic-bezier(.7,0,.2,1), filter .3s ease; }
       .pp[data-active="true"] { flex-grow: 1; }
       .pp-head {
@@ -85,14 +87,6 @@
       /* fixed width so text never re-wraps while the panel grows */
       .pp-inner { height: 100%; width: calc(min(100vw, 80rem) - 4rem - 432px); min-width: 480px; }
     }
-    /* ---------- FAQ accent bar ---------- */
-    .faq-item { position: relative; }
-    .faq-item::before {
-      content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px;
-      background: #2E6A9E; transform: scaleY(0); transform-origin: center; transition: transform .45s cubic-bezier(.7,0,.2,1);
-    }
-    .dark .faq-item::before { background: #8CC0EB; }
-    .faq-item:hover::before, .faq-item[data-open="true"]::before { transform: scaleY(1); }
 
     /* ---------- Headings that rise in word by word ---------- */
     .split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -199,9 +193,9 @@
     .ukx-overlay {
       position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(6,14,30,.75) 0%, rgba(6,14,30,0) 22%),
-        linear-gradient(0deg, rgba(6,14,30,.85) 0%, rgba(6,14,30,0) 35%),
-        linear-gradient(90deg, rgba(6,14,30,.9) 0%, rgba(6,14,30,.72) 45%, rgba(6,14,30,.6) 100%);
+        linear-gradient(180deg, rgba(6,14,30,.6) 0%, rgba(6,14,30,0) 20%),
+        linear-gradient(0deg, rgba(6,14,30,.6) 0%, rgba(6,14,30,0) 30%),
+        linear-gradient(90deg, rgba(6,14,30,.72) 0%, rgba(6,14,30,.45) 45%, rgba(6,14,30,.25) 100%);
     }
     .ukx-inner {
       position: relative; width: 100%; max-width: 80rem; margin: 0 auto;
@@ -422,7 +416,44 @@
     .ugd-btn-light { background: #fff; color: #0B1A2E; }
     .ugd-btn-ghost { border: 1px solid rgba(255,255,255,.4); color: #fff; }
     .ugd-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
-    @media (max-width: 479px) { .ugd-btn { width: 100%; } .ugd-cta { padding: 1.5rem; } }
+    /* FAQs */
+    .faqx { padding: 5rem 0; }
+    @media (min-width: 1024px) { .faqx { padding: 7rem 0; } }
+    .faqx-head { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
+    .faqx-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #2E6A9E; }
+    .faqx-title { margin-top: .75rem; font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: #0B1A2E; }
+    .faqx-sub { margin-top: 1rem; font-size: 1rem; line-height: 1.7; color: #57534E; }
+    .faqx-list { max-width: 50rem; margin: 0 auto; border-top: 1px solid #E5E7EB; }
+    .faqx-item { border-bottom: 1px solid #E5E7EB; }
+    .faqx-q { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; text-align: left; }
+    .faqx-qtext { font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: #0B1A2E; transition: color .25s ease; }
+    .faqx-q:hover .faqx-qtext, .faqx-item[data-open="true"] .faqx-qtext { color: #2E6A9E; }
+    .faqx-icon { display: flex; flex-shrink: 0; color: #2E6A9E; transition: transform .4s cubic-bezier(.7,0,.2,1); }
+    .faqx-icon svg { width: 1.25rem; height: 1.25rem; }
+    .faqx-item[data-open="true"] .faqx-icon { transform: rotate(180deg); }
+    .faqx-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.7,0,.2,1); }
+    .faqx-item[data-open="true"] .faqx-panel { grid-template-rows: 1fr; }
+    .faqx-panel > div { overflow: hidden; }
+    .faqx-a { padding: 0 2.75rem 1.5rem 0; font-size: .975rem; line-height: 1.75; color: #57534E; }
+    @media (max-width: 639px) { .faqx-q { padding: 1.25rem 0; } .faqx-qtext { font-size: 1rem; } .faqx-a { padding-right: 0; } }
+    .faqx-more { margin-top: 2.5rem; text-align: center; font-size: .95rem; color: #57534E; }
+    .faqx-more a { font-weight: 600; color: #2E6A9E; }
+    .faqx-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .dark .faqx-title, .dark .faqx-qtext { color: #F5F5F4; }
+    .dark .faqx-sub, .dark .faqx-a, .dark .faqx-more { color: #D6D3D1; }
+    .dark .faqx-kicker, .dark .faqx-icon, .dark .faqx-more a, .dark .faqx-q:hover .faqx-qtext, .dark .faqx-item[data-open="true"] .faqx-qtext { color: #8CC0EB; }
+    .dark .faqx-list, .dark .faqx-item { border-color: rgba(255,255,255,.12); }
+    .site-footer, .dark .site-footer { background: #0B1A2E; }
+    .ugd-cta-wrap { padding: 0 0 4rem; }
+    .ugd-cta-wrap .ugd-cta { margin-top: 0; }
+    @media (min-width: 1024px) { .ugd-cta-wrap { padding: 0 0 6rem; } }
+    .ugd-cta-contact { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: .9rem; color: rgba(255,255,255,.88); }
+    .ugd-cta-contact a, .ugd-cta-contact span { display: inline-flex; align-items: center; gap: .5rem; }
+    .ugd-cta-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .ugd-cta-contact svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; color: #A9D1F2; }
+    @media (min-width: 1024px) { .ugd-cta-actions { flex-direction: column; align-items: stretch; } }
+    @media (max-width: 639px) { .ugd-cta { padding: 1.75rem 1.25rem; border-radius: 1.1rem; } .ugd-cta-contact { flex-direction: column; } }
+    @media (max-width: 479px) { .ugd-btn { width: 100%; } }
     @media (max-width: 479px) { .ugd-routes { grid-template-columns: 1fr; } }
 
     .dark .ugd-title, .dark .ugd-sub, .dark .ugd-route strong, .dark .ugd-step-n, .dark .ugd-step ul strong { color: #F5F5F4; }
@@ -750,21 +781,33 @@
               <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
             </button>
             <div id="dd-uk" data-dd-panel data-open="false" class="invisible absolute left-0 top-full z-50 translate-y-1 pt-3 opacity-0 transition-all duration-150 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
-              <ul class="grid w-[26rem] grid-cols-2 gap-x-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
-                  <li><a href="uk-study-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Study Visa</a></li>
-                  <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
-                  <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
-                  <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
-                  <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
-                  <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
-                  <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
-                  <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
-                  <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
-                  <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
-                  <li><a href="uk-flr.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">FLR (Further Leave to Remain)</a></li>
-                  <li><a href="uk-global-talent.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Global Talent</a></li>
-                  <li><a href="uk-innovator-founder.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Innovator Founder</a></li>
-              </ul>
+              <div class="mm">
+                <div class="mm-cols">
+                  <div class="mm-col">
+                    <p class="mm-label">Visit &amp; Study</p>
+                    <a href="uk-visit-visa.html" class="mm-link">Visit Visa</a>
+                    <a href="uk-study-visa.html" class="mm-link">Study Visa</a>
+                    <p class="mm-label mm-label-gap">Family</p>
+                    <a href="uk-spouse-family-visa.html" class="mm-link">Spouse &amp; Family Visa</a>
+                  </div>
+                  <div class="mm-col">
+                    <p class="mm-label">Work &amp; Business</p>
+                    <a href="uk-work-visa.html" class="mm-link">Work Visa</a>
+                    <a href="uk-global-talent.html" class="mm-link">Global Talent</a>
+                    <a href="uk-innovator-founder.html" class="mm-link">Innovator Founder</a>
+                    <p class="mm-label mm-label-gap">Stay &amp; Settle</p>
+                    <a href="uk-flr.html" class="mm-link">Further Leave to Remain</a>
+                    <a href="uk-long-residence.html" class="mm-link">Long Term Residency</a>
+                    <a href="uk-settlement-citizenship.html" class="mm-link">Settlement &amp; Citizenship</a>
+                  </div>
+                  <div class="mm-col">
+                    <p class="mm-label">Protection &amp; Support</p>
+                    <a href="uk-asylum.html" class="mm-link">Asylum</a>
+                    <a href="uk-protection-humanitarian.html" class="mm-link">Protection &amp; Humanitarian</a>
+                    <a href="uk-fee-waiver.html" class="mm-link">Fee Waiver</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </li>
           <li class="relative" data-dd>
@@ -869,9 +912,8 @@
                     <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
                     <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
                     <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
-                    <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
                     <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
-                    <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
+                    <li><a href="uk-spouse-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse &amp; Family Visa</a></li>
                     <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
                     <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
                     <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
@@ -1083,7 +1125,7 @@
 
           <!-- 01 Work & Talent -->
           <article class="svx-panel is-active" role="tabpanel" id="svx-panel-0" aria-labelledby="svx-tab-0">
-            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 01</span><span class="svx-file">Checked on GOV.UK &middot; 18 Dec 2026</span></header>
+            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 01</span></header>
             <span class="svx-icon" data-svx><svg fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg></span>
             <h3 class="svx-title" data-svx>Work &amp; Talent Visas</h3>
             <p class="svx-desc" data-svx>Work in the UK with a sponsoring employer, on the strength of your talent, or by starting an innovative business.</p>
@@ -1100,7 +1142,7 @@
 
           <!-- 02 Spouse & Family -->
           <article class="svx-panel" role="tabpanel" id="svx-panel-1" aria-labelledby="svx-tab-1">
-            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 02</span><span class="svx-file">Checked on GOV.UK &middot; 18 Dec 2026</span></header>
+            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 02</span></header>
             <span class="svx-icon" data-svx><svg fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></span>
             <h3 class="svx-title" data-svx>Spouse &amp; Family Visas</h3>
             <p class="svx-desc" data-svx>Join a British or settled partner or family member, extend your stay from inside the UK, or ask for the fee to be waived.</p>
@@ -1117,7 +1159,7 @@
 
           <!-- 03 Study & Visit -->
           <article class="svx-panel" role="tabpanel" id="svx-panel-2" aria-labelledby="svx-tab-2">
-            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 03</span><span class="svx-file">Checked on GOV.UK &middot; 18 Dec 2026</span></header>
+            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 03</span></header>
             <span class="svx-icon" data-svx><svg fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg></span>
             <h3 class="svx-title" data-svx>Study &amp; Visit Visas</h3>
             <p class="svx-desc" data-svx>Study at a UK university or college, stay on to work afterwards, or visit for a holiday, family or business.</p>
@@ -1134,7 +1176,7 @@
 
           <!-- 04 Settlement & Citizenship -->
           <article class="svx-panel" role="tabpanel" id="svx-panel-3" aria-labelledby="svx-tab-3">
-            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 04</span><span class="svx-file">Checked on GOV.UK &middot; 18 Dec 2026</span></header>
+            <header class="svx-panel-top"><span class="svx-brand">UK Immigration &middot; 04</span></header>
             <span class="svx-icon" data-svx><svg fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg></span>
             <h3 class="svx-title" data-svx>Settlement &amp; Citizenship</h3>
             <p class="svx-desc" data-svx>Make the UK your permanent home. We check your residence history and absences, then prepare your settlement or citizenship application.</p>
@@ -1238,15 +1280,15 @@
       <!-- Routes -->
       <h3 class="ugd-sub">Find your route</h3>
       <ul class="ugd-routes">
-        <li data-reveal style="--d:0ms"><a href="#services" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-visit"/></svg></span><strong>Visit the UK</strong><span>Tourism, business or family visits of up to 6 months, and airport transit.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
-        <li data-reveal style="--d:60ms"><a href="#services" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-work"/></svg></span><strong>Work in the UK</strong><span>Skilled Worker, Graduate, Global Talent and other work routes.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
-        <li data-reveal style="--d:120ms"><a href="#services" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-study"/></svg></span><strong>Study in the UK</strong><span>Student visas for courses, degrees and independent schools.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
-        <li data-reveal style="--d:180ms"><a href="#services" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-family"/></svg></span><strong>Family in the UK</strong><span>Partner, spouse, dependant and other family member visas.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
-        <li data-reveal style="--d:240ms"><a href="#services" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-settle"/></svg></span><strong>Live here permanently</strong><span>Indefinite leave to remain and routes to British citizenship.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:0ms"><a href="uk-visit-visa.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-visit"/></svg></span><strong>Visit the UK</strong><span>Tourism, business or family visits of up to 6 months, and airport transit.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:60ms"><a href="uk-work-visa.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-work"/></svg></span><strong>Work in the UK</strong><span>Skilled Worker, Graduate, Global Talent and other work routes.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:120ms"><a href="uk-study-visa.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-study"/></svg></span><strong>Study in the UK</strong><span>Student visas for courses, degrees and independent schools.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:180ms"><a href="uk-spouse-family-visa.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-family"/></svg></span><strong>Family in the UK</strong><span>Partner, spouse, dependant and other family member visas.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:240ms"><a href="uk-settlement-citizenship.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-settle"/></svg></span><strong>Live here permanently</strong><span>Indefinite leave to remain and routes to British citizenship.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
         <li data-reveal style="--d:0ms"><a href="contact.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-eu"/></svg></span><strong>EU, EEA &amp; Swiss citizens</strong><span>Settled and pre-settled status, family permits and Frontier Worker permits.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
         <li data-reveal style="--d:60ms"><a href="contact.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-id"/></svg></span><strong>Commonwealth &amp; BN(O)</strong><span>BN(O) visa, UK Ancestry visa and right of abode.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
-        <li data-reveal style="--d:120ms"><a href="contact.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-heart"/></svg></span><strong>Ukrainian schemes</strong><span>Homes for Ukraine, permission extensions and family routes.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
-        <li data-reveal style="--d:180ms"><a href="#services" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-shield"/></svg></span><strong>Protection &amp; asylum</strong><span>Claiming asylum as a refugee, the process and the support available.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:120ms"><a href="uk-protection-humanitarian.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-heart"/></svg></span><strong>Ukrainian schemes</strong><span>Homes for Ukraine, permission extensions and family routes.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
+        <li data-reveal style="--d:180ms"><a href="uk-asylum.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-shield"/></svg></span><strong>Protection &amp; asylum</strong><span>Claiming asylum as a refugee, the process and the support available.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
         <li data-reveal style="--d:240ms"><a href="contact.html" class="ugd-route"><span class="ugd-ic"><svg><use href="#ugd-i-scale"/></svg></span><strong>Appeals &amp; status problems</strong><span>Challenge a visa, settlement or asylum decision, or fix a status issue.</span><svg class="ugd-go"><use href="#ugd-i-arrow"/></svg></a></li>
       </ul>
 
@@ -1282,18 +1324,7 @@
         </li>
       </ol>
 
-      <!-- Document checking banner (keeps the old #document-checking links working) -->
-      <div id="document-checking" class="ugd-cta scroll-mt-24" data-reveal="zoom">
-        <div>
-          <p class="ugd-cta-kicker">Document checking &middot; UK &amp; Schengen</p>
-          <p class="ugd-cta-title">Applying yourself? Let an expert check it first.</p>
-          <p class="ugd-cta-text">We review your form and every document line by line, and send you a clear list of what to fix before you submit.</p>
-        </div>
-        <div class="ugd-cta-actions">
-          <a href="contact.html" class="ugd-btn ugd-btn-light">Get your documents checked <svg><use href="#ugd-i-arrow"/></svg></a>
-          <a href="contact.html" class="ugd-btn ugd-btn-ghost">Speak to an adviser</a>
-        </div>
-      </div>
+    
     </div>
   </section>
 
@@ -1310,7 +1341,6 @@
         </div>
         <div class="lg:col-span-5" data-reveal="right" style="--d:150ms">
           <p class="text-base leading-relaxed text-stone-600 dark:text-stone-300">How a Standard Visitor visa application works, from checking if you need one to getting your eVisa.</p>
-          <p class="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400">Checked on GOV.UK &middot; 16 Dec 2026</p>
         </div>
       </div>
 
@@ -1325,7 +1355,7 @@
           </button>
           <div class="pp-body" id="pp-body-1" role="region" aria-labelledby="pp-head-1">
             <div class="pp-inner">
-              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-10 lg:pt-10">
                 <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="chat" aria-hidden="true">
                   <div class="w-64 sm:w-72">
                     <div data-g="bubble" class="w-52 rounded-2xl rounded-bl-sm bg-white/15 p-4 ring-1 ring-white/20"><div class="h-2 w-36 rounded-full bg-white/70"></div><div class="mt-2 h-2 w-24 rounded-full bg-white/40"></div></div>
@@ -1353,7 +1383,7 @@
           </button>
           <div class="pp-body" id="pp-body-2" role="region" aria-labelledby="pp-head-2">
             <div class="pp-inner">
-              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-10 lg:pt-10">
                 <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="checklist" aria-hidden="true">
                   <div class="grid grid-cols-3 gap-3 sm:gap-4">
                     <div data-g="card" class="relative h-[4.5rem] w-[4.5rem] rounded-xl bg-white/10 p-3 ring-1 ring-white/25 sm:h-20 sm:w-20"><div class="absolute bottom-4 left-3 h-1.5 w-9 rounded-full bg-white/60"></div><div class="absolute bottom-2 left-3 h-1.5 w-6 rounded-full bg-white/35"></div><span data-g="tick" class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[color:var(--c)] shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg></span></div>
@@ -1384,7 +1414,7 @@
           </button>
           <div class="pp-body" id="pp-body-3" role="region" aria-labelledby="pp-head-3">
             <div class="pp-inner">
-              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-10 lg:pt-10">
                 <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="document" aria-hidden="true">
                   <div class="w-60 rounded-2xl bg-white p-5 shadow-2xl shadow-black/20 sm:w-64">
                     <div class="flex items-center gap-3"><span class="h-8 w-8 rounded-full bg-[color:var(--c)] opacity-20"></span><div><div class="h-2 w-20 rounded-full bg-stone-300"></div><div class="mt-1.5 h-2 w-12 rounded-full bg-stone-200"></div></div></div>
@@ -1418,7 +1448,7 @@
           </button>
           <div class="pp-body" id="pp-body-4" role="region" aria-labelledby="pp-head-4">
             <div class="pp-inner">
-              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-10 lg:pt-10">
                 <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="submit" aria-hidden="true">
                   <div class="relative h-40 w-40">
                     <svg class="h-40 w-40 -rotate-90" viewBox="0 0 120 120">
@@ -1452,7 +1482,7 @@
           </button>
           <div class="pp-body" id="pp-body-5" role="region" aria-labelledby="pp-head-5">
             <div class="pp-inner">
-              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-12 lg:pt-16">
+              <div class="flex h-full flex-col px-6 pb-8 lg:px-10 lg:pb-10 lg:pt-10">
                 <div class="pp-graphic flex h-56 items-center justify-center lg:h-auto lg:flex-1" data-graphic="decision" aria-hidden="true">
                   <div class="relative flex h-44 w-44 items-center justify-center">
                     <span data-g="ripple" class="absolute inset-4 rounded-full border-2 border-white/40"></span>
@@ -1481,144 +1511,122 @@
   </section>
 
   <!-- ===================== FAQs ===================== -->
-  <section id="faqs" class="relative scroll-mt-24 overflow-hidden bg-white py-20 dark:bg-night lg:py-28" aria-labelledby="faqs-title">
-    <span class="pointer-events-none absolute -left-6 top-24 select-none font-serif text-[16rem] font-bold leading-none text-burgundy/[0.04] dark:text-white/[0.03]" data-float aria-hidden="true">?</span>
-    <span class="pointer-events-none absolute right-10 top-1/3 select-none font-serif text-[10rem] font-bold leading-none text-burgundy/[0.05] dark:text-white/[0.04]" data-float aria-hidden="true">?</span>
-    <span class="pointer-events-none absolute bottom-10 left-1/3 select-none font-serif text-[12rem] font-bold leading-none text-rose/[0.06] dark:text-rose/[0.05]" data-float aria-hidden="true">?</span>
-    <div class="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+  <section id="faqs" class="faqx scroll-mt-24 bg-white dark:bg-night" aria-labelledby="faqs-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="faqx-head">
+        <p class="faqx-kicker" data-reveal>Frequently asked questions</p>
+        <h2 id="faqs-title" class="faqx-title" data-reveal style="--d:100ms">Common visa questions</h2>
+        <p class="faqx-sub" data-reveal style="--d:200ms">Quick answers before you apply.</p>
+      </div>
 
-      <!-- Left: intro (sticky on desktop) -->
-      <div class="lg:col-span-4">
-        <div class="lg:sticky lg:top-32">
-          <p class="flex items-center gap-3 text-sm font-semibold text-burgundy dark:text-rose" data-reveal><span class="h-px w-10 bg-burgundy dark:bg-rose"></span>FAQs</p>
-          <h2 id="faqs-title" class="mt-4 text-3xl font-display font-bold tracking-[-0.022em] text-stone-900 dark:text-stone-50 sm:text-4xl lg:text-5xl lg:leading-[1.08]" data-reveal style="--d:100ms">Questions we are asked <span class="accent">every day</span></h2>
-          <p class="mt-5 leading-relaxed text-stone-600 dark:text-stone-300" data-reveal style="--d:200ms">Quick answers to common questions.</p>
-
-          <div class="mt-8 overflow-hidden rounded-3xl bg-burgundy p-7 text-cream" data-reveal="zoom" style="--d:300ms">
-            <div class="flex -space-x-2">
-              <span data-bob class="flex h-10 w-10 items-center justify-center rounded-full bg-sand text-sm font-semibold text-burgundy ring-2 ring-burgundy">S</span>
-              <span data-bob class="flex h-10 w-10 items-center justify-center rounded-full bg-rose text-sm font-semibold text-night ring-2 ring-burgundy">C</span>
-              <span data-bob class="flex h-10 w-10 items-center justify-center rounded-full bg-cream text-burgundy ring-2 ring-burgundy"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg></span>
-            </div>
-            <h3 class="mt-5 text-xl font-semibold">Still have a question?</h3>
-            <p class="mt-2 text-sm leading-relaxed text-sand/90">Speak to an adviser in a free 15-minute call. No obligation.</p>
-            <a href="contact.html" class="mt-6 inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-burgundy transition-all duration-300 hover:-translate-y-0.5 hover:bg-sand">Ask an Adviser <span aria-hidden="true">&rarr;</span></a>
+      <div id="faq-list" class="faqx-list">
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+              <span class="faqx-qtext">Which UK visa routes do you handle?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-1" role="region" aria-labelledby="faq-q-1" class="faqx-panel">
+            <div><p class="faq-a faqx-a">We assist with all major UK immigration routes, including Standard Visitor, Skilled Worker, Student, Family/Spouse, Youth Mobility and Settlement (ILR) applications, as well as advising on current Home Office rules and eVisa transitions.</p></div>
+          </div>
+        </div>
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+              <span class="faqx-qtext">Do I need an adviser to apply for a UK visa, or can I apply myself?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-2" role="region" aria-labelledby="faq-q-2" class="faqx-panel">
+            <div><p class="faq-a faqx-a">You can apply directly through GOV.UK, and final decisions are always made by UK Visas and Immigration (UKVI). However, working with an adviser helps you choose the right route, prepare compliant evidence, and avoid costly errors or refusals.</p></div>
+          </div>
+        </div>
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+              <span class="faqx-qtext">How long does a UK visa decision take, and is a faster option available?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-3" role="region" aria-labelledby="faq-q-3" class="faqx-panel">
+            <div><p class="faq-a faqx-a">Standard processing times vary by visa type and where you apply from. For eligible applications, UKVI offers paid Priority and Super Priority services for faster decisions. We will advise you on current turnaround times before you submit.</p></div>
+          </div>
+        </div>
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+              <span class="faqx-qtext">How does the UK eVisa system work?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-4" role="region" aria-labelledby="faq-q-4" class="faqx-panel">
+            <div><p class="faq-a faqx-a">Physical documents like BRPs have been replaced by digital eVisas. Once your application is approved, you access your immigration status online through a UKVI account, where you can update your details and generate a share code to prove your right to work, rent or travel.</p></div>
+          </div>
+        </div>
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+              <span class="faqx-qtext">Can you guarantee my visa will be approved, and how are your fees structured?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-5" role="region" aria-labelledby="faq-q-5" class="faqx-panel">
+            <div><p class="faq-a faqx-a">No independent consultancy can guarantee visa approval. Decisions rest solely with UKVI or the relevant embassy. Our service fee is fixed and quoted upfront before you begin, and is always separate from official government or visa centre fees.</p></div>
+          </div>
+        </div>
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+              <span class="faqx-qtext">Do you also handle Schengen visit visas?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-6" role="region" aria-labelledby="faq-q-6" class="faqx-panel">
+            <div><p class="faq-a faqx-a">Yes. Alongside UK immigration, we assist with Schengen short-stay (Type C) and long-stay (Type D) visa applications for all 29 Schengen countries, including helping you identify the correct embassy, prepare itineraries and meet travel insurance requirements.</p></div>
+          </div>
+        </div>
+        <div class="faq-item faqx-item" data-open="false" data-reveal>
+          <h3>
+            <button type="button" class="faq-q faqx-q" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+              <span class="faqx-qtext">Can I use your Document Checking service if I am applying myself?</span>
+              <span class="faqx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+          </h3>
+          <div id="faq-a-7" role="region" aria-labelledby="faq-q-7" class="faqx-panel">
+            <div><p class="faq-a faqx-a">Yes. If you prefer to submit your own application, our Document Checking service reviews your completed form, bank statements, cover letter and supporting evidence against the latest UKVI or Schengen embassy checklists before you book your biometrics.</p></div>
           </div>
         </div>
       </div>
 
-      <!-- Right: filters + questions -->
-      <div class="lg:col-span-8">
-        <div id="faq-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter questions" data-reveal>
-          <button type="button" data-filter="all" data-active="true" aria-pressed="true" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-night">All questions</button>
-          <button type="button" data-filter="uk" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-night">UK Visas</button>
-          <button type="button" data-filter="schengen" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-night">Schengen</button>
-          <button type="button" data-filter="documents" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-night">Document Checking</button>
-          <button type="button" data-filter="fees" data-active="false" aria-pressed="false" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-300 hover:border-burgundy hover:text-burgundy data-[active=true]:border-burgundy data-[active=true]:bg-burgundy data-[active=true]:text-cream dark:border-white/15 dark:text-stone-300 dark:hover:border-rose dark:hover:text-rose dark:data-[active=true]:border-rose dark:data-[active=true]:bg-rose dark:data-[active=true]:text-night">Fees &amp; Process</button>
-        </div>
-
-        <div id="faq-list" class="mt-8 space-y-3">
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="uk" data-open="false" data-reveal style="--d:0ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">How long does a UK visa decision take?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-1" role="region" aria-labelledby="faq-q-1" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">It depends on the visa. Skilled Worker and visitor visas from outside the UK usually take about 3 weeks; spouse visas can take up to 12 weeks. Faster priority services are often available.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="uk" data-open="false" data-reveal style="--d:240ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">What can I do if my visa is refused?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-4" role="region" aria-labelledby="faq-q-4" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">You may be able to request a review, appeal or reapply. We read your refusal letter and advise on the best next step.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="schengen" data-open="false" data-reveal style="--d:0ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Do I need a Schengen visa if I live in the UK?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-5" role="region" aria-labelledby="faq-q-5" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">It depends on your nationality. British citizens don't need one for stays of up to 90 days in 180; many other nationalities living in the UK do.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="schengen" data-open="false" data-reveal style="--d:80ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Which embassy should I apply to?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-6" role="region" aria-labelledby="faq-q-6" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">Apply to the country where you'll spend the most time. If it's equal, apply to the country you enter first.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="documents" data-open="false" data-reveal style="--d:240ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">What is the difference between document checking and full application support?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-8" role="region" aria-labelledby="faq-q-8" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">With document checking you apply yourself and we review it first. With full support, we prepare everything for you.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="documents" data-open="false" data-reveal style="--d:80ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">Can you guarantee my visa will be approved?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-10" role="region" aria-labelledby="faq-q-10" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">No. Only UKVI or the embassy decides, and no adviser can guarantee an outcome. We make your application as strong as possible.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item group/faq rounded-2xl border border-sky bg-sky/25 transition-all duration-500 data-[open=true]:border-burgundy/30 data-[open=true]:shadow-xl data-[open=true]:shadow-burgundy/5 dark:border-white/10 dark:bg-night-card dark:data-[open=true]:border-rose/30 dark:data-[open=true]:shadow-black/30" data-cat="fees" data-open="false" data-reveal style="--d:160ms">
-            <h3>
-              <button type="button" class="faq-q group flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-6" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11">
-                <span class="text-[15px] font-semibold text-stone-900 transition-colors duration-300 group-hover:text-burgundy dark:text-stone-50 dark:group-hover:text-rose sm:text-base">How much do your services cost?</span>
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-burgundy transition-all duration-500 group-hover:scale-110 group-data-[open=true]/faq:rotate-[135deg] group-data-[open=true]/faq:bg-burgundy group-data-[open=true]/faq:text-cream dark:bg-rose/15 dark:text-rose dark:group-data-[open=true]/faq:bg-rose dark:group-data-[open=true]/faq:text-night"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg></span>
-              </button>
-            </h3>
-            <div id="faq-a-11" role="region" aria-labelledby="faq-q-11" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-data-[open=true]/faq:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="faq-a px-5 pb-6 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 sm:px-6">You get a fixed-fee quote after your free assessment. Government fees are paid separately.</p>
-              </div>
-            </div>
-          </div>
-         
-        </div>
-      </div>
+      <p class="faqx-more" data-reveal>Still have a question? <a href="contact.html">Speak to an adviser <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
+    <!-- Document checking banner (keeps the old #document-checking links working) -->
+    <section id="document-checking" class="ugd-cta-wrap scroll-mt-24 bg-white dark:bg-night" aria-labelledby="contact-cta-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="ugd-cta" data-reveal="zoom">
+          <div>
+            <p class="ugd-cta-kicker">Contact us &middot; UK &amp; Schengen visas</p>
+            <h2 id="contact-cta-title" class="ugd-cta-title">Have a question about your visa? Talk to us today.</h2>
+            <p class="ugd-cta-text">Call, email or book a consultation. An adviser will look at your situation, check your documents and tell you exactly what to do next.</p>
+            <ul class="ugd-cta-contact">
+              <li><a href="tel:+442079460000"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>020 7946 0000</a></li>
+              <li><a href="mailto:hello@example.co.uk"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>hello@example.co.uk</a></li>
+              <li><span><svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Mon to Fri, 9:00 to 18:00</span></li>
+            </ul>
+          </div>
+          <div class="ugd-cta-actions">
+            <a href="contact.html" class="ugd-btn ugd-btn-light">Contact an adviser <svg><use href="#ugd-i-arrow"/></svg></a>
+            <a href="tel:+442079460000" class="ugd-btn ugd-btn-ghost">Call us now</a>
+          </div>
+        </div>
+      </div>
+    </section>
   <!-- ===================== Footer ===================== -->
-  <footer class="relative overflow-hidden bg-[#0B1520] text-stone-300 dark:bg-night-card" aria-labelledby="footer-heading">
+  <footer class="site-footer relative overflow-hidden text-stone-300" aria-labelledby="footer-heading">
     <h2 id="footer-heading" class="sr-only">Footer</h2>
-    <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-burgundy/30 blur-3xl" aria-hidden="true"></div>
 
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 

@@ -29,6 +29,7 @@
 
   <!-- Tailwind CSS (pre-built: see tailwind.config.js) -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/megamenu.css">
   <!-- Contact page styles -->
   <link rel="stylesheet" href="css/contact.css">
   <!-- Service page styles -->
@@ -74,21 +75,33 @@
               <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
             </button>
             <div id="dd-uk" data-dd-panel data-open="false" class="invisible absolute left-0 top-full z-50 translate-y-1 pt-3 opacity-0 transition-all duration-150 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
-              <ul class="grid w-[26rem] grid-cols-2 gap-x-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
-                  <li><a href="uk-study-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Study Visa</a></li>
-                  <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
-                  <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
-                  <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
-                  <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
-                  <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
-                  <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
-                  <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
-                  <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
-                  <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
-                  <li><a href="uk-flr.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">FLR (Further Leave to Remain)</a></li>
-                  <li><a href="uk-global-talent.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Global Talent</a></li>
-                  <li><a href="uk-innovator-founder.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Innovator Founder</a></li>
-              </ul>
+              <div class="mm">
+                <div class="mm-cols">
+                  <div class="mm-col">
+                    <p class="mm-label">Visit &amp; Study</p>
+                    <a href="uk-visit-visa.html" class="mm-link">Visit Visa</a>
+                    <a href="uk-study-visa.html" class="mm-link">Study Visa</a>
+                    <p class="mm-label mm-label-gap">Family</p>
+                    <a href="uk-spouse-family-visa.html" class="mm-link">Spouse &amp; Family Visa</a>
+                  </div>
+                  <div class="mm-col">
+                    <p class="mm-label">Work &amp; Business</p>
+                    <a href="uk-work-visa.html" class="mm-link">Work Visa</a>
+                    <a href="uk-global-talent.html" class="mm-link">Global Talent</a>
+                    <a href="uk-innovator-founder.html" class="mm-link">Innovator Founder</a>
+                    <p class="mm-label mm-label-gap">Stay &amp; Settle</p>
+                    <a href="uk-flr.html" class="mm-link">Further Leave to Remain</a>
+                    <a href="uk-long-residence.html" class="mm-link">Long Term Residency</a>
+                    <a href="uk-settlement-citizenship.html" class="mm-link">Settlement &amp; Citizenship</a>
+                  </div>
+                  <div class="mm-col">
+                    <p class="mm-label">Protection &amp; Support</p>
+                    <a href="uk-asylum.html" class="mm-link">Asylum</a>
+                    <a href="uk-protection-humanitarian.html" class="mm-link">Protection &amp; Humanitarian</a>
+                    <a href="uk-fee-waiver.html" class="mm-link">Fee Waiver</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </li>
           <li class="relative" data-dd>
@@ -193,9 +206,8 @@
                     <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
                     <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
                     <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
-                    <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
                     <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
-                    <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
+                    <li><a href="uk-spouse-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse &amp; Family Visa</a></li>
                     <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
                     <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
                     <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
@@ -292,42 +304,205 @@
         <div class="cph-pills">
           <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Free 15-minute consultation</span>
           <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Reply within 1 working day</span>
-          <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>Checked on GOV.UK</span>
+          
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== Overview ===================== -->
-  <!-- Facts checked on GOV.UK on 18 December 2026: https://www.gov.uk/student-visa -->
-  <section class="pg" aria-labelledby="pg-overview">
-    <div class="pg-inner">
-      <div class="pg-grid">
-        <div>
-          <p class="pg-eyebrow" data-reveal>Overview</p>
-          <h2 id="pg-overview" class="pg-h2" data-reveal>Study in the UK with a Student visa</h2>
-          <p class="pg-text" data-reveal>You need a place on a course with a licensed student sponsor, enough money for your course and living costs, and good English. From outside the UK you can apply up to 6 months before your course starts, or up to 3 months before from inside the UK.</p>
-          <ul class="pg-points">
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Application fee</strong>&pound;558 from outside or inside the UK, plus the Immigration Health Surcharge.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Living costs</strong>&pound;1,570 a month in London or &pound;1,203 a month elsewhere, for up to 9 months, held for 28 days in a row.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Licensed sponsor</strong>A place on a course with a licensed student sponsor. Your course fee is shown on your CAS.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Decision time</strong>Usually 3 weeks from outside the UK, or 8 weeks from inside.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Bringing family</strong>Only for government-sponsored students on courses over 6 months, or students on a PhD or research-based higher degree.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>After you graduate</strong>The Graduate visa lasts 2 years if you apply by 31 December 2026, and 18 months from 1 January 2027. PhD graduates get 3 years.</span></li>
+  <!-- ===================== Guide (blog-style article) ===================== -->
+  <!-- Facts checked against GOV.UK (https://www.gov.uk/student-visa) in December 2026. -->
+  <section class="ar" aria-labelledby="ar-title">
+    <div class="ar-inner">
+      <div class="ar-grid">
+
+        <article class="ar-body">
+          <p class="pg-eyebrow" data-reveal>Student guide</p>
+          <h2 id="ar-title" class="ar-h1" data-reveal>How to apply for a UK Student visa</h2>
+          <p class="ar-meta" data-reveal>Updated December 2026 &middot; 6 min read</p>
+
+          <p class="ar-lead" data-reveal>The Student visa lets you study a further or higher education course in the UK. It replaced the old Tier 4 (General) visa. Here is what you need, when to apply, what it costs and what you can do once you arrive.</p>
+
+          <!-- Eligibility -->
+          <h3 id="eligibility" class="ar-h2">Who can apply</h3>
+          <p>You can apply for a <a href="https://www.gov.uk/student-visa" target="_blank" rel="noopener">Student visa</a> if you are 16 or over and you:</p>
+          <ul class="ar-list ar-list--check">
+            <li>have been offered a place on a course by a <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-students" target="_blank" rel="noopener">licensed student sponsor</a></li>
+            <li>have <a href="https://www.gov.uk/student-visa/money" target="_blank" rel="noopener">enough money</a> to support yourself and pay for your course</li>
+            <li>can speak, read, write and understand <a href="https://www.gov.uk/student-visa/knowledge-of-english" target="_blank" rel="noopener">English</a></li>
+            <li>have consent from your parents if you are 16 or 17 (you will need evidence of this)</li>
           </ul>
-          <p class="pg-source" data-reveal>Fees and rules checked on GOV.UK on 18 December 2026. They can change, so we confirm them again before you apply. <a href="https://www.gov.uk/student-visa" target="_blank" rel="noopener">Read the official guidance</a></p>
-        </div>
-        <aside class="pg-card" data-reveal>
-          <h3>Not sure this is the right route?</h3>
-          <p>Tell us about your situation in a free 15-minute call. An adviser will explain your options and what happens next.</p>
-          <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
-          <a href="tel:+442079460000" class="pg-phone">or call 020 7946 0000</a>
+          <div class="ar-note">
+            <strong>Aged 16 or 17?</strong>
+            <p>You may be eligible for a <a href="https://www.gov.uk/child-study-visa" target="_blank" rel="noopener">Child Student visa</a> instead.</p>
+          </div>
+
+          <!-- Money -->
+          <h3 id="money" class="ar-h2">How much money you need</h3>
+          <p>As well as your course fees for the first year (shown on your CAS), you must show you can cover your living costs for up to 9 months:</p>
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead><tr><th scope="col">Where you study</th><th scope="col">Per month</th><th scope="col">Up to 9 months</th></tr></thead>
+              <tbody>
+                <tr><td>In London</td><td>&pound;1,570</td><td>&pound;14,130</td></tr>
+                <tr><td>Outside London</td><td>&pound;1,203</td><td>&pound;10,827</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ar-small">Rates for applications made on or after 30 November 2026. The money must be held for at least 28 days in a row.</p>
+
+          <!-- When to apply -->
+          <h3 id="when" class="ar-h2">When to apply</h3>
+          <p>When you can apply depends on where you are applying from:</p>
+          <ul class="ar-list">
+            <li><strong>From outside the UK:</strong> the earliest you can apply is 6 months before your course starts.</li>
+            <li><strong>From inside the UK:</strong> the earliest you can apply is 3 months before your course starts. You must apply before your current visa expires, and your new course must begin within 28 days of it expiring.</li>
+          </ul>
+
+          <!-- Decision -->
+          <h3 id="decision" class="ar-h2">How long it takes to get a decision</h3>
+          <p>You will usually get a decision within:</p>
+          <ul class="ar-list">
+            <li><strong>3 weeks</strong> if you apply from outside the UK</li>
+            <li><strong>8 weeks</strong> if you apply from inside the UK</li>
+          </ul>
+          <p>You may be able to <a href="https://www.gov.uk/faster-decision-visa-settlement" target="_blank" rel="noopener">pay for a faster decision</a>. You will be told if this is available when you apply.</p>
+
+          <!-- Fees -->
+          <h3 id="fees" class="ar-h2">Visa fees and healthcare surcharge</h3>
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead><tr><th scope="col">Application</th><th scope="col">Fee</th></tr></thead>
+              <tbody>
+                <tr><td>Student visa from outside the UK</td><td>&pound;558</td></tr>
+                <tr><td>Extend or switch from inside the UK</td><td>&pound;558</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You must pay the visa fee for <strong>each person</strong> who joins you. You will also pay the <a href="https://www.gov.uk/healthcare-immigration-application" target="_blank" rel="noopener">Immigration Health Surcharge</a> as part of your application. For students this is &pound;776 a year, and the total depends on how long your visa lasts.</p>
+
+          <!-- Stay -->
+          <h3 id="stay" class="ar-h2">How long you can stay</h3>
+          <p>This depends on the length of your course and any study you have already completed in the UK. If you are 18 or over:</p>
+          <ul class="ar-list">
+            <li><strong>Degree-level course:</strong> usually up to 5 years</li>
+            <li><strong>Below degree level:</strong> usually up to 2 years</li>
+          </ul>
+          <p>Read the <a href="https://www.gov.uk/government/publications/student-route-caseworker-guidance" target="_blank" rel="noopener">official guidance</a> to find out exactly how long you can stay.</p>
+
+          <!-- Travel -->
+          <h3 id="travel" class="ar-h2">When you can travel to the UK</h3>
+          <p>You can arrive before your course starts:</p>
+          <ul class="ar-list">
+            <li>up to <strong>1 week before</strong> if your course lasts 6 months or less</li>
+            <li>up to <strong>1 month before</strong> if your course lasts more than 6 months</li>
+          </ul>
+          <div class="ar-note ar-note--warn">
+            <strong>Check your visa start date</strong>
+            <p>You must not travel to the UK before the start date on your visa, no matter when your course starts.</p>
+          </div>
+
+          <!-- Rules -->
+          <h3 id="rules" class="ar-h2">What you can and cannot do</h3>
+          <p>On a Student visa you <strong>can</strong>:</p>
+          <ul class="ar-list ar-list--check">
+            <li>study a further or higher education course</li>
+            <li>work as a student union sabbatical officer</li>
+            <li>do an Erasmus+ traineeship with a participating licensed sponsor</li>
+            <li>study through Erasmus+ at a participating academy or maintained school</li>
+            <li>work part time, usually up to 20 hours a week in term time at degree level (10 hours below degree level), and full time in official holidays</li>
+          </ul>
+          <p>You <strong>cannot</strong>:</p>
+          <ul class="ar-list">
+            <li>claim public funds (benefits) or pensions</li>
+            <li>work in certain jobs, such as a professional sportsperson or sports coach</li>
+            <li>be self-employed</li>
+          </ul>
+          <p>If your application is successful, you will be told exactly what you can and cannot do.</p>
+
+          <!-- Family -->
+          <h3 id="family" class="ar-h2">Bringing your partner and children</h3>
+          <p>Most students cannot bring family members. You may be able to bring your partner and children (&lsquo;dependants&rsquo;) only if you are a government-sponsored student on a course longer than 6 months, or you are studying a PhD or other research-based postgraduate degree. <a href="https://www.gov.uk/student-visa/family-members" target="_blank" rel="noopener">Check the rules for dependants</a>.</p>
+
+          <!-- After -->
+          <h3 id="after" class="ar-h2">Staying longer in the UK</h3>
+          <p>You may be able to <a href="https://www.gov.uk/student-visa/extend-your-visa" target="_blank" rel="noopener">extend your visa</a> to continue studying, <a href="https://www.gov.uk/student-visa/switch-to-this-visa" target="_blank" rel="noopener">switch to a Student visa</a> from another visa, or move to a <a href="https://www.gov.uk/graduate-visa" target="_blank" rel="noopener">Graduate visa</a> after your course. The Graduate visa lets you stay for:</p>
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead><tr><th scope="col">When you apply</th><th scope="col">Length of stay</th></tr></thead>
+              <tbody>
+                <tr><td>On or before 31 December 2026</td><td>2 years</td></tr>
+                <tr><td>On or after 1 January 2027</td><td>18 months</td></tr>
+                <tr><td>PhD or doctoral graduates</td><td>3 years</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ar-note ar-note--tip">
+            <strong>Finishing your course soon?</strong>
+            <p>Apply for the Graduate visa by 31 December 2026 to get 2 years instead of 18 months. <a href="contact.html">Talk to an adviser</a> about your timing.</p>
+          </div>
+
+          <p class="pg-source">Information based on official <a href="https://www.gov.uk/student-visa" target="_blank" rel="noopener">GOV.UK Student visa guidance</a>. Rules and fees can change, so we confirm them again before you apply.</p>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="ar-side">
+          <nav class="ar-toc" aria-label="On this page">
+            <p class="ar-toc-title">On this page</p>
+            <a href="#eligibility">Who can apply</a>
+            <a href="#money">Money you need</a>
+            <a href="#when">When to apply</a>
+            <a href="#decision">Decision times</a>
+            <a href="#fees">Fees &amp; surcharge</a>
+            <a href="#stay">How long you can stay</a>
+            <a href="#travel">When you can travel</a>
+            <a href="#rules">What you can do</a>
+            <a href="#family">Partner &amp; children</a>
+            <a href="#after">Staying longer</a>
+            <a href="#study-faqs">FAQs</a>
+          </nav>
+          <div class="pg-card">
+            <h3>Got a course offer?</h3>
+            <p>Tell us about your course in a free 15-minute call. We check your CAS, money and documents before you apply.</p>
+            <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+            <a href="tel:+442079460000" class="pg-phone">or call 020 7946 0000</a>
+          </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- More sections for this page go here -->
+  <!-- ===================== FAQs ===================== -->
+  <section id="study-faqs" class="ar-faq" aria-labelledby="ar-faq-title">
+    <div class="ar-faq-inner">
+      <p class="pg-eyebrow" data-reveal>FAQs</p>
+      <h2 id="ar-faq-title" class="ar-faq-h" data-reveal>Student visa questions</h2>
+      <div class="ar-faq-list">
+        <details class="ar-q" data-reveal>
+          <summary>What is a CAS and do I need one?</summary>
+          <p>A Confirmation of Acceptance for Studies (CAS) is a reference number your university or college gives you once you accept an unconditional offer. You need it to apply, and you can only use it once.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Can I work while I study?</summary>
+          <p>Usually yes. On a degree-level course you can normally work up to 20 hours a week in term time, and full time during official holidays. Below degree level the limit is usually 10 hours. You cannot be self-employed.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>How long must the money be in my bank account?</summary>
+          <p>The required amount must be held for at least 28 days in a row, and the bank statement must be no more than 31 days old when you apply. You may not need to show money if you have been in the UK for 12 months or more.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Can I bring my family on a Student visa?</summary>
+          <p>Only in limited cases: if you are a government-sponsored student on a course over 6 months, or studying a PhD or research-based postgraduate degree. Most other students cannot bring dependants.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Can I stay in the UK after my course?</summary>
+          <p>Yes, you may be able to switch to a <a href="https://www.gov.uk/graduate-visa" target="_blank" rel="noopener">Graduate visa</a>. It lasts 2 years if you apply by 31 December 2026, 18 months from 1 January 2027, or 3 years for PhD graduates.</p>
+        </details>
+      </div>
+      <p class="ar-faq-more" data-reveal>Still have a question? <a href="contact.html">Speak to an adviser &rarr;</a></p>
+    </div>
+  </section>
+
   </main>
 
   <!-- ===================== Footer ===================== -->

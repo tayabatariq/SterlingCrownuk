@@ -29,6 +29,7 @@
 
   <!-- Tailwind CSS (pre-built: see tailwind.config.js) -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/megamenu.css">
   <!-- Contact page styles -->
   <link rel="stylesheet" href="css/contact.css">
   <!-- Service page styles -->
@@ -74,21 +75,33 @@
               <svg class="h-4 w-4 opacity-50 transition-transform duration-200 group-data-[open=true]/dd:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
             </button>
             <div id="dd-uk" data-dd-panel data-open="false" class="invisible absolute left-0 top-full z-50 translate-y-1 pt-3 opacity-0 transition-all duration-150 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100">
-              <ul class="grid w-[26rem] grid-cols-2 gap-x-2 rounded-xl border border-stone-200 bg-white p-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-night-card dark:shadow-black/40">
-                  <li><a href="uk-study-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Study Visa</a></li>
-                  <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
-                  <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
-                  <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
-                  <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
-                  <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
-                  <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
-                  <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
-                  <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
-                  <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
-                  <li><a href="uk-flr.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">FLR (Further Leave to Remain)</a></li>
-                  <li><a href="uk-global-talent.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Global Talent</a></li>
-                  <li><a href="uk-innovator-founder.html" class="block rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors duration-150 hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Innovator Founder</a></li>
-              </ul>
+              <div class="mm">
+                <div class="mm-cols">
+                  <div class="mm-col">
+                    <p class="mm-label">Visit &amp; Study</p>
+                    <a href="uk-visit-visa.html" class="mm-link">Visit Visa</a>
+                    <a href="uk-study-visa.html" class="mm-link">Study Visa</a>
+                    <p class="mm-label mm-label-gap">Family</p>
+                    <a href="uk-spouse-family-visa.html" class="mm-link">Spouse &amp; Family Visa</a>
+                  </div>
+                  <div class="mm-col">
+                    <p class="mm-label">Work &amp; Business</p>
+                    <a href="uk-work-visa.html" class="mm-link">Work Visa</a>
+                    <a href="uk-global-talent.html" class="mm-link">Global Talent</a>
+                    <a href="uk-innovator-founder.html" class="mm-link">Innovator Founder</a>
+                    <p class="mm-label mm-label-gap">Stay &amp; Settle</p>
+                    <a href="uk-flr.html" class="mm-link">Further Leave to Remain</a>
+                    <a href="uk-long-residence.html" class="mm-link">Long Term Residency</a>
+                    <a href="uk-settlement-citizenship.html" class="mm-link">Settlement &amp; Citizenship</a>
+                  </div>
+                  <div class="mm-col">
+                    <p class="mm-label">Protection &amp; Support</p>
+                    <a href="uk-asylum.html" class="mm-link">Asylum</a>
+                    <a href="uk-protection-humanitarian.html" class="mm-link">Protection &amp; Humanitarian</a>
+                    <a href="uk-fee-waiver.html" class="mm-link">Fee Waiver</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </li>
           <li class="relative" data-dd>
@@ -193,9 +206,8 @@
                     <li><a href="uk-visit-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Visit Visa</a></li>
                     <li><a href="uk-asylum.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Asylum</a></li>
                     <li><a href="uk-long-residence.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Long Term Residency</a></li>
-                    <li><a href="uk-spouse-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse Visa</a></li>
                     <li><a href="uk-work-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Work Visa</a></li>
-                    <li><a href="uk-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Family Visa</a></li>
+                    <li><a href="uk-spouse-family-visa.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Spouse &amp; Family Visa</a></li>
                     <li><a href="uk-settlement-citizenship.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Settlement &amp; Citizenship</a></li>
                     <li><a href="uk-protection-humanitarian.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Protection &amp; Humanitarian</a></li>
                     <li><a href="uk-fee-waiver.html" class="block rounded-lg px-3 py-2 text-[15px] text-stone-600 transition-colors hover:bg-sky/40 hover:text-burgundy dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-rose">Fee Waiver</a></li>
@@ -292,42 +304,240 @@
         <div class="cph-pills">
           <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Free 15-minute consultation</span>
           <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Reply within 1 working day</span>
-          <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>Checked on GOV.UK</span>
+          
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== Overview ===================== -->
-  <!-- Facts checked on GOV.UK on 18 December 2026: https://www.gov.uk/standard-visitor -->
-  <section class="pg" aria-labelledby="pg-overview">
-    <div class="pg-inner">
-      <div class="pg-grid">
-        <div>
-          <p class="pg-eyebrow" data-reveal>Overview</p>
-          <h2 id="pg-overview" class="pg-h2" data-reveal>Visit the UK for tourism, family or business</h2>
-          <p class="pg-text" data-reveal>The Standard Visitor visa covers holidays, visiting family and friends, some business activities and short courses. You must show you will leave at the end of your visit and can pay for your stay. You cannot work or claim public funds.</p>
-          <ul class="pg-points">
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Stay up to 6 months</strong>Most visits can last up to 6 months.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Visa fee</strong>&pound;135 for a 6-month visa. Long-term visas cost &pound;506 (2 years), &pound;903 (5 years) or &pound;1,128 (10 years).</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>ETA for visa-free visitors</strong>Visitors who don&rsquo;t need a visa, such as from Europe, the USA, Canada and Australia, usually need an ETA. It costs &pound;20.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Decision time</strong>Usually 3 weeks after you prove your identity. Apply no earlier than 3 months before you travel.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>What you can&rsquo;t do</strong>Work for a UK company, claim public funds, or live in the UK through frequent visits.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Strong evidence</strong>A valid passport, proof you will leave, and enough money for your stay and return journey.</span></li>
+  <!-- ===================== Guide (blog-style article) ===================== -->
+  <!-- Facts checked against GOV.UK (https://www.gov.uk/standard-visitor) in December 2026. Fees from 8 April 2026. -->
+  <section class="ar" aria-labelledby="ar-title">
+    <div class="ar-inner">
+      <div class="ar-grid">
+
+        <article class="ar-body">
+          <p class="pg-eyebrow" data-reveal>Visitor guide</p>
+          <h2 id="ar-title" class="ar-h1" data-reveal>How to apply for a UK Standard Visitor visa</h2>
+          <p class="ar-meta" data-reveal>Updated December 2026 &middot; 6 min read</p>
+
+          <p class="ar-lead" data-reveal>A Standard Visitor visa lets you come to the UK for tourism, to see family and friends, for some business activities or for a short course, usually for up to 6 months. Here is everything you need to know before you apply, in plain English.</p>
+
+          <!-- Step by step -->
+          <!-- Based on GOV.UK step-by-step: https://www.gov.uk/visit-uk-holiday-family-friends (checked December 2026) -->
+          <h3 id="steps" class="ar-h2">Visiting for a holiday or to see family: step by step</h3>
+          <p>Follow these 5 steps if you are coming to the UK for a holiday or to see family or friends.</p>
+          <ol class="ar-route">
+            <li>
+              <h4>Check if you&rsquo;re eligible</h4>
+              <p>Find out <a href="https://www.gov.uk/standard-visitor/what-you-can-and-cannot-do" target="_blank" rel="noopener">what you can do when you visit the UK</a>. You must meet the <a href="https://www.gov.uk/standard-visitor/eligibility" target="_blank" rel="noopener">Standard Visitor eligibility requirements</a> even if you do not need a visa.</p>
+            </li>
+            <li>
+              <h4>Check if you need a visa</h4>
+              <p>Depending on the country you are from, you might be able to visit without a visa, or by getting an electronic travel authorisation (ETA). <a href="https://www.gov.uk/check-uk-visa" target="_blank" rel="noopener">Check if you need a visa or an ETA</a>.</p>
+            </li>
+            <li>
+              <h4>Apply for a visa, an ETA or a family permit</h4>
+              <p>Choose the one that fits your situation:</p>
+              <div class="ar-options">
+                <div class="ar-option">
+                  <span class="ar-option-price">&pound;135</span>
+                  <strong>Standard Visitor visa</strong>
+                  <p>Stay for up to 6 months. <a href="https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" target="_blank" rel="noopener">Apply for a visa</a></p>
+                </div>
+                <div class="ar-option">
+                  <span class="ar-option-price">&pound;20</span>
+                  <strong>Electronic travel authorisation (ETA)</strong>
+                  <p>Stay for up to 6 months, if you do not need a visa. <a href="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta" target="_blank" rel="noopener">Apply for an ETA</a></p>
+                </div>
+                <div class="ar-option">
+                  <span class="ar-option-price">Free</span>
+                  <strong>Family permit</strong>
+                  <p>If your family member is an EU, Iceland, Liechtenstein, Norway or Switzerland citizen, a Person of Northern Ireland, or a British citizen. <a href="https://www.gov.uk/family-permit" target="_blank" rel="noopener">Check if you can apply</a></p>
+                </div>
+              </div>
+              <p class="ar-small">There is a different way to apply if you are a Chinese citizen visiting as part of a tour group, or if you want to stay with your family for more than 6 months (see our <a href="uk-spouse-family-visa.html">Spouse &amp; Family visa</a> page).</p>
+            </li>
+            <li>
+              <h4>Check what you can bring with you</h4>
+              <p>Check <a href="https://www.gov.uk/duty-free-goods" target="_blank" rel="noopener">what goods you can bring</a>, and <a href="https://www.gov.uk/bringing-food-animals-plants-into-uk" target="_blank" rel="noopener">what food, animals or plants you can bring</a> into the UK.</p>
+            </li>
+            <li>
+              <h4>Check what to show at the UK border</h4>
+              <p>Have your passport and any visa, ETA or permit ready, and know <a href="https://www.gov.uk/uk-border-control" target="_blank" rel="noopener">what you need to show at the UK border</a>, such as where you are staying and your return ticket.</p>
+            </li>
+          </ol>
+
+          <!-- Overview -->
+          <h3 id="overview" class="ar-h2">Do you need a visa?</h3>
+          <p>If you need a Standard Visitor visa, you must <a href="https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" target="_blank" rel="noopener">apply online</a> before you travel and attend an appointment at a visa application centre. The earliest you can apply is <strong>3 months before you travel</strong>.</p>
+          <p>You must meet the <a href="https://www.gov.uk/standard-visitor/eligibility" target="_blank" rel="noopener">eligibility requirements</a> and only do <a href="https://www.gov.uk/standard-visitor/what-you-can-and-cannot-do" target="_blank" rel="noopener">permitted activities</a>.</p>
+          <p>Depending on your nationality, you may not need a visa at all. If you do not need a visa, you will either:</p>
+          <ul class="ar-list">
+            <li>need an <a href="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta" target="_blank" rel="noopener">electronic travel authorisation (ETA)</a>, which costs &pound;20 and lets you visit for up to 6 months at a time, or</li>
+            <li>be able to visit for up to 6 months without a visa or an ETA.</li>
           </ul>
-          <p class="pg-source" data-reveal>Fees and rules checked on GOV.UK on 18 December 2026. They can change, so we confirm them again before you apply. <a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener">Read the official guidance</a></p>
-        </div>
-        <aside class="pg-card" data-reveal>
-          <h3>Not sure this is the right route?</h3>
-          <p>Tell us about your situation in a free 15-minute call. An adviser will explain your options and what happens next.</p>
-          <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
-          <a href="tel:+442079460000" class="pg-phone">or call 020 7946 0000</a>
+          <p>Not sure which applies to you? <a href="https://www.gov.uk/check-uk-visa" target="_blank" rel="noopener">Check if you need a UK visa</a> before you apply.</p>
+          <div class="ar-note ar-note--warn">
+            <strong>Restriction for Eritrean nationals</strong>
+            <p>You cannot currently get a Standard Visitor visa if you are a national of Eritrea, because of a temporary visa restriction, unless a recognised exception applies.</p>
+          </div>
+
+          <!-- Fees -->
+          <h3 id="fees" class="ar-h2">Visa fees</h3>
+          <p>You can apply for a standard 6-month visa or, if you visit the UK regularly, a long-term visa that lasts 2, 5 or 10 years.</p>
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead><tr><th scope="col">Visa type</th><th scope="col">Fee</th><th scope="col">Maximum stay</th></tr></thead>
+              <tbody>
+                <tr><td>Standard Visitor visa</td><td>&pound;135</td><td>6 months</td></tr>
+                <tr><td>Standard Visitor visa for medical reasons</td><td>&pound;234</td><td>11 months</td></tr>
+                <tr><td>Standard Visitor visa for academics</td><td>&pound;234</td><td>12 months</td></tr>
+                <tr><td>2-year long-term visa</td><td>&pound;506</td><td>6 months per visit</td></tr>
+                <tr><td>5-year long-term visa</td><td>&pound;903</td><td>6 months per visit</td></tr>
+                <tr><td>10-year long-term visa</td><td>&pound;1,128</td><td>6 months per visit</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ar-small">Fees as set by the Home Office from 8 April 2026. Visitors do not pay the Immigration Health Surcharge.</p>
+
+          <!-- Apply -->
+          <h3 id="apply" class="ar-h2">How to apply online</h3>
+          <p>Once you have started your application, you can save the form and finish it later. You can <a href="https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" target="_blank" rel="noopener">sign back in</a> at any time to continue a saved application.</p>
+          <ul class="ar-list">
+            <li>If you are applying with family members, <strong>each person needs their own application and fee</strong>, and must attend their own appointment.</li>
+            <li>You can apply on behalf of your partner and child if they cannot apply for themselves.</li>
+          </ul>
+          <div class="ar-note">
+            <strong>Already have the right of abode?</strong>
+            <p>If you have the <a href="https://www.gov.uk/right-of-abode" target="_blank" rel="noopener">right of abode in the UK</a> (for example, you are a British citizen), your application will not be accepted and the fee will not be refunded. Apply for a certificate of entitlement instead.</p>
+          </div>
+
+          <!-- Long-term -->
+          <h3 id="long-term" class="ar-h2">Long-term Standard Visitor visas</h3>
+          <p>If you visit the UK often, a long-term visa saves you applying every time. It lasts 2, 5 or 10 years, and you can stay for up to 6 months on each visit.</p>
+          <ul class="ar-list">
+            <li>If you are under 18 when you apply, the visa is only valid until 6 months after your 18th birthday. The fee is not refunded.</li>
+            <li>UK Visas and Immigration (UKVI) may give you a shorter visa than you asked for if they think you cannot meet the rules for the whole period.</li>
+            <li>You will not get a refund if you get a shorter visa or your application is refused.</li>
+            <li>Your visa may be cancelled if your travel history shows you are effectively living in the UK through repeated long stays.</li>
+          </ul>
+
+          <!-- Documents -->
+          <h3 id="documents" class="ar-h2">Documents and information you need</h3>
+          <p>You must have a passport or travel document that is <strong>valid for your whole stay</strong> in the UK. In the online form you will be asked for:</p>
+          <ul class="ar-list ar-list--check">
+            <li>the dates you plan to travel to the UK</li>
+            <li>where you will stay during your visit</li>
+            <li>how much you expect your trip to cost</li>
+            <li>your home address and how long you have lived there</li>
+            <li>your parents&rsquo; names and dates of birth (if known)</li>
+            <li>your yearly income (if you have one)</li>
+            <li>details of any criminal, civil or immigration offences</li>
+          </ul>
+          <p>Depending on your circumstances, you may also need:</p>
+          <ul class="ar-list">
+            <li>your travel history for the past 10 years</li>
+            <li>your employer&rsquo;s address and phone number</li>
+            <li>your partner&rsquo;s name, date of birth and passport number</li>
+            <li>the name and address of anyone paying for your trip</li>
+            <li>the name, address and passport number of any family members in the UK</li>
+            <li>a <a href="https://www.gov.uk/tb-test-visa" target="_blank" rel="noopener">tuberculosis (TB) test certificate</a> if you are visiting for more than 6 months</li>
+          </ul>
+          <p>You will need extra documents if you are visiting to study, as an academic, for an Erasmus+ placement, for a <a href="https://www.gov.uk/standard-visitor/visit-for-a-paid-engagement-or-event" target="_blank" rel="noopener">permitted paid engagement</a>, or for medical treatment. Any document not in English or Welsh must come with a <strong>certified translation</strong>.</p>
+          <div class="ar-note ar-note--tip">
+            <strong>Want a second pair of eyes?</strong>
+            <p>Our <a href="index.html#document-checking">document checking service</a> reviews your form and evidence line by line before you submit.</p>
+          </div>
+
+          <!-- Appointment -->
+          <h3 id="appointment" class="ar-h2">Your appointment at a visa application centre</h3>
+          <p>As part of your online application, you book an appointment at a visa application centre. Allow enough time, as the nearest centre could be in another country. At the appointment you will:</p>
+          <ol class="ar-steps">
+            <li>prove your identity with your passport or travel document</li>
+            <li>have your fingerprints and photo (biometric information) taken</li>
+            <li>hand in the documents that show you are eligible</li>
+          </ol>
+          <p>You get your passport back the same day. The centre may keep some other documents while your application is processed.</p>
+
+          <!-- Decision -->
+          <h3 id="decision" class="ar-h2">How long it takes to get a decision</h3>
+          <p>Once you have applied, proved your identity and provided your documents, you will usually get a decision <strong>within 3 weeks</strong>. You may be able to <a href="https://www.gov.uk/faster-decision-visa-settlement" target="_blank" rel="noopener">pay for a faster decision</a>. The Home Office will email you when a decision is made and explain what to do next.</p>
+
+          <!-- eVisa -->
+          <h3 id="evisa" class="ar-h2">If your application is successful</h3>
+          <p>You will get an <strong>eVisa</strong>, a digital record of your identity and immigration status. To <a href="https://www.gov.uk/get-access-evisa" target="_blank" rel="noopener">access your eVisa</a>:</p>
+          <ol class="ar-steps">
+            <li>create a UKVI account</li>
+            <li>confirm your identity</li>
+            <li>link your UKVI account to your eVisa</li>
+          </ol>
+          <p>You can usually see your eVisa straight away once it is linked, but it can take up to 24 hours.</p>
+
+          <!-- Change -->
+          <h3 id="change" class="ar-h2">Changing or cancelling your application</h3>
+          <p>If you need to change something after you have applied, <a href="https://www.gov.uk/contact-ukvi-inside-outside-uk" target="_blank" rel="noopener">contact UKVI</a>. You can also ask to cancel your application, but you will only get a refund if it has not been processed yet.</p>
+
+          <p class="pg-source">Information based on official <a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener">GOV.UK Standard Visitor guidance</a>. Rules and fees can change, so we confirm them again before you apply.</p>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="ar-side">
+          <nav class="ar-toc" aria-label="On this page">
+            <p class="ar-toc-title">On this page</p>
+            <a href="#steps">Step by step</a>
+            <a href="#overview">Do you need a visa?</a>
+            <a href="#fees">Visa fees</a>
+            <a href="#apply">How to apply online</a>
+            <a href="#long-term">Long-term visas</a>
+            <a href="#documents">Documents you need</a>
+            <a href="#appointment">Your appointment</a>
+            <a href="#decision">Decision times</a>
+            <a href="#evisa">Getting your eVisa</a>
+            <a href="#visit-faqs">FAQs</a>
+          </nav>
+          <div class="pg-card">
+            <h3>Not sure this is the right route?</h3>
+            <p>Tell us about your trip in a free 15-minute call. An adviser will explain your options and what happens next.</p>
+            <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
+            <a href="tel:+442079460000" class="pg-phone">or call 020 7946 0000</a>
+          </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- More sections for this page go here -->
+  <!-- ===================== FAQs ===================== -->
+  <section id="visit-faqs" class="ar-faq" aria-labelledby="ar-faq-title">
+    <div class="ar-faq-inner">
+      <p class="pg-eyebrow" data-reveal>FAQs</p>
+      <h2 id="ar-faq-title" class="ar-faq-h" data-reveal>Visit visa questions</h2>
+      <div class="ar-faq-list">
+        <details class="ar-q" data-reveal>
+          <summary>Can I work in the UK on a Standard Visitor visa?</summary>
+          <p>No. You cannot do paid or unpaid work for a UK company or as a self-employed person. You can do some business activities, such as attending meetings or conferences. Check the <a href="https://www.gov.uk/standard-visitor/what-you-can-and-cannot-do" target="_blank" rel="noopener">permitted activities</a> before you travel.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Do I need a visa or an ETA?</summary>
+          <p>It depends on your nationality. Many visitors, including those from the EU, USA, Canada and Australia, need an ETA (&pound;20, valid for 2 years) instead of a visa. Others need a Standard Visitor visa. <a href="https://www.gov.uk/check-uk-visa" target="_blank" rel="noopener">Check on GOV.UK</a> or ask us.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>How early should I apply?</summary>
+          <p>You can apply up to 3 months before you travel. Decisions usually take about 3 weeks after your appointment, so apply early, especially in busy summer and holiday seasons.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Can I extend my stay in the UK?</summary>
+          <p>Most visitors can stay for a maximum of 6 months in total. In some cases, such as private medical treatment, you may be able to <a href="https://www.gov.uk/standard-visitor/extend-your-stay" target="_blank" rel="noopener">extend your stay</a>. You must apply before your current visa ends.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Will I get a refund if my visa is refused?</summary>
+          <p>No. The visa fee is not refunded if your application is refused, so it is worth making sure your documents are complete and consistent before you apply.</p>
+        </details>
+      </div>
+      <p class="ar-faq-more" data-reveal>Still have a question? <a href="contact.html">Speak to an adviser &rarr;</a></p>
+    </div>
+  </section>
+
   </main>
 
   <!-- ===================== Footer ===================== -->

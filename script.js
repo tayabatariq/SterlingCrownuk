@@ -69,11 +69,11 @@ function initFaqAnimations() {
   if (!items.length) return;
 
   items.forEach((i) => { i.removeAttribute('data-reveal'); i.classList.add('is-visible'); });
-  gsap.set(items, { x: 24, opacity: 0 });
+  gsap.set(items, { y: 40, opacity: 0 });
   ST.batch(items, {
     start: 'top 92%',
     once: true,
-    onEnter: (batch) => gsap.to(batch, { x: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' }),
+    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' }),
   });
 }
 
