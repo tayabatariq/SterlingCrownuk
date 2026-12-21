@@ -479,3 +479,51 @@ html:not(.dark) .page-light-hero #site-header[data-scrolled="false"][data-menu="
 .dark .ar-option { background: #0f0f0f; border-color: rgba(255,255,255,.1); }
 .dark .ar-option-price { color: #8CC0EB; }
 .dark .ar-option p, .dark .ar-route .ar-small { color: #a8a29e; }
+
+/* Work visa tabs */
+.wt-bar { scroll-margin-top: 6.5rem; display: flex; justify-content: center; margin-bottom: 3rem; }
+.wt-tabs { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .35rem; border: 1px solid #e7e5e4; border-radius: 999px; background: #fafaf9; }
+.wt-tab { padding: .75rem 1.4rem; border-radius: 999px; font-size: .95rem; font-weight: 600; color: #57534e; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.wt-tab:hover { color: #2E6A9E; }
+.wt-tab[aria-selected="true"] { background: #2E6A9E; color: #fff; box-shadow: 0 8px 20px -10px rgba(46,106,158,.8); }
+.wt-tab:focus-visible { outline: 2px solid #2E6A9E; outline-offset: 2px; }
+@media (max-width: 639px) { .wt-tabs { display: flex; width: 100%; border-radius: 18px; } .wt-tab { flex: 1 1 100%; border-radius: 14px; padding: .7rem 1rem; } }
+.wt-panel.wt-in { animation: wtIn .45s ease; }
+@keyframes wtIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ar-inline-tab { padding: 0; font: inherit; font-weight: 600; color: #2E6A9E; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #BFDDF0; cursor: pointer; }
+.ar-inline-tab:hover { text-decoration-color: currentColor; }
+.dark .wt-tabs { background: #141414; border-color: rgba(255,255,255,.1); }
+.dark .wt-tab { color: #d6d3d1; }
+.dark .wt-tab:hover { color: #8CC0EB; }
+.dark .wt-tab[aria-selected="true"] { background: #8CC0EB; color: #0B1A2E; }
+.dark .ar-inline-tab { color: #8CC0EB; }
+@media (min-width: 640px) { .ar-options--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .ar-options--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Simple horizontal bar charts (single series) */
+.ar-chart { margin-top: 1.75rem; padding: 1.4rem 1.4rem 1.1rem; border: 1px solid #e7e5e4; border-radius: 16px; background: #fff; }
+.ar-chart figcaption strong { display: block; font-size: 1rem; color: #1c1917; }
+.ar-chart figcaption span { display: block; margin-top: .15rem; font-size: .85rem; color: #78716c; }
+.ar-bars { margin-top: 1.25rem; display: grid; gap: .7rem; }
+.ar-bars li { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: .9rem; border-radius: 8px; outline: none; }
+@media (max-width: 639px) { .ar-bars li { grid-template-columns: minmax(0, 1fr); gap: .3rem; } }
+.ar-bar-label { font-size: .88rem; line-height: 1.3; color: #44403c; }
+.ar-bar-track { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 24px; }
+.ar-bar { display: block; flex: none; width: calc((100% - 4.5rem) * var(--p)); height: 20px; border-radius: 0 4px 4px 0; background: #2E6A9E; transition: filter .2s ease; }
+.ar-bar--muted { background: #A9C6DF; }
+.ar-bar-value { flex: none; font-size: .85rem; font-weight: 600; color: #1c1917; font-variant-numeric: tabular-nums; }
+.ar-bars li:hover .ar-bar, .ar-bars li:focus-visible .ar-bar { filter: brightness(.88); }
+.ar-bars li::after {
+  content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 2; padding: .4rem .65rem; border-radius: 8px;
+  background: #1c1917; color: #fff; font-size: .78rem; white-space: nowrap; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+}
+.ar-bars li:hover::after, .ar-bars li:focus-visible::after { opacity: 1; transform: none; }
+.ar-chart-note { margin-top: 1rem; font-size: .78rem; color: #78716c; }
+.ar-body > figure + ul { margin-top: 1.5rem; }
+.dark .ar-chart { background: #0f0f0f; border-color: rgba(255,255,255,.1); }
+.dark .ar-chart figcaption strong, .dark .ar-bar-value { color: #fafaf9; }
+.dark .ar-chart figcaption span, .dark .ar-chart-note { color: #a8a29e; }
+.dark .ar-bar-label { color: #d6d3d1; }
+.dark .ar-bar { background: #8CC0EB; }
+.dark .ar-bar--muted { background: #3E5F7D; }
+.dark .ar-bars li::after { background: #fafaf9; color: #0B1A2E; }
