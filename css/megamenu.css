@@ -21,3 +21,45 @@
 .dark .mm-label { color: #78716C; }
 .dark .mm-link { color: #E7E5E4; }
 .dark .mm-link:hover { background: rgba(255,255,255,.05); color: #8CC0EB; }
+
+/* ---------- Personal / Business mega menus ---------- */
+/* Centred under the whole link row (the <ul> is the positioning parent) */
+.mmx-pos { left: 50% !important; }
+.mmx {
+  width: 54rem; margin-left: -27rem;
+  border: 1px solid #E7E5E4; border-radius: 1.1rem; background: #fff;
+  box-shadow: 0 28px 60px -24px rgba(11,26,46,.28);
+}
+.mmx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.5rem; padding: 1.8rem 2.2rem 1.5rem; }
+.mmx-label { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #2E6A9E; }
+.mmx-desc { margin: .3rem 0 .6rem; font-size: .82rem; line-height: 1.5; color: #78716C; }
+.mmx-link {
+  position: relative; display: block; padding: .42rem .6rem .42rem 1.35rem; margin-left: -.6rem; border-radius: .5rem;
+  font-size: .92rem; font-weight: 500; color: #292524; transition: background-color .15s ease, color .15s ease;
+}
+.mmx-link::before { content: ""; position: absolute; left: .6rem; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #E2A93B; }
+.mmx-link:hover { background: #F1F6FB; color: #2E6A9E; }
+.mmx-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 2.2rem 1.2rem;
+  border-top: 1px solid #F0EEEC; font-size: .85rem; color: #78716C;
+}
+.mmx-foot-btns { display: flex; gap: .6rem; }
+.mmx-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.1rem; border-radius: 999px; font-size: .85rem; font-weight: 600; white-space: nowrap; transition: transform .2s ease, background-color .2s ease; }
+.mmx-btn:hover { transform: translateY(-1px); }
+.mmx-btn svg { width: 1rem; height: 1rem; }
+.mmx-btn-call { background: #2E6A9E; color: #fff; }
+.mmx-btn-call:hover { background: #24557F; }
+.mmx-btn-wa { background: #25D366; color: #062E16; }
+.mmx-btn-wa:hover { background: #3BE07A; }
+
+.dark .mmx { background: #111C2B; border-color: rgba(255,255,255,.1); box-shadow: 0 28px 60px -24px rgba(0,0,0,.7); }
+.dark .mmx-label { color: #8CC0EB; }
+.dark .mmx-desc { color: #A8A29E; }
+.dark .mmx-link { color: #E7E5E4; }
+.dark .mmx-link:hover { background: rgba(255,255,255,.05); color: #8CC0EB; }
+.dark .mmx-foot { border-top-color: rgba(255,255,255,.08); color: #A8A29E; }
+.dark .mmx-btn-call { background: #8CC0EB; color: #000; }
+
+/* Group headings inside the mobile drawer accordions */
+.mmx-mlabel { padding: .8rem .75rem .25rem; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #2E6A9E; }
+.dark .mmx-mlabel { color: #8CC0EB; }

@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initProcess();
   initServices();
   initHowItWorks();
+  initBlogFilters();
+  initContactPage();
+  initLegalToc();
   initFaq();
   initContactForm();
   initContactAnimations();
@@ -84,6 +87,69 @@ function initHowItWorks() {
     const onResize = () => place(state.p);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
+  });
+}
+
+/* ---------- Privacy / Terms: highlight the section you are reading in the contents list ---------- */
+function initLegalToc() {
+  const links = document.querySelectorAll('.lgx-toc a[href^="#"]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const map = new Map();
+  links.forEach((a) => { const sec = document.querySelector(a.getAttribute('href')); if (sec) map.set(sec, a); });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.remove('is-active'));
+      map.get(e.target).classList.add('is-active');
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  map.forEach((_, sec) => io.observe(sec));
+}
+/* ---------- Contact page: office picker swaps the Calendly calendar; map tabs ---------- */
+function initContactPage() {
+  const offices = document.querySelectorAll('.ctp-office');
+  const cal = document.getElementById('ctp-office-cal');
+  const label = document.querySelector('[data-office-label]');
+  offices.forEach((btn) => btn.addEventListener('click', () => {
+    if (btn.classList.contains('is-active')) return;
+    offices.forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+    const name = btn.querySelector('strong').textContent.replace(' office', '');
+    if (label) label.textContent = 'Office meeting \u00B7 ' + name;
+    if (!cal) return;
+    const url = btn.dataset.cal;
+    cal.dataset.url = url;
+    if (window.Calendly && window.Calendly.initInlineWidget) {
+      cal.classList.add('is-swapping');
+      cal.innerHTML = '';
+      window.Calendly.initInlineWidget({ url, parentElement: cal });
+      setTimeout(() => cal.classList.remove('is-swapping'), 400);
+    }
+  }));
+
+  const tabs = document.querySelectorAll('[data-map]');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    const key = tab.dataset.map;
+    tabs.forEach((t) => { t.classList.toggle('is-active', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+    document.querySelectorAll('[data-map-pane]').forEach((el) => { el.hidden = el.dataset.mapPane !== key; });
+    document.querySelectorAll('[data-map-info]').forEach((el) => { el.hidden = el.dataset.mapInfo !== key; });
+  }));
+}
+
+/* ---------- Blog: filter articles by category ---------- */
+function initBlogFilters() {
+  const chips = Array.from(document.querySelectorAll('[data-blx-filter]'));
+  if (!chips.length) return;
+  const cards = Array.from(document.querySelectorAll('.blx-card'));
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.blxFilter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.cat.split(' ').includes(cat);
+        card.hidden = !show;
+        if (show) card.classList.add('is-visible'); // already revealed, no fade needed
+      });
+    });
   });
 }
 
@@ -1096,8 +1162,8 @@ function initServices() {
       trigger: stage,
       // Centre the stage in the space below the 80px sticky header.
       start: () => `top ${Math.round(Math.max(84, (window.innerHeight + 80 - stage.offsetHeight) / 2))}px`,
-      // About 0.4 of a screen of scrolling per service (9 services ≈ 3.6 screens).
-      end: () => '+=' + Math.round(window.innerHeight * 0.4 * n),
+      // About half a screen of scrolling per service (4 services ≈ 2 screens).
+      end: () => '+=' + Math.round(window.innerHeight * 0.5 * n),
       pin: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
