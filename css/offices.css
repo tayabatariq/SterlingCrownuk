@@ -1,0 +1,88 @@
+/* ---------- Our offices (light theme) ---------- */
+.ofx { position: relative; padding: 5rem 0; background: linear-gradient(180deg, #F4F9FD 0%, #FFFDF6 100%); }
+.dark .ofx { background: #000; }
+@media (min-width: 1024px) { .ofx { padding: 6rem 0; } }
+.ofx-inner { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .ofx-inner { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { .ofx-inner { padding: 0 2rem; } }
+
+.ofx-head { max-width: 40rem; margin: 0 auto; text-align: center; }
+.ofx-eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #2E6A9E; }
+.ofx-eyebrow::before, .ofx-eyebrow::after { content: ""; width: 2rem; height: 1px; background: currentColor; }
+.ofx-title { margin-top: .9rem; font-size: clamp(1.85rem, 3.6vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; color: #14202E; }
+.ofx-title em { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-style: italic; color: #2E6A9E; }
+.ofx-lead { margin-top: .9rem; font-size: 1rem; line-height: 1.7; color: #57534e; }
+.dark .ofx-eyebrow, .dark .ofx-title em { color: #8CC0EB; }
+.dark .ofx-title { color: #F5F5F4; }
+.dark .ofx-lead { color: #A8A29E; }
+
+.ofx-grid { margin-top: 3rem; display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .ofx-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .ofx-grid { grid-template-columns: 1fr 1fr .85fr; } }
+
+/* Office card */
+.ofx-card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #fff;
+  border: 1px solid #E7E5E4; box-shadow: 0 26px 50px -36px rgba(20,32,46,.4);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.ofx-card:hover { transform: translateY(-4px); border-color: #BFDDF0; box-shadow: 0 32px 56px -32px rgba(46,106,158,.45); }
+.dark .ofx-card { background: #141414; border-color: rgba(255,255,255,.08); }
+.ofx-map { position: relative; aspect-ratio: 16 / 10; background: #E8F0F6; }
+.ofx-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ofx-open {
+  position: absolute; top: .75rem; left: .75rem; z-index: 1; display: inline-flex; align-items: center; gap: .35rem;
+  padding: .45rem .75rem; border-radius: .5rem; background: #fff; color: #2E6A9E; font-size: .8rem; font-weight: 600;
+  box-shadow: 0 4px 14px -4px rgba(0,0,0,.25); transition: background-color .2s ease;
+}
+.ofx-open:hover { background: #E8F3FB; }
+.ofx-open svg { width: .9rem; height: .9rem; }
+.ofx-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: .9rem; flex: 1; }
+.ofx-city { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.ofx-city h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; color: #14202E; }
+.dark .ofx-city h3 { color: #F5F5F4; }
+.ofx-pill { padding: .25rem .6rem; border-radius: 999px; background: #FFEBCC; color: #8a5414; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.dark .ofx-pill { background: rgba(255,235,204,.12); color: #FFD9A0; }
+.ofx-row { display: flex; gap: .7rem; align-items: flex-start; font-size: .92rem; line-height: 1.55; color: #57534e; font-style: normal; }
+.ofx-row svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .15rem; color: #2E6A9E; }
+.dark .ofx-row { color: #A8A29E; }
+.dark .ofx-row svg { color: #8CC0EB; }
+.ofx-dir { margin-top: auto; display: inline-flex; align-items: center; gap: .45rem; align-self: flex-start; font-size: .9rem; font-weight: 600; color: #2E6A9E; }
+.ofx-dir svg { width: 1rem; height: 1rem; transition: transform .25s ease; }
+.ofx-dir:hover svg { transform: translateX(3px); }
+.dark .ofx-dir { color: #8CC0EB; }
+
+/* Remote card */
+.ofx-remote {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1rem; padding: 1.8rem 1.6rem;
+  border-radius: 20px; background: linear-gradient(160deg, #DCEBF7 0%, #F3F8FC 60%, #FFF6E5 100%);
+  border: 1px solid #CFE3F2;
+}
+@media (min-width: 768px) and (max-width: 1023px) { .ofx-remote { grid-column: 1 / -1; } }
+.dark .ofx-remote { background: linear-gradient(160deg, rgba(46,106,158,.35), #141414); border-color: rgba(140,192,235,.2); }
+.ofx-remote::after { content: ""; position: absolute; right: -3rem; bottom: -3rem; width: 10rem; height: 10rem; border-radius: 50%; border: 18px solid rgba(46,106,158,.08); }
+.ofx-remote-ico { width: 2.8rem; height: 2.8rem; border-radius: 14px; display: grid; place-items: center; background: #2E6A9E; color: #fff; }
+.ofx-remote-ico svg { width: 1.4rem; height: 1.4rem; }
+.dark .ofx-remote-ico { background: #8CC0EB; color: #000; }
+.ofx-remote h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; color: #14202E; }
+.ofx-remote p { font-size: .92rem; line-height: 1.6; color: #44403c; }
+.dark .ofx-remote h3 { color: #F5F5F4; }
+.dark .ofx-remote p { color: #C9CDD2; }
+.ofx-list { display: grid; gap: .45rem; font-size: .88rem; color: #44403c; }
+.ofx-list li { display: flex; align-items: center; gap: .55rem; }
+.ofx-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2E6A9E; }
+.dark .ofx-list { color: #C9CDD2; }
+.dark .ofx-list li::before { background: #8CC0EB; }
+.ofx-actions { margin-top: auto; display: grid; gap: .6rem; position: relative; z-index: 1; }
+.ofx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.2rem; border-radius: 999px; font-size: .9rem; font-weight: 600; transition: transform .25s ease, background-color .25s ease; }
+.ofx-btn:hover { transform: translateY(-2px); }
+.ofx-btn svg { width: 1.1rem; height: 1.1rem; }
+.ofx-btn-primary { background: #2E6A9E; color: #fff; }
+.ofx-btn-primary:hover { background: #24557F; }
+.ofx-btn-wa { background: #25D366; color: #062E16; }
+.ofx-btn-wa:hover { background: #3BE07A; }
+.dark .ofx-btn-primary { background: #8CC0EB; color: #000; }
+
+/* data-reveal wrappers: let the card fill the grid cell (hover lift stays on the inner card) */
+.ofx-grid > [data-reveal] { display: flex; }
+.ofx-grid > [data-reveal] > * { flex: 1; }

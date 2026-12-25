@@ -15,12 +15,77 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initProcess();
   initServices();
+  initHowItWorks();
   initFaq();
   initContactForm();
   initContactAnimations();
   initFaqAnimations();
   initFooter();
 });
+
+/* ---------- How it works ----------
+   Desktop: a plane flies along the dashed route as you scroll, the route draws in behind it,
+   and each card rises up when the plane reaches its step (cards stay once shown).
+   Mobile: each card rises up as it scrolls into view. */
+function initHowItWorks() {
+  const section = document.getElementById('how-it-works');
+  if (!section) return;
+  const track = section.querySelector('.hiw-track');
+  const plane = section.querySelector('.hiw-plane');
+  const steps = Array.from(section.querySelectorAll('.hiw-step'));
+  const showAll = () => { section.classList.add('is-in'); steps.forEach((s) => s.classList.add('is-on')); };
+  if (!('IntersectionObserver' in window) || prefersReducedMotion) return showAll();
+
+  // Mobile (and fallback): reveal each step on its own, plus the vertical line once.
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target === track ? 'is-in-track' : 'is-on');
+      if (e.target === track) section.classList.add('is-in');
+      reveal.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  const useObserver = () => { reveal.observe(track); steps.forEach((s) => reveal.observe(s)); };
+
+  const gsap = window.gsap;
+  const ST = window.ScrollTrigger;
+  if (!gsap || !ST || !plane) return useObserver();
+  gsap.registerPlugin(ST);
+
+  // The route is the SVG path "M -125 60 Q 0 -20 125 60 T 375 60 T 625 60 T 875 60 T 1125 60"
+  // (viewBox 1000 x 120, stretched to the track width). Each 250-unit piece is a quadratic curve
+  // whose control point sits in the middle, so x moves evenly and y = 60 ± 160·t·(1 − t).
+  const place = (p) => {
+    const w = track.clientWidth;
+    const h = track.clientHeight;
+    const xv = p * 1000;
+    const k = Math.floor((xv + 125) / 250);
+    const t = (xv + 125 - k * 250) / 250;
+    const sign = k % 2 === 0 ? -1 : 1; // pieces alternate: up, down, up …
+    const yv = 60 + sign * 160 * t * (1 - t);
+    const angle = Math.atan2(sign * 160 * (1 - 2 * t), 250 * (w / 1000));
+    const x = (xv / 1000) * w;
+    const y = h / 2 - 60 + yv; // the 120px-high route is centred in the track
+    plane.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${angle.toFixed(3)}rad)`;
+    section.style.setProperty('--p', p.toFixed(4));
+    steps.forEach((s, i) => { if (p >= (125 + 250 * i) / 1000 - 0.05) s.classList.add('is-on'); });
+  };
+
+  gsap.matchMedia().add({ desktop: '(min-width: 1024px)', mobile: '(max-width: 1023px)' }, (ctx) => {
+    if (ctx.conditions.mobile) { useObserver(); return; }
+    const state = { p: 0 };
+    place(0);
+    gsap.to(state, {
+      p: 1,
+      ease: 'none',
+      onUpdate: () => place(state.p),
+      scrollTrigger: { trigger: track, start: 'top 75%', end: 'bottom 45%', scrub: 0.6, invalidateOnRefresh: true },
+    });
+    const onResize = () => place(state.p);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  });
+}
 
 /* ---------- Footer: current year + back to top ---------- */
 function initFooter() {
@@ -1031,7 +1096,8 @@ function initServices() {
       trigger: stage,
       // Centre the stage in the space below the 80px sticky header.
       start: () => `top ${Math.round(Math.max(84, (window.innerHeight + 80 - stage.offsetHeight) / 2))}px`,
-      end: () => '+=' + Math.round(window.innerHeight * 0.55 * n),
+      // About 0.4 of a screen of scrolling per service (9 services ≈ 3.6 screens).
+      end: () => '+=' + Math.round(window.innerHeight * 0.4 * n),
       pin: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,

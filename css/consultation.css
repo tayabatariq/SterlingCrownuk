@@ -1,0 +1,45 @@
+/* ---------- Book a consultation page (Calendly) ---------- */
+.bkx { background: #FFF9D2; padding: 4rem 0 5rem; }
+.dark .bkx { background: #000; }
+.bkx-inner { max-width: 80rem; margin: 0 auto; padding: 0 1rem; display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 640px) { .bkx-inner { padding: 0 1.5rem; } }
+@media (min-width: 1024px) {
+  .bkx { padding: 5rem 0 6.5rem; }
+  .bkx-inner { padding: 0 2rem; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 3rem; }
+  .bkx-info { position: sticky; top: 7rem; }
+}
+
+.bkx-h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; color: #14202E; }
+.dark .bkx-h2 { color: #F5F5F4; }
+
+.bkx-steps { margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+.bkx-steps li { display: flex; gap: .9rem; }
+.bkx-steps span {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+  font-size: .85rem; font-weight: 700; background: #2E6A9E; color: #fff;
+}
+.dark .bkx-steps span { background: #8CC0EB; color: #000; }
+.bkx-steps strong { display: block; font-size: .95rem; font-weight: 600; color: #14202E; }
+.dark .bkx-steps strong { color: #F5F5F4; }
+.bkx-steps p { margin-top: .15rem; font-size: .875rem; line-height: 1.55; color: #4B5563; }
+.dark .bkx-steps p { color: #A8A29E; }
+
+.bkx-alt { margin-top: 2rem; padding: 1.4rem; border-radius: 1rem; background: #fff; border: 1px solid #E7E5E4; display: grid; gap: .6rem; }
+.dark .bkx-alt { background: #141414; border-color: rgba(255,255,255,.1); }
+.bkx-alt-title { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2E6A9E; margin-bottom: .2rem; }
+.dark .bkx-alt-title { color: #8CC0EB; }
+.bkx-alt-btn {
+  display: flex; align-items: center; justify-content: center; gap: .55rem; border-radius: .55rem;
+  padding: .85rem 1.2rem; font-size: .9rem; font-weight: 600; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.bkx-alt-btn svg { width: 1.15rem; height: 1.15rem; }
+.bkx-alt-wa { background: #25D366; color: #062E16; }
+.bkx-alt-wa:hover { background: #3BE07A; }
+.bkx-alt-call { border: 1px solid #CBD5E1; color: #14202E; }
+.bkx-alt-call:hover { border-color: #2E6A9E; color: #2E6A9E; }
+.dark .bkx-alt-call { border-color: rgba(255,255,255,.2); color: #F5F5F4; }
+.dark .bkx-alt-call:hover { border-color: #8CC0EB; color: #8CC0EB; }
+
+.bkx-cal { border-radius: 1.25rem; overflow: hidden; background: #fff; border: 1px solid #E7E5E4; box-shadow: 0 30px 60px -40px rgba(20,32,46,.35); }
+.dark .bkx-cal { border-color: rgba(255,255,255,.1); }
+.bkx-noscript { padding: 2rem; text-align: center; color: #4B5563; }
