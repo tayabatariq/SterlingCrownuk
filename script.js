@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initServices();
   initHowItWorks();
   initBlogFilters();
+  initReviews();
   initContactPage();
   initLegalToc();
   initFaq();
@@ -355,7 +356,7 @@ function initContactForm() {
       }
       showSuccess();
     } catch (err) {
-      status.textContent = 'Sorry, something went wrong. Please try again or call us on 020 7946 0000.';
+      status.textContent = 'Sorry, something went wrong. Please try again or call us on 07518 186070.';
     } finally {
       submit.disabled = false;
       submit.dataset.loading = 'false';
@@ -1481,4 +1482,20 @@ function initSchengenTour(wrap) {
       i = (i + 1) % stops.length;
     }
   })();
+}
+
+/* ---------- Reviews: endless sliding rows (about page) ---------- */
+function initReviews() {
+  const section = document.querySelector('.rvx');
+  if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Copy each row's cards once, so the row can slide forever without a gap.
+  section.querySelectorAll('.rvx-track').forEach((track) => {
+    [...track.children].forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      track.appendChild(copy);
+    });
+  });
+  section.classList.add('is-animated');
 }

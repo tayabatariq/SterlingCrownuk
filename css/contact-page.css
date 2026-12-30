@@ -12,7 +12,7 @@
 
 /* Meeting chooser */
 .ctp-choose { margin: 2.5rem auto 0; max-width: 52rem; display: grid; gap: 1rem; animation: none !important; }
-@media (min-width: 640px) { .ctp-choose { grid-template-columns: 1fr 1fr; } }
+.ctp-choose { max-width: 26rem; } /* single option (online meeting) */
 .ctp-opt {
   position: relative; display: flex; align-items: center; gap: 1rem; text-align: left; padding: 1.25rem 1.35rem;
   border-radius: 1.25rem; background: rgba(255,255,255,.82); border: 1px solid rgba(20,32,46,.08);
