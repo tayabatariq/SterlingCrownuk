@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="css/contact.css">
   <!-- Service page styles -->
   <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/visa-guide.css">
 </head>
 <body class="bg-white text-stone-800 antialiased transition-colors duration-300 dark:bg-night dark:text-stone-200">
 
@@ -273,206 +274,194 @@
     </div>
   </section>
 
-  <!-- ===================== Work visa guides (tabs) ===================== -->
-  <!-- Facts checked against official Home Office guidance in December 2026. Fees from 8 April 2026. -->
-  <section class="ar" aria-label="Work visa guides">
-    <div class="ar-inner">
+  <!-- ===================== Guide ===================== -->
+  <!-- Facts checked against official Home Office guidance and the fees table (8 October 2026), December 2026. Photos: Unsplash (Vitaly Gariev, ThisisEngineering, Age Cymru, Cytonn Photography). -->
 
-      <div class="wt-bar" data-reveal>
-        <div class="wt-tabs" role="tablist" aria-label="Choose a work visa">
-          <button type="button" class="wt-tab" role="tab" id="tab-skilled" aria-controls="skilled-worker" aria-selected="true">Skilled Worker visa</button>
-          <button type="button" class="wt-tab" role="tab" id="tab-health" aria-controls="health-care" aria-selected="false" tabindex="-1">Health and Care Worker visa</button>
+  <!-- 1. Skilled Worker overview -->
+  <section id="skilled-worker" class="sv-sec" aria-labelledby="wv-sw-h">
+    <div class="sv-wrap sv-row">
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">Skilled Worker visa</p>
+        <h2 id="wv-sw-h" class="sv-h2">Work in the UK with a <em>job offer</em></h2>
+        <p class="sv-lead">The Skilled Worker visa is the main route for people offered a job by a UK employer. You can apply from abroad or switch from another visa inside the UK.</p>
+        <h3 class="sv-h3">What you need</h3>
+        <ul class="sv-list sv-list--check">
+          <li>A job offer from an employer with a Home Office <strong>sponsor licence</strong></li>
+          <li>A <strong>certificate of sponsorship</strong> (CoS) from that employer, describing your role</li>
+          <li>A job on the <strong>eligible occupations</strong> list, usually a higher-skilled role</li>
+          <li>A salary that meets the <strong>minimum</strong> for your job</li>
+          <li><strong>English</strong> at the required level</li>
+        </ul>
+        <p class="sv-small">Medium-skilled jobs only qualify if they are on the Immigration Salary List or the Temporary Shortage List.</p>
+        <h3 class="sv-h3">Minimum salary</h3>
+        <div class="sv-table-wrap">
+          <table class="sv-table sv-table--simple">
+            <thead><tr><th scope="col">Your situation</th><th scope="col">You must be paid at least</th></tr></thead>
+            <tbody>
+              <tr class="is-current"><td>Most applicants</td><td>&pound;41,700 or the going rate for the job, whichever is higher</td></tr>
+              <tr><td>Under 26, recent graduate or trainee</td><td>70% of the going rate, and at least &pound;33,400</td></tr>
+              <tr><td>Job with a relevant PhD</td><td>80% to 90% of the going rate</td></tr>
+              <tr><td>Job on the Immigration Salary List</td><td>The going rate, and at least &pound;33,400</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
+      <figure class="sv-media" data-reveal="right">
+        <img src="assests/images/work/office-team.jpg" alt="A diverse team working together around a computer in an office" width="1000" height="750" loading="lazy">
+        <figcaption class="sv-badge"><strong>&pound;41,700</strong><span>general minimum salary</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
-      <!-- ========== Skilled Worker ========== -->
-      <div class="wt-panel" id="skilled-worker" role="tabpanel" aria-labelledby="tab-skilled">
-        <div class="ar-grid">
-          <article class="ar-body">
-            <p class="pg-eyebrow">Work guide</p>
-            <h2 class="ar-h1">Skilled Worker visa</h2>
-            <p class="ar-meta">Updated December 2026 &middot; 7 min read</p>
-            <p class="ar-lead">The Skilled Worker visa is the main UK route for people with a job offer from a Home Office approved employer, whether you are coming from abroad or already here. It took over from the old Tier 2 (General) visa and also covers work in UK waters.</p>
+  <!-- 2. English, money and rules -->
+  <section id="requirements" class="sv-sec sv-tint" aria-labelledby="wv-req-h">
+    <div class="sv-wrap sv-row sv-row--flip">
+      <figure class="sv-media sv-media--tall" data-reveal="left">
+        <img src="assests/images/work/engineers.jpg" alt="Engineers in hard hats discussing plans on a building site" width="800" height="1000" loading="lazy">
+      </figure>
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">Requirements</p>
+        <h2 id="wv-req-h" class="sv-h2">English, money and <em>your stay</em></h2>
+        <h3 class="sv-h3">English</h3>
+        <p>New applicants need English at <strong>B2</strong> level. If you are extending a visa you already held before 8 January 2026, B1 is still enough. You can prove it with:</p>
+        <ul class="sv-list sv-list--inline">
+          <li>An approved English test</li>
+          <li>A UK degree or school qualification</li>
+          <li>A degree taught in English</li>
+          <li>A passport from an exempt country, such as Canada or the USA</li>
+        </ul>
+        <h3 class="sv-h3">Savings</h3>
+        <p>You need <strong>&pound;1,270</strong> in your account for 28 days in a row, unless your employer confirms on your CoS that it will support you. Family members need extra:</p>
+        <ul class="sv-list sv-list--inline">
+          <li>Partner &pound;285</li>
+          <li>First child &pound;315</li>
+          <li>Each other child &pound;200</li>
+        </ul>
+        <h3 class="sv-h3">On the visa you can</h3>
+        <ul class="sv-list sv-list--check">
+          <li>Stay for <strong>up to 5 years</strong> at a time, and extend as long as you qualify</li>
+          <li>Take a <strong>second job</strong> of up to 20 hours a week, in an eligible role</li>
+          <li><strong>Study</strong> and do unpaid voluntary work</li>
+          <li>Travel in and out of the UK</li>
+        </ul>
+        <ul class="sv-list sv-list--cross">
+          <li>Claim most benefits (public funds)</li>
+          <li>Change job or employer before you <strong>update your visa</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-            <h3 id="sw-job" class="ar-h2">Your job</h3>
-            <p>The four core requirements are:</p>
-            <ul class="ar-list ar-list--check">
-              <li>your employer holds a Home Office sponsor licence</li>
-              <li>they have issued you a &lsquo;certificate of sponsorship&rsquo; (CoS) describing your role</li>
-              <li>your job appears on the eligible occupations list</li>
-              <li>your pay meets the minimum salary set for that kind of work</li>
-            </ul>
-            <p>You must have a <strong>confirmed job offer</strong> before you apply.</p>
-            <div class="ar-note">
-              <strong>Minimum salary</strong>
-              <p>Most new applicants need a salary of &pound;41,700 a year or the &lsquo;going rate&rsquo; for the role, whichever figure is higher. A lower salary (usually not below &pound;33,400) can be accepted in some situations, such as if you are under 26, or a recent graduate.</p>
-            </div>
-
-            <h3 id="sw-english" class="ar-h2">Knowledge of English</h3>
-            <p>Your English needs to be at <strong>B2</strong> level across speaking, listening, reading and writing for most applications made from 8 January 2026. Common ways to show this are an approved English test, a degree taught in English, or citizenship of a majority English-speaking country. We can tell you which option suits you.</p>
-
-            <h3 id="sw-stay" class="ar-h2">How long you can stay</h3>
-            <p>Each grant can be for <strong>up to 5 years</strong>. There is no limit on extensions while you continue to qualify, and you can work towards the right to <a href="uk-settlement-citizenship.html">settle permanently</a> (indefinite leave to remain). The usual wait is 5 years, but for most applications made from 27 January 2027 it becomes 10 years, unless you earn at least &pound;50,271 or work in an eligible public service role.</p>
-
-            <h3 id="sw-apply" class="ar-h2">How to apply and decision times</h3>
-            <p>Applications are made online, and the steps differ slightly for applying from abroad, extending, or switching from another visa. A new job or a new employer means you need to <strong>update your visa</strong>.</p>
-            <ul class="ar-list">
-              <li>The earliest you can apply is <strong>3 months before</strong> the start date on your CoS.</li>
-              <li>You will need to confirm your identity and upload documents, and some applicants attend an appointment.</li>
-            </ul>
-            <p>Typical decision times are <strong>3 weeks</strong> for applications from abroad and <strong>8 weeks</strong> for those made in the UK. A paid priority service may be offered.</p>
-
-            <h3 id="sw-fees" class="ar-h2">How much it costs</h3>
-            <div class="ar-table-wrap">
-              <table class="ar-table">
-                <thead><tr><th scope="col">Length of visa</th><th scope="col">From outside the UK</th><th scope="col">From inside the UK</th></tr></thead>
-                <tbody>
-                  <tr><td>Up to 3 years</td><td>&pound;819</td><td>&pound;943</td></tr>
-                  <tr><td>More than 3 years</td><td>&pound;1,618</td><td>&pound;1,865</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="ar-small">Fees current as of December 2026.</p>
-            <p>On top of the fee, every family member pays the healthcare surcharge (&pound;1,035 a year for adults) and you will normally need <strong>&pound;1,270 in savings</strong>, held for 28 days, unless your employer agrees to cover your first month&rsquo;s costs.</p>
-            <div class="ar-note ar-note--tip">
-              <strong>Work in health or adult social care?</strong>
-              <p>If you are a doctor, nurse or other health professional, the <button type="button" class="ar-inline-tab" data-go-tab="tab-health">Health and Care Worker visa</button> may suit you better. It costs less and there is no healthcare surcharge.</p>
-            </div>
-
-            <h3 id="sw-rules" class="ar-h2">What you can and cannot do</h3>
-            <p>With a Skilled Worker visa you <strong>can</strong>:</p>
-            <ul class="ar-list ar-list--check">
-              <li>do your sponsored job, plus some extra work in limited cases</li>
-              <li>take up study alongside your work</li>
-              <li>have an eligible partner and children join you as dependants</li>
-              <li>leave the UK and come back freely</li>
-              <li>work towards settlement (5 years now, 10 years for most applications from 27 January 2027)</li>
-              <li>volunteer without pay for charities, voluntary groups and similar bodies</li>
-            </ul>
-            <p>You <strong>cannot</strong>:</p>
-            <ul class="ar-list">
-              <li>claim most benefits (public funds) or the State Pension</li>
-              <li>move to a new job or employer until you have updated your visa</li>
-            </ul>
-
-            <p class="pg-source">Information based on official Home Office Skilled Worker visa guidance. Rules and fees can change, so we confirm them again before you apply.</p>
-          </article>
-
-          <aside class="ar-side">
-            <nav class="ar-toc" aria-label="On this page">
-              <p class="ar-toc-title">Skilled Worker</p>
-              <a href="#sw-job">Your job</a>
-              <a href="#sw-english">Knowledge of English</a>
-              <a href="#sw-stay">How long you can stay</a>
-              <a href="#sw-apply">How to apply</a>
-              <a href="#sw-fees">How much it costs</a>
-              <a href="#sw-rules">What you can do</a>
-              <a href="#work-faqs">FAQs</a>
-            </nav>
-            <div class="pg-card">
-              <h3>Got a job offer?</h3>
-              <p>Tell us about your role in a free 15-minute call. We check your job, salary and sponsor before you apply.</p>
-              <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
-              <a href="tel:+447518186070" class="pg-phone">or call 07518 186070</a>
-            </div>
-          </aside>
+  <!-- 3. Fees and process -->
+  <section id="fees" class="sv-sec" aria-labelledby="wv-fees-h">
+    <div class="sv-wrap">
+      <div class="sv-head" data-reveal>
+        <p class="pg-eyebrow">Fees &amp; process</p>
+        <h2 id="wv-fees-h" class="sv-h2">Costs and how <em>to apply</em></h2>
+      </div>
+      <div class="sv-grid2 sv-grid2--even">
+        <div class="sv-card" data-reveal>
+          <h3 class="sv-h3 sv-h3--first">Skilled Worker fees (per person)</h3>
+          <div class="sv-table-wrap">
+            <table class="sv-table sv-table--simple">
+              <thead><tr><th scope="col">Visa length</th><th scope="col">From abroad</th><th scope="col">In the UK</th></tr></thead>
+              <tbody>
+                <tr class="is-current"><td>Up to 3 years</td><td>&pound;819</td><td>&pound;943</td></tr>
+                <tr><td>Over 3 years</td><td>&pound;1,618</td><td>&pound;1,865</td></tr>
+                <tr><td>Immigration Salary List job</td><td colspan="2">&pound;628 (up to 3 years) / &pound;1,235</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="sv-list sv-list--check">
+            <li><strong>Health surcharge:</strong> &pound;1,035 a year for adults, &pound;776 for children</li>
+            <li>Priority &pound;500 or super priority &pound;1,000, where offered</li>
+          </ul>
+        </div>
+        <div id="apply" class="sv-card" data-reveal style="--d:120ms">
+          <h3 class="sv-h3 sv-h3--first">How to apply</h3>
+          <ol class="sv-steps sv-steps--compact">
+            <li><strong>Get your certificate of sponsorship</strong><span>Your employer assigns it once they have offered you the job.</span></li>
+            <li><strong>Apply online</strong><span>Up to 3 months before your start date. Pay the fee and health surcharge.</span></li>
+            <li><strong>Prove your identity</strong><span>Using the ID Check app or at a visa application centre or biometrics appointment.</span></li>
+            <li><strong>Get your decision</strong><span>Usually within 3 weeks from abroad, or 8 weeks from inside the UK. You get an eVisa.</span></li>
+          </ol>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- ========== Health and Care Worker ========== -->
-      <div class="wt-panel" id="health-care" role="tabpanel" aria-labelledby="tab-health" hidden>
-        <div class="ar-grid">
-          <article class="ar-body">
-            <p class="pg-eyebrow">Work guide</p>
-            <h2 class="ar-h1">Health and Care Worker visa</h2>
-            <p class="ar-meta">Updated December 2026 &middot; 6 min read</p>
-            <p class="ar-lead">The Health and Care Worker visa is for qualified medical and care professionals taking an eligible role with the NHS, an NHS supplier or an adult social care provider, from abroad or from within the UK. Fees are lower than for the Skilled Worker visa and there is no healthcare surcharge to pay.</p>
-
-            <h3 id="hc-job" class="ar-h2">Your job</h3>
-            <p>You will need to show that:</p>
-            <ul class="ar-list ar-list--check">
-              <li>you are qualified as a doctor, nurse, health professional or adult social care professional</li>
-              <li>the role is one of the eligible health or social care jobs</li>
-              <li>your employer holds a Home Office sponsor licence</li>
-              <li>you have a &lsquo;certificate of sponsorship&rsquo; setting out the job</li>
-              <li>your salary meets the minimum for that role (usually &pound;25,000 or the going rate, if higher)</li>
-            </ul>
-            <p>You must have a <strong>confirmed job offer</strong> before you apply.</p>
-            <div class="ar-note ar-note--warn">
-              <strong>Care worker roles</strong>
-              <p>New applications from overseas for care worker and senior care worker roles closed in July 2025. People already in the UK may still be able to extend or switch for a limited time. Speak to us before you apply.</p>
-            </div>
-
-            <h3 id="hc-english" class="ar-h2">Knowledge of English</h3>
-            <p>Good English is required for speaking, listening, reading and writing, and most applicants include evidence of this with their application. We can help you choose the right proof.</p>
-
-            <h3 id="hc-stay" class="ar-h2">How long you can stay</h3>
-            <p>A single grant lasts <strong>up to 5 years</strong>, and you can keep extending for as long as you qualify. After 5 years you may be able to <a href="uk-settlement-citizenship.html">settle permanently</a>.</p>
-
-            <h3 id="hc-apply" class="ar-h2">How to apply and decision times</h3>
-            <p>All applications are online, whether you are applying from abroad, extending or switching. Changing job or employer later means updating your visa.</p>
-            <ul class="ar-list">
-              <li>Apply no earlier than <strong>3 months before</strong> the start date on your certificate of sponsorship.</li>
-              <li>Most decisions arrive within <strong>3 weeks</strong>.</li>
-              <li>A paid faster service may be available.</li>
-            </ul>
-
-            <h3 id="hc-fees" class="ar-h2">How much it costs</h3>
-            <div class="ar-table-wrap">
-              <table class="ar-table">
-                <thead><tr><th scope="col">Length of visa</th><th scope="col">Fee (inside or outside the UK)</th></tr></thead>
-                <tbody>
-                  <tr><td>Up to 3 years</td><td>&pound;324</td></tr>
-                  <tr><td>More than 3 years</td><td>&pound;628</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="ar-small">Fees current as of December 2026. The fee is charged per person, including your partner and children, and you normally need to show sufficient savings.</p>
-            <div class="ar-note ar-note--tip">
-              <strong>No healthcare surcharge</strong>
-              <p>Neither you nor your family pay the surcharge, and NHS care is free from your visa start date. Some items, like prescriptions, dental work and eye tests, still carry a charge.</p>
-            </div>
-
-            <h3 id="hc-rules" class="ar-h2">What you can and cannot do</h3>
-            <p>You <strong>can</strong>:</p>
-            <ul class="ar-list ar-list--check">
-              <li>do your sponsored job, plus some extra work in limited cases</li>
-              <li>take up study alongside your work</li>
-              <li>have an eligible partner and children join you as dependants</li>
-              <li>leave the UK and come back freely</li>
-              <li>work towards settlement (5 years now, 10 years for most applications from 27 January 2027)</li>
-              <li>volunteer without pay for charities, voluntary groups and similar bodies</li>
-            </ul>
-            <p>You <strong>cannot</strong>:</p>
-            <ul class="ar-list">
-              <li>claim most benefits (public funds) or the State Pension</li>
-              <li>move to a new job or employer until you have updated your visa</li>
-            </ul>
-
-            <p class="pg-source">Information based on official Home Office Health and Care Worker visa guidance. Rules and fees can change, so we confirm them again before you apply.</p>
-          </article>
-
-          <aside class="ar-side">
-            <nav class="ar-toc" aria-label="On this page">
-              <p class="ar-toc-title">Health and Care Worker</p>
-              <a href="#hc-job">Your job</a>
-              <a href="#hc-english">Knowledge of English</a>
-              <a href="#hc-stay">How long you can stay</a>
-              <a href="#hc-apply">How to apply</a>
-              <a href="#hc-fees">How much it costs</a>
-              <a href="#hc-rules">What you can do</a>
-              <a href="#work-faqs">FAQs</a>
-            </nav>
-            <div class="pg-card">
-              <h3>Working in the NHS or care?</h3>
-              <p>Tell us about your role in a free 15-minute call. We check if your job qualifies before you apply.</p>
-              <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
-              <a href="tel:+447518186070" class="pg-phone">or call 07518 186070</a>
-            </div>
-          </aside>
+  <!-- 4. Health and Care Worker -->
+  <section id="health-care" class="sv-sec sv-tint" aria-labelledby="wv-hc-h">
+    <div class="sv-wrap sv-row">
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">Health and Care Worker visa</p>
+        <h2 id="wv-hc-h" class="sv-h2">For doctors, nurses and <em>care professionals</em></h2>
+        <p class="sv-lead">A cheaper version of the Skilled Worker visa for qualified health and adult social care professionals. You and your family pay <strong>no health surcharge</strong>.</p>
+        <ul class="sv-list sv-list--check">
+          <li>Qualified as a <strong>doctor, nurse, health professional</strong> or adult social care professional</li>
+          <li>Job offer from the <strong>NHS</strong>, an NHS supplier or an adult social care provider</li>
+          <li>Paid at least <strong>&pound;25,000</strong> or the going rate, whichever is higher (&pound;31,300 for some roles)</li>
+          <li>Decision usually within <strong>3 weeks</strong></li>
+        </ul>
+        <div class="sv-table-wrap">
+          <table class="sv-table sv-table--simple sv-table--kv">
+            <tbody>
+              <tr class="is-current"><th scope="row">Up to 3 years</th><td>&pound;324 per person</td></tr>
+              <tr><th scope="row">Over 3 years</th><td>&pound;628 per person</td></tr>
+              <tr><th scope="row">Health surcharge</th><td>None</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sv-callout sv-callout--note">
+          <h3>Care worker roles</h3>
+          <p>Care workers and senior care workers can <strong>no longer be recruited from abroad</strong>. If you are already in the UK, you may still be able to extend, switch or change employer in these roles. Some care workers also cannot bring dependants, depending on when they started.</p>
         </div>
       </div>
+      <figure class="sv-media" data-reveal="right">
+        <img src="assests/images/work/care-nurse.jpg" alt="A smiling care worker sitting with an elderly woman" width="1000" height="750" loading="lazy">
+        <figcaption class="sv-badge"><strong>&pound;324</strong><span>visa fee, no health surcharge</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
+  <!-- 5. Family and settlement -->
+  <section id="family" class="sv-sec" aria-labelledby="wv-family-h">
+    <div class="sv-wrap sv-row sv-row--flip">
+      <figure class="sv-media" data-reveal="left">
+        <img src="assests/images/work/handshake.jpg" alt="Two people shaking hands across an office desk" width="1000" height="750" loading="lazy">
+        <figcaption class="sv-badge"><strong>5 years</strong><span>to settle, for now</span></figcaption>
+      </figure>
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">Family &amp; the future</p>
+        <h2 id="wv-family-h" class="sv-h2">Bringing family and <em>settling</em></h2>
+        <ul class="sv-list sv-list--check">
+          <li>Your <strong>partner</strong> (married, civil partner, or living together for 2 years) and <strong>children under 18</strong> can usually join you</li>
+          <li>Each family member pays their own fee and, on the Skilled Worker visa, the health surcharge</li>
+          <li>Your partner can <strong>work</strong> in almost any job</li>
+        </ul>
+        <div class="sv-callout sv-callout--note">
+          <h3>Settlement is changing</h3>
+          <p>Today you can usually apply to settle after <strong>5 years</strong>. For most applications from <strong>27 January 2027</strong>, the wait becomes <strong>10 years</strong>. It stays at 5 years if you earn at least <strong>&pound;50,271</strong> or work in certain care, health, education or public service roles.</p>
+        </div>
+        <p class="sv-small">See our <a class="sv-link" href="uk-settlement-citizenship.html">settlement guide</a> for the full rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sv-sec sv-sec--cta" aria-labelledby="wv-cta-h">
+    <div class="sv-wrap">
+      <div class="sv-cta" data-reveal>
+        <div>
+          <h2 id="wv-cta-h">Got a UK job offer?</h2>
+          <p>We check your job code, salary and sponsor before you apply, so you know exactly where you stand.</p>
+        </div>
+        <div class="sv-cta-actions">
+          <a href="consultation.html" class="sv-btn sv-btn--light">Book a consultation</a>
+          <a href="contact.html" class="sv-btn sv-btn--ghost">Get in touch</a>
+        </div>
+      </div>
+      <p class="sv-source">Based on official Home Office guidance and fees, checked December 2026. Rules and fees can change, so we confirm them again before you apply.</p>
     </div>
   </section>
 
@@ -492,11 +481,11 @@
         </details>
         <details class="ar-q" data-reveal>
           <summary>Can I change my employer on a work visa?</summary>
-          <p>Yes, but you must apply to update your visa first. Your new employer must be a licensed sponsor and give you a new certificate of sponsorship. You cannot start the new job until you have applied.</p>
+          <p>Yes, but you must apply to update your visa first, and meet the current salary and English rules. Your new employer must be a licensed sponsor and give you a new certificate of sponsorship. You cannot start the new job until you have applied.</p>
         </details>
         <details class="ar-q" data-reveal>
           <summary>Can my partner and children come with me?</summary>
-          <p>Usually yes. Your partner and children under 18 can apply as your dependants. Each person pays their own visa fee and, on the Skilled Worker visa, the healthcare surcharge.</p>
+          <p>Usually yes. Your partner and children under 18 can apply as your dependants. Each person pays their own visa fee and, on the Skilled Worker visa, the healthcare surcharge. Some care workers and medium-skilled workers cannot bring dependants, depending on when they started their job.</p>
         </details>
         <details class="ar-q" data-reveal>
           <summary>When can I settle permanently in the UK?</summary>
@@ -507,41 +496,6 @@
     </div>
   </section>
 
-  <script>
-    (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.wt-tab'));
-      if (!tabs.length) return;
-      function show(tab, scroll) {
-        tabs.forEach(function (t) {
-          var on = t === tab;
-          t.setAttribute('aria-selected', String(on));
-          t.tabIndex = on ? 0 : -1;
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-        });
-        var panel = document.getElementById(tab.getAttribute('aria-controls'));
-        panel.classList.remove('wt-in'); void panel.offsetWidth; panel.classList.add('wt-in');
-        if (scroll) document.querySelector('.wt-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      tabs.forEach(function (t, i) {
-        t.addEventListener('click', function () { show(t); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
-        t.addEventListener('keydown', function (e) {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-          n.focus(); n.click();
-        });
-      });
-      document.querySelectorAll('[data-go-tab]').forEach(function (b) {
-        b.addEventListener('click', function () { show(document.getElementById(b.dataset.goTab), true); });
-      });
-      // Open the right tab from the link, e.g. uk-work-visa.html#health-care or #hc-fees
-      var h = location.hash.slice(1);
-      if (h) {
-        var target = document.getElementById(h);
-        var panel = target && target.closest('.wt-panel');
-        if (panel) show(document.querySelector('[aria-controls="' + panel.id + '"]'));
-      }
-    })();
-  </script>
 
   </main>
 

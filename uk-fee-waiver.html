@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="css/contact.css">
   <!-- Service page styles -->
   <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/visa-guide.css">
 </head>
 <body class="bg-white text-stone-800 antialiased transition-colors duration-300 dark:bg-night dark:text-stone-200">
 
@@ -263,7 +264,7 @@
           <span aria-current="page">Fee Waiver</span>
         </nav>
         <h1 id="cph-title" class="cph-title">Fee <em>waiver</em></h1>
-        <p class="cph-lead">Ask the Home Office to waive your visa fee when you cannot afford it on a family or human rights application.</p>
+        <p class="cph-lead">Cannot afford the visa fee on a family or human rights application? We help you ask the Home Office to waive it, with the right evidence first time.</p>
         <div class="cph-pills">
           <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Free 15-minute consultation</span>
           <span class="cph-pill"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Reply within 1 working day</span>
@@ -273,36 +274,191 @@
     </div>
   </section>
 
-  <!-- ===================== Overview ===================== -->
-  <!-- Facts checked against official Home Office guidance on 18 December 2026 -->
-  <section class="pg" aria-labelledby="pg-overview">
-    <div class="pg-inner">
-      <div class="pg-grid">
-        <div>
-          <p class="pg-eyebrow" data-reveal>Overview</p>
-          <h2 id="pg-overview" class="pg-h2" data-reveal>Apply for a fee waiver</h2>
-          <p class="pg-text" data-reveal>When the application fee for a family or human rights application made in the UK is beyond your means, the Home Office can be asked not to charge it. The waiver request is decided first, and only then do you submit your application to extend.</p>
-          <ul class="pg-points">
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Who can apply</strong>People on family or private life routes (partners, parents and children), those granted discretionary leave on human rights grounds, and people with permission to stay as victims of modern slavery or trafficking.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>When you qualify</strong>You are homeless with no means to pay for accommodation, you have a home but cannot cover basics like food or heating, or your income is so low that paying would affect your child&rsquo;s wellbeing.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>Evidence</strong>Proof of identity plus financial records such as bank statements, household payslips, rent and bills, and letters confirming any support you receive.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>What it covers</strong>The application fee for you and for a partner or children applying as your dependants.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>After approval</strong>Your fee waiver code must be used to apply within 10 working days, and biometrics attended within 17 working days of being asked to book.</span></li>
-            <li data-reveal><span class="pg-check" aria-hidden="true"></span><span><strong>From outside the UK</strong>A separate fee waiver form is available for some family applications.</span></li>
+  <!-- ===================== Guide ===================== -->
+  <!-- Facts checked against official Home Office fee waiver guidance (version 8.0, November 2026), December 2026. Photos: Unsplash (Towfiqu barbhuiya, Vitaly Gariev, Gabrielle Henderson). -->
+
+  <!-- 1. What it is and who can apply -->
+  <section id="who" class="sv-sec" aria-labelledby="fw-who-h">
+    <div class="sv-wrap sv-row">
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">Fee waiver</p>
+        <h2 id="fw-who-h" class="sv-h2">When you cannot <em>afford the fee</em></h2>
+        <p class="sv-lead">On some family and human rights applications, you can ask the Home Office not to charge the application fee and the health surcharge. You must get a decision on the waiver before you apply for your visa.</p>
+        <h3 class="sv-h3">Who can ask, from inside the UK</h3>
+        <ul class="sv-list sv-list--check">
+          <li>A <strong>partner, parent or child</strong> on the 5-year or 10-year family route</li>
+          <li>Someone extending on the <strong>private life</strong> route</li>
+          <li>People given <strong>discretionary leave</strong> on human rights grounds after a protection claim was refused</li>
+          <li>People with permission as a <strong>victim of modern slavery or trafficking</strong></li>
+        </ul>
+        <h3 class="sv-h3">You may qualify if</h3>
+        <ul class="sv-list sv-list--check">
+          <li>You have <strong>nowhere to live</strong> and cannot afford a home</li>
+          <li>You cannot pay for <strong>essentials</strong> such as food and heating</li>
+          <li>Your income is so low that paying would <strong>harm your child&rsquo;s wellbeing</strong></li>
+        </ul>
+        <p class="sv-small">Work, study, visit and settlement (ILR) applications are not covered.</p>
+      </div>
+      <figure class="sv-media" data-reveal="right">
+        <img src="assests/images/fee-waiver/calculator.jpg" alt="Person working out a household budget on a calculator" width="1000" height="750" loading="lazy">
+        <figcaption class="sv-badge"><strong>&pound;0</strong><span>fee and surcharge if your waiver is approved</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Test and evidence -->
+  <section id="evidence" class="sv-sec sv-tint" aria-labelledby="fw-evidence-h">
+    <div class="sv-wrap sv-row sv-row--flip">
+      <figure class="sv-media sv-media--tall" data-reveal="left">
+        <img src="assests/images/fee-waiver/reading-letter.jpg" alt="A man reading a letter at his kitchen table" width="800" height="1000" loading="lazy">
+      </figure>
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">How it is decided</p>
+        <h2 id="fw-evidence-h" class="sv-h2">The test and <em>your evidence</em></h2>
+        <p>You do <strong>not</strong> have to show you are destitute. The question is whether you would have enough money left for the fee after paying for your essential living costs and your children&rsquo;s needs.</p>
+        <ul class="sv-list sv-list--check">
+          <li>Your <strong>partner&rsquo;s money</strong> is looked at too (for a child, the parent and their partner)</li>
+          <li>Anyone who supports you must show they <strong>cannot reasonably pay</strong> the fee for you</li>
+          <li>The waiver can cover the <strong>fee and surcharge</strong>, or just the surcharge</li>
+          <li>You cannot pay <strong>part</strong> of one person&rsquo;s fee and have the rest waived</li>
+        </ul>
+        <div class="sv-callout">
+          <h3>Evidence to send</h3>
+          <ul class="sv-list sv-list--check">
+            <li>Proof of identity</li>
+            <li>Bank statements for <strong>every account</strong> you and your partner hold, covering the last <strong>6 months</strong></li>
+            <li>An explanation of any payment of <strong>&pound;250 or more</strong></li>
+            <li>Details of savings, including children&rsquo;s and overseas accounts</li>
+            <li>Payslips, rent and bills, and letters about any support you get</li>
           </ul>
-          <p class="pg-source" data-reveal>Fees and rules checked against official Home Office guidance on 18 December 2026. They can change, so we confirm them again before you apply.</p>
         </div>
-        <aside class="pg-card" data-reveal>
-          <h3>Not sure this is the right route?</h3>
-          <p>Tell us about your situation in a free 15-minute call. An adviser will explain your options and what happens next.</p>
-          <a href="contact.html#consultation" class="pg-cta">Book free consultation <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg></a>
-          <a href="tel:+447518186070" class="pg-phone">or call 07518 186070</a>
-        </aside>
+        <p class="sv-small">Missing evidence is a common reason for refusal. Statements can be from your bank or clear screenshots showing your name, transactions and balance.</p>
       </div>
     </div>
   </section>
 
-  <!-- More sections for this page go here -->
+  <!-- 3. How to apply -->
+  <section id="apply" class="sv-sec" aria-labelledby="fw-apply-h">
+    <div class="sv-wrap sv-row">
+      <div class="sv-text" data-reveal>
+        <p class="pg-eyebrow">Step by step</p>
+        <h2 id="fw-apply-h" class="sv-h2">How to <em>apply</em></h2>
+        <ol class="sv-steps">
+          <li><strong>Request the fee waiver online</strong><span>Upload your ID and financial evidence. You get a confirmation email.</span></li>
+          <li><strong>Wait for the decision</strong><span>Do not apply to extend your visa until you have it.</span></li>
+          <li><strong>Use your code within 10 working days</strong><span>If approved, you get a personal code. Use it to make your visa application.</span></li>
+          <li><strong>Book biometrics within 17 working days</strong><span>Counted from when you are asked to book. Weekends and bank holidays do not count.</span></li>
+        </ol>
+        <div class="sv-callout sv-callout--note">
+          <h3>Do not miss the deadlines</h3>
+          <p>If you miss either deadline, your code <strong>expires</strong> and you have to start again. Ask for the waiver well before your current permission ends, because what happens to your status while you wait depends on your situation.</p>
+        </div>
+      </div>
+      <figure class="sv-media" data-reveal="right">
+        <img src="assests/images/fee-waiver/adviser.jpg" alt="An adviser helping a client sign paperwork at a table" width="1000" height="750" loading="lazy">
+        <figcaption class="sv-badge"><strong>10 days</strong><span>working days to use your code</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Outside the UK and children -->
+  <section id="outside" class="sv-sec sv-tint" aria-labelledby="fw-outside-h">
+    <div class="sv-wrap">
+      <div class="sv-head" data-reveal>
+        <p class="pg-eyebrow">Other waivers</p>
+        <h2 id="fw-outside-h" class="sv-h2">Outside the UK and <em>for children</em></h2>
+      </div>
+      <div class="sv-grid2 sv-grid2--even">
+        <div class="sv-card" data-reveal>
+          <h3 class="sv-h3 sv-h3--first">Applying from outside the UK</h3>
+          <p class="sv-card-sub">A separate affordability waiver exists for some family applications made from abroad.</p>
+          <ul class="sv-list sv-list--check">
+            <li>Mainly <strong>family visa</strong> applications, such as joining a partner or parent</li>
+            <li>Also some family of <strong>armed forces</strong> members, and of people who are settled or have protection</li>
+            <li>Both the applicant&rsquo;s and the <strong>sponsor&rsquo;s</strong> money are assessed</li>
+            <li>Covers the fee and the health surcharge together</li>
+          </ul>
+          <p class="sv-small">The code can only be used by the person named on it.</p>
+        </div>
+        <div class="sv-card" data-reveal style="--d:120ms">
+          <h3 class="sv-h3 sv-h3--first">British citizenship for children</h3>
+          <p class="sv-card-sub">Children who can register as British can ask for the registration fee to be waived.</p>
+          <ul class="sv-list sv-list--check">
+            <li>The child must be <strong>under 18</strong> when the request is made</li>
+            <li>The family must show it <strong>cannot afford</strong> the fee without harming the child&rsquo;s needs</li>
+            <li>Children in <strong>council care</strong> do not pay the fee at all</li>
+          </ul>
+          <ul class="sv-list sv-list--cross">
+            <li>There is no fee waiver for adults applying for citizenship</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sv-row sv-grid2--below">
+        <figure class="sv-media" data-reveal="left">
+          <img src="assests/images/fee-waiver/parent-child.jpg" alt="A smiling mother and son sitting together on a sofa" width="1000" height="750" loading="lazy">
+          <figcaption class="sv-badge"><strong>6 months</strong><span>of bank statements needed</span></figcaption>
+        </figure>
+        <div class="sv-text" data-reveal>
+          <h3 class="sv-h3 sv-h3--first">How we help</h3>
+          <p>A fee waiver request lives or dies on its evidence. We check whether you are likely to qualify before you apply, then help you explain your finances clearly.</p>
+          <ul class="sv-list sv-list--check">
+            <li>Checking you are on a route that allows a waiver</li>
+            <li>Organising your bank statements and explaining payments</li>
+            <li>Making sure your visa application goes in on time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sv-sec sv-sec--cta" aria-labelledby="fw-cta-h">
+    <div class="sv-wrap">
+      <div class="sv-cta" data-reveal>
+        <div>
+          <h2 id="fw-cta-h">Worried you cannot afford the fee?</h2>
+          <p>Tell us about your situation in a free call. We explain whether a fee waiver is likely and what evidence you need.</p>
+        </div>
+        <div class="sv-cta-actions">
+          <a href="consultation.html" class="sv-btn sv-btn--light">Book a consultation</a>
+          <a href="contact.html" class="sv-btn sv-btn--ghost">Get in touch</a>
+        </div>
+      </div>
+      <p class="sv-source">Based on official Home Office fee waiver guidance, checked December 2026. Rules can change, so we confirm them again before you apply.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FAQs ===================== -->
+  <section id="fw-faqs" class="ar-faq" aria-labelledby="ar-faq-title">
+    <div class="ar-faq-inner">
+      <p class="pg-eyebrow" data-reveal>FAQs</p>
+      <h2 id="ar-faq-title" class="ar-faq-h" data-reveal>Fee waiver questions</h2>
+      <div class="ar-faq-list">
+        <details class="ar-q" data-reveal>
+          <summary>Does a fee waiver cover the health surcharge?</summary>
+          <p>Yes. The waiver looks at whether you can afford the fee and the surcharge together. You can also ask for just the surcharge to be waived if you can pay the fee.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Do I have to be homeless to qualify?</summary>
+          <p>No. You do not need to be destitute. You may qualify if you cannot pay for essentials like food and heating, or if paying would harm your child&rsquo;s wellbeing.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Can I apply for my visa while the waiver is being decided?</summary>
+          <p>No. You need the waiver decision first. If you make a paid application while a waiver request is still open, the waiver request is refused.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>Can I get a fee waiver for indefinite leave to remain?</summary>
+          <p>Fee waivers are for certain family, private life and human rights applications, not settlement. Some people, such as refugees, can settle without a fee anyway. <a href="contact.html">Ask us</a> if you are unsure.</p>
+        </details>
+        <details class="ar-q" data-reveal>
+          <summary>What happens if my request is refused?</summary>
+          <p>You can make a new request with stronger evidence, or pay the fee and apply. Keep an eye on when your current permission ends, and get advice quickly.</p>
+        </details>
+      </div>
+      <p class="ar-faq-more" data-reveal>Still have a question? <a href="contact.html">Speak to an adviser &rarr;</a></p>
+    </div>
+  </section>
+
   </main>
 
   <!-- ===================== Footer ===================== -->
