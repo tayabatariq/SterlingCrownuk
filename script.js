@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactPage();
   initLegalToc();
   initFaq();
+  initSmoothFaq();
   initContactForm();
   initContactAnimations();
   initFaqAnimations();
@@ -207,6 +208,39 @@ function initFaqAnimations() {
     once: true,
     onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' }),
   });
+}
+
+/* ---------- Country pages: <details> FAQs open and close smoothly, one at a time ---------- */
+function initSmoothFaq() {
+  const items = [...document.querySelectorAll('[data-smooth-faq] details')];
+  if (!items.length) return;
+  const running = new Map();
+
+  const toggle = (item, open) => {
+    if (prefersReducedMotion || !item.animate) { item.open = open; return; }
+    const from = item.offsetHeight;
+    running.get(item)?.cancel();
+    if (open) item.open = true;
+    item.classList.toggle('is-closing', !open);
+    const line = item.offsetHeight - item.clientHeight; // border
+    const to = open ? item.scrollHeight + line : item.querySelector('summary').offsetHeight + line;
+    item.style.overflow = 'hidden';
+    const anim = item.animate({ height: [from + 'px', to + 'px'] }, { duration: 350, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    running.set(item, anim);
+    anim.onfinish = () => {
+      running.delete(item);
+      if (!open) item.open = false;
+      item.classList.remove('is-closing');
+      item.style.overflow = '';
+    };
+  };
+
+  items.forEach((item) => item.querySelector('summary').addEventListener('click', (e) => {
+    e.preventDefault();
+    const open = !item.open || item.classList.contains('is-closing');
+    if (open) items.forEach((other) => { if (other !== item && other.open) toggle(other, false); });
+    toggle(item, open);
+  }));
 }
 
 /* ---------- FAQs: one-open accordion + category filters ---------- */

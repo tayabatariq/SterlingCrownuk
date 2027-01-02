@@ -170,6 +170,11 @@
 .sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
 .sc-name { font-family: var(--font); font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; color: #14202E; transition: color .3s ease; }
 .sc-card:hover .sc-name { color: #2E6A9E; }
+/* The name link covers the whole card; Apply stays clickable above it */
+.sc-link::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.sc-card .sc-apply { z-index: 4; }
+.sc-link:focus-visible { outline: none; }
+.sc-card:has(.sc-link:focus-visible) { outline: 3px solid #2E6A9E; outline-offset: 3px; }
 .sc-capital { flex: none; font-size: .75rem; font-weight: 500; color: #64748B; }
 .sc-text { margin: .45rem 0 1.1rem; font-size: .875rem; line-height: 1.55; color: #4B5563; }
 .dark .sc-name { color: #F5F5F4; }
