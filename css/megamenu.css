@@ -63,3 +63,26 @@
 /* Group headings inside the mobile drawer accordions */
 .mmx-mlabel { padding: .8rem .75rem .25rem; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #2E6A9E; }
 .dark .mmx-mlabel { color: #8CC0EB; }
+
+/* ---------- Navbar on phones and tablets: logo + menu button only ---------- */
+.mmx-theme {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; padding: .875rem 0;
+  font-size: 1rem; font-weight: 500; color: #292524;
+}
+.mmx-theme svg { width: 1.25rem; height: 1.25rem; opacity: .7; }
+.dark .mmx-theme { color: #F5F5F4; }
+html:not(.dark) .mmx-theme-dark, .dark .mmx-theme-light { display: none; }
+
+@media (max-width: 1279px) {
+  #site-header #theme-toggle { display: none; } /* lives inside the menu here */
+  /* Top strip (40px) + bar (80px) stay visible, so the last menu item is never cut off */
+  #mobile-menu > div > div { max-height: calc(100vh - 7.5rem); max-height: calc(100dvh - 7.5rem); }
+}
+@media (max-width: 639px) {
+  #site-header nav { gap: .75rem; }
+  #site-header nav > a img { height: clamp(1.65rem, 9vw, 2.25rem); } /* logo scales so the bar always fits */
+}
+
+/* Slide-in animations start slightly off screen. Clip them so the page never gets wider than the phone.
+   "clip" (not "hidden") keeps the sticky navbar working. */
+html, body { overflow-x: clip; }

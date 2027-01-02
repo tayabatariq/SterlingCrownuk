@@ -651,22 +651,22 @@ function initCounters() {
 
 /* ---------- Light / dark theme ---------- */
 function initThemeToggle() {
-  const btn = document.getElementById('theme-toggle');
-  if (!btn) return;
+  // Navbar icon on desktop, "Dark mode" row inside the menu on phones and tablets.
+  const btns = [...document.querySelectorAll('#theme-toggle, [data-theme-toggle]')];
+  if (!btns.length) return;
   const root = document.documentElement;
   const system = window.matchMedia('(prefers-color-scheme: dark)');
 
   const sync = () => {
     const dark = root.classList.contains('dark');
-    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    btn.setAttribute('aria-pressed', String(dark));
+    btns.forEach((btn) => btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
   };
 
-  btn.addEventListener('click', () => {
+  btns.forEach((btn) => btn.addEventListener('click', () => {
     const dark = root.classList.toggle('dark');
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
     sync();
-  });
+  }));
 
   // Follow the device setting until the visitor picks a theme themselves.
   system.addEventListener('change', (e) => {
